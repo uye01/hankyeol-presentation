@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 286" fill="none">
+  <defs>
+    <linearGradient id="cover" x2=".85" y2="1">
+      <stop stop-color="#a999f5"/><stop offset=".55" stop-color="#7f67e2"/><stop offset="1" stop-color="#5b40c6"/>
+    </linearGradient>
+    <linearGradient id="spine" x2="1" y2=".4">
+      <stop stop-color="#3a2690"/><stop offset=".5" stop-color="#5a41c2"/><stop offset="1" stop-color="#3f2b99"/>
+    </linearGradient>
+    <linearGradient id="pages" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#dcd4fb"/>
+    </linearGradient>
+    <linearGradient id="board" x2="1" y2=".5">
+      <stop stop-color="#5646b4"/><stop offset=".5" stop-color="#32257a"/><stop offset="1" stop-color="#4536a0"/>
+    </linearGradient>
+    <linearGradient id="skull" x2="1">
+      <stop stop-color="#231859"/><stop offset=".42" stop-color="#4b3aa6"/><stop offset="1" stop-color="#1f1552"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffdf8f"/><stop offset="1" stop-color="#e5a52f"/>
+    </linearGradient>
+    <linearGradient id="sheet" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset=".7" stop-color="#faf9ff"/><stop offset="1" stop-color="#ddd5fb"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#4a2fb8" stop-opacity=".36"/><stop offset="1" stop-color="#4a2fb8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tile" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16 32 0l32 16-32 16z" stroke="#9482e6" stroke-width=".7"/>
+    </pattern>
+    <mask id="grid"><ellipse cx="280" cy="188" rx="278" ry="92" fill="url(#shadowMask)"/></mask>
+    <radialGradient id="shadowMask"><stop stop-color="#fff"/><stop offset="1"/></radialGradient>
+    <path id="plus" d="M-5 0H5M0-5V5" stroke="#8a76e2" stroke-width="1.4" stroke-linecap="round"/>
+  </defs>
+  <rect width="560" height="286" fill="url(#tile)" mask="url(#grid)" opacity=".56"/>
+  <use href="#plus" x="94" y="150"/><use href="#plus" x="410" y="60"/><use href="#plus" x="462" y="176"/>
+  <ellipse cx="280" cy="196" rx="162" ry="45" stroke="#8571e0" stroke-dasharray="4 6" opacity=".7"/>
+  <ellipse cx="282" cy="236" rx="150" ry="30" fill="url(#shadow)"/>
+
+  <!-- loose sheet under the book -->
+  <g stroke-linejoin="round">
+    <path d="M330 150 438 212 372 250 264 188Z" fill="#c9bff7" stroke="#8f7ee0"/>
+    <path d="M330 146 438 208 372 246 264 184Z" fill="url(#sheet)" stroke="#9c8ce6"/>
+    <g stroke-linecap="round">
+      <path d="M392 196 414 208.500M384 204 420 224.500M376 208.500 404 224.500" stroke="#b9aef0" stroke-width="3.4"/>
+      <path d="M362 215 371 213 378 221 387 219 396 231" stroke="#6c52d6" stroke-width="2.6"/>
+    </g>
+  </g>
+
+  <!-- bound thesis -->
+  <g stroke-linejoin="round" stroke="#3b2892" stroke-width="1.2">
+    <path d="M152 164 265 229 265 255 152 190Z" fill="url(#spine)"/>
+    <path d="M265 229 378 164 378 190 265 255Z" fill="#4a33ad"/>
+    <path d="M265 234 373 172 373 185 265 247Z" fill="url(#pages)" stroke="#a79aea" stroke-width=".9"/>
+    <path d="M265 238.500 373 176.500M265 243 373 181" stroke="#c6bcf4" stroke-width=".9"/>
+    <path d="M265 99 378 164 265 229 152 164Z" fill="url(#cover)"/>
+    <path d="M265 110 359 164 265 218 171 164Z" stroke="#cfc6fb" stroke-width="1" opacity=".75"/>
+    <g stroke="none" fill="url(#gold)">
+      <path d="M166 172.200 174 176.800 174 202.800 166 198.200Z"/>
+      <path d="M243 216.400 251 221 251 247 243 242.400Z"/>
+    </g>
+    <g stroke="#f0ecff" stroke-linecap="round" stroke-width="4.2">
+      <path d="M196 170 240 195.300"/>
+      <path d="M206 186 232 201"/>
+    </g>
+  </g>
+
+  <!-- mortarboard -->
+  <ellipse cx="270" cy="172" rx="52" ry="20" fill="#2a1c74" opacity=".32"/>
+  <g stroke-linejoin="round">
+    <path d="M232 128v30c0 9 17 16.500 38 16.500s38-7.500 38-16.500v-30Z" fill="url(#skull)" stroke="#1c134b" stroke-width="1.2"/>
+    <path d="M233 151c5 7 19 12 37 12s32-5 37-12" stroke="#7667d4" stroke-width="1.3" opacity=".8"/>
+    <path d="M186 110 270 151 354 110 354 116 270 157 186 116Z" fill="#231859" stroke="#1c134b" stroke-width="1.2"/>
+    <path d="M270 69 354 110 270 151 186 110Z" fill="url(#board)" stroke="#1c134b" stroke-width="1.2"/>
+    <path d="M270 76 340 110 270 144 200 110Z" stroke="#8e80e2" stroke-width="1" opacity=".55"/>
+    <path d="M270 110C296 113 322 118 338 123.500V160" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="270" cy="110" rx="9" ry="4.600" fill="url(#gold)" stroke="#b8801c" stroke-width=".9"/>
+    <path d="M333.500 158h9l2.500 27h-14Z" fill="url(#gold)" stroke="#b8801c" stroke-width=".9"/>
+    <path d="M335.500 166v17M338 166v18M340.500 166v17" stroke="#c98d22" stroke-width=".9" stroke-linecap="round"/>
+    <rect x="332.500" y="155.500" width="11" height="6" rx="2.500" fill="#f3b947" stroke="#b8801c" stroke-width=".9"/>
+  </g>
+</svg>

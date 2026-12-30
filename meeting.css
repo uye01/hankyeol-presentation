@@ -44,6 +44,7 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
   transition:border-color .22s,transform .22s,box-shadow .22s;
 }
 .papers {--accent:#017e76;--tint:#e4f7f3}
+.thesis {--accent:#5b41c4;--tint:#f1eeff}
 .collection:focus-visible {border-radius:17px}
 .cover {background:var(--tint);overflow:hidden}
 .cover img {width:100%;height:clamp(140px,17vw,180px);object-fit:contain;display:block;transition:transform .45s cubic-bezier(.2,.68,.25,1)}
@@ -80,8 +81,19 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
 .shortcut {display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:9px;font-weight:590;color:#324863}
 .shortcut svg {height:17px;width:17px;color:#7588a3}
 .shortcut:hover {border-color:#abc0fb}
+@media(min-width:1200px){
+  .collections {grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+  .label {row-gap:5px}
+  .label h2 {font-size:clamp(20px,1.6vw,23px)}
+  .label p {grid-column:1/-1;font-size:15px}
+  .go {grid-row:1;width:28px;background:none}
+  .go svg {width:20px;height:20px}
+}
 @media(max-width:1120px){
   .wrap {width:89%}
+}
+@media(min-width:761px) and (max-width:1199px){
+  .collection:last-child:nth-child(odd) {grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
 }
 @media(max-width:880px){
   .collections {gap:18px}
