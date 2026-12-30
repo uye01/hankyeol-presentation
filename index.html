@@ -1,64 +1,53 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DSBA Lab · Lab Meeting</title>
-<meta name="description" content="DSBA Lab의 Physical AI Team Meeting과 Paper You Should Read 발표자료 모음.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="DSBA Lab · Lab Meeting">
-<meta property="og:description" content="WSP4VLA · 로봇 정책의 가중치 편집과 과제 간 일반화">
-<meta property="og:image" content="https://uye01.github.io/hankyeol-presentation/physical-ai/2026-12-30/preview.jpg">
-<meta property="og:image:alt" content="WSP4VLA와 로봇 팔이 표시된 발표 표지">
-<meta property="og:url" content="https://uye01.github.io/hankyeol-presentation/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://uye01.github.io/hankyeol-presentation/">
-<link rel="icon" href="./physical-ai/2026-12-30/assets/dsba.svg">
-<link rel="stylesheet" href="./meeting.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hankyeol's Presentation</title>
+  <meta name="description" content="Hankyeol Kim의 Physical AI 팀 미팅 발표와 논문 리뷰 모음">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hankyeol's Presentation">
+  <meta property="og:description" content="Physical AI Team Meeting · Paper You Should Read">
+  <meta property="og:image" content="https://uye01.github.io/hankyeol-presentation/art/home.jpg">
+  <meta property="og:image:alt" content="Hankyeol's Presentation의 팀 미팅과 논문 리뷰 메뉴">
+  <meta property="og:url" content="https://uye01.github.io/hankyeol-presentation/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://uye01.github.io/hankyeol-presentation/">
+  <link rel="icon" href="physical-ai/2026-12-30/assets/dsba.svg">
+  <link rel="stylesheet" href="meeting.css?v=2">
 </head>
 <body>
-<header class="wrap">
-  <a class="brand" href="./" aria-label="DSBA Lab 발표 홈"><img width="32" height="32" src="./physical-ai/2026-12-30/assets/dsba.svg" alt="">DSBA Lab<span>Lab Meeting</span></a>
-  <nav class="collections" aria-label="발표 목록">
-    <a class="teamMenu" href="physical-ai/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 14h2m3 0h1m3 0h1M7 17h2m3 0h1"/></svg>Physical AI Team Meeting<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="teamMenu" href="paper-you-should-read/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 12h6m-6 4h6"/></svg>Paper You Should Read<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
-  </nav>
-</header>
-<main>
-  <section class="featured" aria-labelledby="title">
-    <div class="wrap">
-      <div class="copy">
-        <div class="info"><time datetime="2026-12-30">2026-12-30</time><span>27 slides</span></div>
-        <h1 id="title">WSP<span>4</span>VLA</h1>
-        <p class="subtitle">로봇 정책의 가중치 편집과<br>과제 간 일반화</p>
-        <p class="authors">Hankyeol Kim · Jinwoo Park · Woojun Lee<br>Jaeik Park · Pilsung Kang</p>
-        <div class="actions">
-          <a class="primary" href="physical-ai/2026-12-30/">발표 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a class="pdf" href="physical-ai/2026-12-30/research-flow.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v6h5m-10 4h6m-6 4h5"/></svg> 한 장 요약 <span>PDF</span></a>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Hankyeol's Presentation 홈">
+      <img width="32" height="32" src="physical-ai/2026-12-30/assets/dsba.svg" alt="">DSBA Lab
+    </a>
+    <a class="source" href="https://github.com/uye01/hankyeol-presentation" lang="en">
+      GitHub
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+  </header>
+  <main class="wrap home">
+    <h1 lang="en">Hankyeol's Presentation</h1>
+    <nav class="collections" aria-label="발표 모음">
+      <a class="collection team" href="physical-ai/" aria-labelledby="team" aria-describedby="team-desc">
+        <div class="cover"><img width="560" height="286" src="art/robot.svg" alt=""></div>
+        <div class="label">
+          <h2 lang="en" id="team">Physical AI Team Meeting</h2>
+          <p id="team-desc">Physical AI 팀의 연구 진행 상황과 실험 결과</p>
+          <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
         </div>
-      </div>
-      <div class="heroArt" aria-hidden="true">
-<div class="blueprint"></div>
-<svg class="path" viewBox="0 0 1000 1000" aria-hidden="true">
-<g stroke="#6389c3" opacity=".7" stroke-width="1.5" fill="none"><path d="M100 236h21m-10.5-10.5v21M805 140h21m-10.5-10.5v21M910 638h21m-10.5-10.5v21M470 854h21m-10.5-10.5v21M539 455h21m-10.5-10.5v21"/></g>
-<g transform="translate(256 873) scale(1 .31)" stroke="#3264f4" fill="none"><circle r="134" opacity=".44" stroke-width="2"/><circle r="172" stroke-dasharray="5 10" opacity=".62" stroke-width="2"/><circle class="sonar" r="110" stroke-width="2.5"/></g>
-<path d="M256 604V868" class="dash" stroke-dasharray="9 10" stroke-width="3" fill="none" stroke="#285eff"/>
-</svg>
-<img class="arm" src="physical-ai/2026-12-30/assets/arm.png" alt="연구에 사용한 로봇 팔의 구조를 바탕으로 제작한 설명용 렌더링" draggable="false">
-<svg class="path" viewBox="0 0 1000 1000" aria-hidden="true">
-<path d="M184 527v-20h20m104 0h20v20M184 606v20h20m104 0h20v-20" stroke="#285eff" stroke-width="3" fill="none"/>
-<g class="beam" fill="#275bff"><circle r="5" cx="256" cy="642"/></g>
-</svg></div>
-    </div>
-  </section>
-  <section class="wrap shortcuts" aria-label="주요 장표">
-    <div class="sectionLine"><h2>주요 장표</h2><a href="physical-ai/">날짜별 발표 목록 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-    <div class="links">
-      <a href="physical-ai/2026-12-30/#5"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14M2 6h.1M2 12h.1M2 18h.1"/></svg></span><span><small>SLIDE 05</small>연구 흐름</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a href="physical-ai/2026-12-30/#15"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg></span><span><small>SLIDE 15</small>책 정리 시뮬레이션</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
-      <a href="physical-ai/2026-12-30/#19"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19h18M6 15v-4m6 4V5m6 10V8"/></svg></span><span><small>SLIDE 19</small>핵심 결론</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
-    </div>
-  </section>
-</main>
+      </a>
+      <a class="collection papers" href="paper-you-should-read/" aria-labelledby="papers" aria-describedby="papers-desc">
+        <div class="cover"><img width="560" height="286" src="art/paper.svg" alt=""></div>
+        <div class="label">
+          <h2 lang="en" id="papers">Paper You Should Read</h2>
+          <p id="papers-desc">주요 AI 논문의 핵심 아이디어와 방법론 리뷰</p>
+          <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </nav>
+  </main>
 </body>
 </html>
