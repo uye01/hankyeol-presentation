@@ -9,14 +9,14 @@ $('#total').textContent=pad(slides.length);
 const jumpButtons=meta.map((m,i)=>'<button data-go="'+i+'" title="'+pad(i+1)+' · '+m.title+'" aria-label="'+pad(i+1)+' '+m.title+'">');
 $('.progress').innerHTML=jumpButtons.join('</button>')+'</button>';
 const tocLabels = [
- [['배경과 연구 흐름',1,5],['보정 방법과 실험 설계',6,10]],
- [['결과와 해석',11,17],['고도화',18,19]],
- [['부록',20,25]]
+ [['배경과 연구 흐름',1,5],['보정 방법과 실험 설계',6,11]],
+ [['결과와 해석',12,19],['고도화',20,21]],
+ [['부록',22,27]]
 ];
 const shortLabels=[
  'WSP4VLA','Weight Space Programming','파리에서 시작한 VLA 연구','WSP 선행연구','한눈에 보는 연구 흐름',
- 'VLA의 시각 연결층','다섯 가지 시각 변화','같은 순간의 영상 쌍','Ridge regression','세 가지 보정 방식',
- '규칙 재사용과 변경량 복사','공동 편집과 개별 편집','책 정리 시뮬레이션','보정에서 제외한 58개 과제','출력 보존 항의 원리','변경량의 크기와 방향','핵심 결론',
+ '에이전트에게 준 기준', 'VLA의 시각 연결층','다섯 가지 시각 변화','회귀 목표값과 영상 쌍','Ridge regression과 가중치 편집','세 가지 보정 방식',
+ '다섯 변화의 규칙 재사용','카메라 회전과 Fixed ridge','공동 편집과 개별 편집','책 정리 시뮬레이션','보정에서 제외한 58개 과제','출력 보존 항의 원리','변경량의 크기와 방향','핵심 결론',
  '행동 모듈 편집','실물 검증 설계',
  '10개 프로그램의 재현성','다른 VLA로의 전이','같은 영상 수에서의 비교','편집 수식과 계수','논문 그림','연구 자료와 선행연구'
 ];
@@ -119,6 +119,7 @@ function tab(e){
  case 'sensor':{
   const [a,b,t]=[[10,2,'센서 입력 × 가중치 = 출력'],[5,2,'센서가 바뀌어 입력이 절반으로 감소'],[5,4,'가중치를 두 배로 늘려 목표 출력 회복']][v];
   $('#tx').textContent=a;$('#tw').textContent=b;$('#ty').textContent=a*b;$('#toyTitle').textContent=t;$('#outbar').style.width=(5*a*b)+'%';break}
+ case 'unit':$$('.outcome b',slide).forEach(el=>el.textContent=v?el.dataset.count:el.dataset.pct);break;
  case 'keep':protect(v);break;
  case 'frames':for(const [id,cam] of [['#origFrame','original'],['#rotFrame','rotated']])$(id+' img').src=asset('drawer-'+[0,210,360][v]+'-'+cam+'.png');break;
  case 'camera':switchView(slide,v);break;
@@ -127,7 +128,16 @@ function tab(e){
  }
 }
 const ridge=$('#ridgeRange');
-ridge.oninput=()=>{const k=+ridge.value,x=1/(1+k);$('#delta').textContent=x.toFixed(2);$('#error').textContent=(1-x).toFixed(2);$('#deltaBar').style.width=100*x+'%';$('#errorBar').style.width=100*(1-x)+'%';$('#lambda').textContent='λ = '+k.toFixed(1);ridge.style.setProperty('--pc',k*25+'%')};
+ridge.oninput=()=>{
+ const k=+ridge.value,det=(3+k)*(1+k)-1;
+ const a=4*k/det,b=4*(k+2)/det;
+ $('#delta').textContent='[+'+a.toFixed(2)+', +'+b.toFixed(2)+']';
+ $('#newW').textContent='['+(10+a).toFixed(2)+', '+(b-4).toFixed(2).replace('-','−')+']';
+ $('#ridgeOut').textContent=(6+a+b).toFixed(2);
+ $('#deltaBar').style.width=25*(a+b)+'%';
+ $('#lambda').textContent='λ = '+k.toFixed(1);
+ ridge.style.setProperty('--pc',k*25+'%');
+};
 function asset(k){return window.embedded?.[k]||'assets/'+k}
 function playback(s){return $$('video',s)}
 const wipe=$('#wipeControl');

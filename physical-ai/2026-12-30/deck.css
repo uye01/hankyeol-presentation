@@ -652,6 +652,170 @@ nav [data-act=flow].selected{color:var(--blue);background:var(--foam)}
  .flowHead{display:none}
 }
 
+/* Baseline and resources given to the editor. */
+.briefBody{display:grid;grid-template-columns:625px 1fr;align-items:center;gap:74px;flex:1}
+.briefHead,.briefGoal>div:first-child{display:flex;align-items:baseline;justify-content:space-between}
+.briefHead{font-size:23px;color:var(--slate);padding-bottom:16px;border-bottom:2px solid #c6d3e6}
+.briefGoal{padding:24px 0 0;--tone:var(--blue)}
+.briefGoal.stable{--tone:var(--teal);padding-top:27px}
+.briefGoal b{font-size:26px}
+.briefGoal strong{color:var(--tone);font-size:38px;line-height:1;font-weight:760}
+.briefGoal strong small{display:inline;color:var(--slate);font-size:24px}
+.briefTrack{height:14px;border-radius:5px;background:#e8eef8;margin:13px 0}
+.briefTrack i,.recalcTrack i{display:block;height:100%;background:var(--tone);width:var(--v);border-radius:inherit;transform-origin:left}
+.on .briefTrack i,.on .recalcTrack i{animation:growBar .65s cubic-bezier(.25,.8,.4,1) both;animation-delay:calc(.06s*var(--i,1))}
+@keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.briefGoal p{font-size:22px}
+.briefInputs{border-left:1px solid var(--line);padding:6px 0 6px 58px}
+.briefInputs .eyebrow{text-transform:none;font-size:21px;letter-spacing:-.025em}
+.briefInputs h2{font-size:31px;margin:9px 0}
+.briefInputs p{font-size:23px;line-height:1.52}
+.briefInputs>div+div{margin-top:28px;padding-top:27px;border-top:1px solid var(--line)}
+.briefInputs>div+div .eyebrow{color:var(--teal)}
+/* Paired targets and worked two-parameter solution. */
+.pairing .framepair b{display:flex;justify-content:space-between;align-items:baseline;font-size:24px}
+.pairing .framepair b span{font-size:21px;color:var(--blue);font-weight:640}
+.pairing .matchText h2{font-size:30px;margin-bottom:8px}
+.pairDifference{color:var(--blue);font-size:45px;font-weight:700;letter-spacing:0;margin-bottom:14px}
+.pairing .matchText p{font-size:22px;line-height:1.47}
+.pairing .caption{margin-top:25px}
+.ridge .take,.eqFoot,.reuseAll .take{--accent:var(--blue)}
+.ridge .take .moreStudy,.eqFoot .moreStudy,.reuseAll .take .moreStudy{margin-left:auto}
+.ridge .penalties{width:656px}
+.ridge .penalties b{letter-spacing:-.018em}
+.ridge .trade{padding:27px 34px 21px}
+.ridge .trade .topline{font-size:25px;margin-bottom:15px}
+.ridge .trade .topline small{font-size:19px}
+.ridge .readout{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cedcf5;padding-bottom:15px;margin-bottom:10px;color:var(--slate);font-size:21px}
+.ridge .readout b{font-size:24px;margin-left:6px}
+.ridge .scale{height:45px;font-size:22px}
+.ridge #delta,.ridge #ridgeOut{font-size:26px;color:var(--blue);letter-spacing:0}
+.ridge .deltaMeter{border-radius:5px;height:15px;overflow:hidden;display:flex;background:#d7e3fc;margin:8px 0 6px}
+.ridge #deltaBar{background:var(--blue);border-radius:5px;height:100%}
+.ridge .trade label{padding-top:17px;font-size:22px}
+.ridge input{margin:5px 0 0;display:block}
+/* Same endpoint in all five rows. */
+.reuseAll h1{font-size:48px}
+.reuseTable{flex:1;display:flex;flex-direction:column;margin:23px 0 10px}
+.reuseTop,.reuseRow{display:grid;align-items:center;text-align:right;grid-template-columns:181px 161px 87px 116px 163px 168px minmax(0,1fr);column-gap:22px}
+.reuseTop{font-size:21px;color:var(--mid);min-height:60px;border-bottom:2px solid #c5d2e6;padding-bottom:8px}
+.reuseTop b{font-weight:620}
+.reuseTop b:nth-child(6){color:var(--blue);font-weight:710}
+.reuseTop .tabs{justify-self:end;gap:1px;padding:4px;background:#eff3fb}
+.reuseTop .tabs button{font-size:19px;min-height:38px;padding:7px 17px}
+.reuseTop b:nth-child(-n+2),.shiftLabel,.modelName{text-align:left}
+.reuseRow{flex:1;line-height:1.22;font-size:24px;letter-spacing:-.025em}
+.reuseRow+.reuseRow{border-top:1px solid var(--line)}
+.shiftLabel b{font-size:25px}
+.reuseRow small{font-size:18px;margin-top:1px;line-height:1.2}
+.modelName{font-size:22px;font-weight:605}
+.nTrials,.outcome{color:var(--mid);font-size:22px}
+.outcome b{font-size:26px;font-weight:580}
+.outcome:nth-child(5) b{color:var(--slate);font-weight:670}
+.outcome:nth-child(6) b{color:var(--blue);font-weight:755}
+.outcome small{display:none}
+.recalcTrack{display:flex;flex-direction:column;gap:6px;margin-left:15px}
+.recalcTrack i{height:10px;--tone:#a1b3ce;border-radius:0 3px 3px 0}
+.recalcTrack i+i{--tone:var(--blue)}
+/* Coefficients for the original program and the fixed control. */
+.equations .objective{margin:24px 0 13px;gap:22px;padding:17px 19px}
+.equations .objective b{font-size:34px}
+.equations .objective span{margin:8px 0}
+.equations .objective p{line-height:1.38}
+.solveEq,.eqFoot{display:flex;align-items:center;font-size:22px;color:var(--mid)}
+.solveEq{justify-content:space-around;border-bottom:1px solid var(--line);padding:10px 0 20px}
+.solveEq b{font-size:28px;letter-spacing:0;color:var(--ink);font-weight:665}
+.solveEq b:last-child{color:var(--blue)}
+.equations .coeffs div{min-height:63px;font-size:23px}
+.equations .coeffs span{font-size:21px}
+.eqFoot{border-top:1px solid var(--line);padding-top:14px}
+@media(max-aspect-ratio:11/10){
+ .briefBody{display:flex;flex-direction:column;align-items:stretch;gap:34px;justify-content:center}
+ .briefInputs{border-left:none;border-top:1px solid var(--line);padding:28px 0 0}
+ .briefInputs h2{font-size:34px}
+ .briefInputs p,.briefGoal p{font-size:25px}
+ .briefInputs .eyebrow,.briefHead small{font-size:23px}
+ .pairing .framepair b{flex-direction:column;gap:4px;font-size:25px}
+ .pairing .framepair b span{font-size:24px}
+ .pairing .matchText p{font-size:25px}
+ .ridge .penalties{width:100%}
+ .ridge .penalties>div{min-height:121px}
+ .ridge .penalties p{font-size:24px}
+ .ridge .trade{padding:30px}
+ .ridge input{min-height:48px}
+ .ridge .trade .topline small,.ridge .ends{font-size:22px}
+ .ridge .take,.reuseAll .take,.eqFoot{display:block;font-size:25px;padding-top:18px}
+ .ridge .take:before,.reuseAll .take:before{display:none}
+ .ridge .moreStudy,.reuseAll .moreStudy,.eqFoot .moreStudy{display:flex;margin:16px 0 0!important}
+ .reuseAll h1{font-size:44px}
+ .reuseTable{margin:0}
+ .reuseTop{display:flex;justify-content:space-between;padding:0 0 13px}
+ .reuseTop b{display:none}
+ .reuseTop:before{content:"바뀐 영상에서의 평가 결과";font-size:24px;font-weight:640}
+ .reuseTop .tabs button{font-size:24px;min-height:52px}
+ .reuseRow{grid-template-columns:repeat(3,1fr);row-gap:17px;padding:21px 0}
+ .shiftLabel{grid-column:1/3;display:flex;align-items:baseline;gap:11px}
+ .shiftLabel b{font-size:28px}
+ .reuseRow small{font-size:22px}
+ .modelName{grid-column:1/3;grid-row:2;display:flex;align-items:center;gap:10px;font-weight:500;color:var(--mid);margin-top:-12px}
+ .nTrials{grid-column:3;grid-row:1/3;font-size:24px;align-self:start}
+ .outcome{text-align:left;grid-row:3}
+ .outcome small{display:block;margin:0 0 6px}
+ .outcome b{font-size:31px}
+ .recalcTrack{display:none}
+ .equations .objective{margin:0;gap:7px}
+ .equations .objective p br{display:initial}
+ .equations .objective p{font-size:23px}
+ .solveEq{flex-wrap:wrap;gap:15px}
+ .solveEq b:first-child{flex-basis:100%;text-align:center;font-size:30px}
+ .equations .coeffs span{font-size:24px;line-height:1.4}
+}
+.ridge .trade{padding:19px 30px}
+.ridge .trade .topline{margin-bottom:10px}
+.ridge .readout{padding-bottom:11px;margin-bottom:7px}
+.ridge .scale{height:39px}
+.ridge .scale strong,.ridge #delta,.ridge #ridgeOut{font-size:24px;letter-spacing:.005em}
+.ridge .trade label{padding-top:12px}
+.reuseTop b:nth-child(n+5):before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:#a1b3ce;margin:0 8px 1px 0}
+.reuseTop b:nth-child(6):before{background:var(--blue)}
+@media(min-aspect-ratio:11/10){
+ .flowRow[data-track="rule"] .flowExp small{color:var(--ink);font-size:23px;font-weight:630;letter-spacing:-.025em}
+}
+@media(max-aspect-ratio:11/10){
+ .ridge .trade{padding:22px 30px}
+ .ridge .scale{height:47px}
+ .reuseAll.slide,.equations.slide{gap:19px;padding:17px 38px 28px}
+ .reuseTop{padding-bottom:7px}
+ .reuseRow{row-gap:10px;padding:11px 0}
+ .reuseRow small{font-size:21px}
+ .modelName{margin-top:-6px}
+ .outcome small{margin-bottom:1px}
+ .outcome b{font-size:29px}
+ .reuseAll header p,.equations header p{font-size:24px;margin-top:9px}
+ .reuseAll .take,.eqFoot{font-size:23px;padding-top:12px}
+ .equations .objective{gap:2px;padding:14px 8px;font-size:24px}
+ .equations .objective span{margin:5px 0}
+ .equations .objective p{font-size:22px}
+ .equations .objective p br{display:none}
+ .equations .objective>div{width:100%}
+ .solveEq{gap:9px;padding:3px 0 13px}
+ .equations .coeffs div{gap:9px 26px;padding:13px 0}
+ .equations .coeffs span{font-size:23px}
+}
+@media(min-aspect-ratio:11/10){
+ .ridge .scale{height:36px}
+ .ridge .trade{padding-block:16px}
+ .ridge .readout{padding-bottom:8px;margin-bottom:4px}
+}
+@media(max-aspect-ratio:11/10){
+ .slide.ridge{padding-bottom:22px;gap:18px}
+ .ridge .penalties>div{min-height:112px}
+ .ridge .ridgeContent{gap:20px}
+ .ridge .scale{height:44px}
+ .reuseAll .reuseRow{padding-block:10px}
+ .reuseAll.slide{padding-bottom:17px}
+}
+
 /* Return to the meeting archive from any slide. */
 a.event:hover{color:var(--blue)}
 @media(min-width:1100px){a.event:after{content:" · 2026-12-30";margin-left:.2em;font-variant-numeric:tabular-nums}}
