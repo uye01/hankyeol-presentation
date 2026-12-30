@@ -150,3 +150,13 @@ h2 {font-size:22px;font-weight:715;letter-spacing:-.04em}
   .actions {gap:14px}
 }
 @media(prefers-reduced-motion:reduce){.dash{animation:none}a,svg{transition:none}}
+
+.collections {display:flex;gap:clamp(16px,3vw,44px)}
+@media(max-width:1000px){
+  header:has(.collections) {height:auto;flex-wrap:wrap;padding-block:16px;gap:10px}
+  .collections {width:100%;justify-content:space-between}
+}
+@media(max-width:520px){
+  .collections {display:grid;gap:0}
+  .collections .teamMenu {justify-content:space-between;min-height:40px;font-size:15px}
+}

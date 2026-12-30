@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>DSSD · A visual explanation</title>
+<meta property="og:title" content="DSSD · Dynamical State-Space Diffusion for Spatiotemporal Prediction">
+<meta property="og:image" content="https://uye01.github.io/hankyeol-presentation/paper-you-should-read/dssd/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="film.css?v=10">
+</head>
+<body>
+<main>
+  <div id="screen">
+    <div id="frame">
+      <canvas id="image" width="2400" height="1350" role="img" aria-label="Dynamical State-Space Diffusion"></canvas>
+      <div id="captions" aria-live="polite" aria-atomic="true"></div>
+      <a id="project" href="https://dsba-lab.github.io/DSSD/" target="_blank" rel="noopener" hidden aria-label="Open the DSSD project page"></a>
+    </div>
+  </div>
+  <aside id="notes" hidden>
+    <header><b>Speaker notes</b><button id="hideNotes" data-icon="x" title="Close notes"></button></header>
+    <h2 id="noteTitle"></h2><div id="noteLines"></div>
+    <div id="direction" lang="ko"></div>
+    <a id="scriptLink" href="script.html" target="_blank" rel="noopener">Full script</a>
+  </aside>
+</main>
+<div id="displayStatus" hidden>
+  <div role="status"><b id="displayLabel"></b> <span id="displayHint"></span></div>
+  <button id="moveDisplay">Move to other display</button><button id="focusDisplay">Show window</button>
+  <button id="dismissDisplay" data-icon="x" title="Dismiss"></button>
+</div>
+<footer id="controls">
+  <div class="timeline" id="timeline"><div id="ticks"></div>
+    <input type="range" min="0" step="1" value="0" id="slider" aria-label="Narration position">
+  </div>
+  <nav>
+    <button id="browse" data-icon="list" title="Browse scenes (O)"><span id="act">Scenes</span></button>
+    <button id="back" data-icon="prev" title="Previous line (Left)"></button>
+    <button id="next" title="Next line (Space)"><span id="nextText">Next line</span><kbd>Space</kbd></button>
+    <button id="forward" data-icon="next" title="Next scene (Page Down)"></button>
+    <div id="sceneLabel"></div>
+    <button id="errors" title="Toggle absolute error (E)" hidden>Errors</button>
+    <button id="cc" data-icon="cc" aria-pressed="true" title="Captions (C)"></button>
+    <button id="note" data-icon="notes" aria-pressed="false" title="Speaker notes (N)"></button>
+    <button id="present" data-icon="screens" title="Presenter view (P)" aria-pressed="false"><span>Presenter view</span></button>
+    <button id="full" data-icon="full" title="Full screen (F)"></button>
+  </nav>
+</footer>
+<dialog id="menu"><header><h2>Scenes</h2><a href="script.html" target="_blank" rel="noopener">Read the script</a><button id="exitMenu" data-icon="x" title="Close"></button></header>
+<div id="chapters"></div>
+<div class="help">← → Line &nbsp; · &nbsp; Page Up / Down Scene &nbsp; · &nbsp; C Captions &nbsp; · &nbsp; E Errors &nbsp; · &nbsp; N Notes &nbsp; · &nbsp; H Controls &nbsp; · &nbsp; P Presenter &nbsp; · &nbsp; F Full screen</div></dialog>
+<script src="assets/clip.js"></script>
+<script src="js/sevir.js?v=10"></script><script src="js/narration.js?v=10"></script><script src="js/results-script.js?v=10"></script>
+<script src="js/data.js?v=10"></script><script src="js/light.js?v=10"></script><script src="js/opening.js?v=10"></script>
+<script src="js/memory.js?v=10"></script><script src="js/model.js?v=10"></script><script src="js/evidence.js?v=10"></script>
+<script src="js/analysis.js?v=10"></script><script src="js/display.js?v=10"></script><script src="js/player.js?v=10"></script>
+</body></html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대본 수정 전후 비교 · DSSD</title>
+<link rel="icon" href="assets/mark.svg">
+<style>
+@font-face{font-family:Pretendard;src:url(assets/fonts/PretendardVariable.subset.91.woff2) format('woff2');font-weight:45 920;font-display:swap}
+:root{color-scheme:dark;--a:#70f0d9;--gold:#ffca82;--soft:#a9b8c6;--edge:#2b3036;font:16px/1.73 Pretendard,system-ui,sans-serif;color:#f0f4f6;background:#07090b;scroll-padding-top:6rem}
+*{box-sizing:border-box}body{margin:0;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.28em}
+nav{background:#0d1013f7;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--edge)}
+nav>div,main{width:min(1060px,91%);margin:auto}nav>div{display:flex;align-items:center;gap:1.5rem;min-height:68px}
+nav a{font-weight:610}nav a:first-child{margin-right:auto;color:white}
+select,button{border:0;background:#12171c;color:white;font:inherit;cursor:pointer;padding:.42rem .85rem;border-radius:6px}
+select{appearance:none;max-width:100%;width:100%;padding-right:32px}
+label{position:relative;max-width:32%;flex:1}label::after{content:'';position:absolute;right:14px;top:38%;width:7px;height:7px;transform:rotate(45deg);border:solid white;border-width:0 1.5px 1.5px 0;pointer-events:none}
+main{padding:5rem 0 6rem}
+h1,h2,h3{line-height:1.28;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.5vw,4.4rem);margin:1.1rem 0 1.6rem}
+h2{font-size:clamp(1.45rem,3vw,2.1rem);margin:.6rem 0 1.1rem}
+p,li{color:#ccdae4;font-size:1.06rem;max-width:55em;margin:.55rem 0 1rem}
+strong{color:white;font-weight:640}.lead{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.59;max-width:37em;letter-spacing:-.026em;color:white}
+small{font-size:.92rem;color:var(--soft)}.kicker{color:var(--a);letter-spacing:.13em;font-weight:650;text-transform:uppercase}
+section,article,footer{padding:2.6rem 0;border-top:1px solid var(--edge)}header{padding-bottom:2.9rem}
+ol{padding-left:1.6em}li{padding-left:.38em}li::marker{color:var(--soft)}
+b{font-weight:650}em{color:var(--gold);font-style:normal}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--edge);padding:.55em .4em;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{color:var(--soft);font-weight:520}tfoot td{font-weight:670;color:var(--a)}
+article>div:first-child{display:flex;gap:.8rem;justify-content:space-between;align-items:baseline}
+article>div:first-child a{white-space:nowrap;font-size:.95rem}
+details{margin-top:1.3rem}summary{cursor:pointer;color:var(--a);padding:8px 0;width:fit-content;font-size:1rem}
+.pair{display:grid;grid-template-columns:5.5rem 1fr 1fr;gap:1.38rem;border-top:1px solid var(--edge);padding:1rem 0;line-height:1.45}
+.pair>span,.reading{word-break:normal;text-wrap:pretty;font-size:1.16rem}
+.pair>span:first-of-type{color:var(--soft)}
+.pair>a{font-size:.93rem}.pair small{display:block;letter-spacing:0;margin-bottom:.45rem;font-size:.9rem;color:var(--soft)}
+.pair>span:last-child small{color:var(--a)}.focus{background:#11211f;outline:1px solid #264540;border-radius:5px;padding:1.25rem;border-top:0}
+.pair .pause{grid-column:span 2}.pair>a{word-break:keep-all;overflow-wrap:normal}
+.pair>span>a{color:inherit}.pair>span>a:hover{color:var(--a)}
+.pair p{grid-column:1/-1;margin:0;font-size:1rem}.pause{color:#a9cfc8;font-size:1rem;display:block}
+.changes .focus{margin-top:1rem}details[open]+.changes{display:none}
+.reading{display:none}.read .reading{display:block;font-size:clamp(1.22rem,2.5vw,1.65rem);line-height:1.56;max-width:36em;color:white}
+.read .reading a{color:inherit}
+.read .feedback,.read article h2,.read article p:not(.reading),.read article details,.read .focus{display:none}
+.read article{padding:1.85rem 0}.read header{padding-bottom:1.7rem}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+@media(max-width:680px){
+  nav>div{gap:.7rem;font-size:.92rem}label{max-width:38%}nav button{display:none}select{padding-left:8px}main{padding-top:3rem}
+  .pair{grid-template-columns:1fr;gap:.7rem}.pair .pause{grid-column:1}.pair small{margin-bottom:.2rem}.pair>span{font-size:1.05rem}
+  section,article,footer{padding:2rem 0}table{font-size:.92rem}th,td{padding:.55em .15em}.focus{padding:1rem}
+}
+@media print{
+  :root{color-scheme:light}*{background:white!important;color:black!important;border-color:#ccc!important;outline:0!important}
+  nav,summary,article>div:first-child a{display:none}main{padding:0;width:100%}article,section{padding:12pt 0}
+  article,.pair{break-inside:avoid}.full{display:none}.changes{display:block!important}h1{font-size:24pt}h2{font-size:16pt}.read .reading,p,li,.pair>span{font-size:11.5pt}em{font-weight:650}
+}
+</style>
+</head>
+<body>
+<nav><div>
+<a href="index.html?notes=1">발표 화면</a>
+<label><select id="which" aria-label="장면 선택"><option value="top">장면 선택</option></select></label>
+<a href="?read=1" id="toggle">영문 대본만 읽기</a>
+<button type="button" onclick="print()">인쇄</button>
+</div></nav>
+<main id="top">
+<header>
+<small class="kicker">DSSD &nbsp; / &nbsp; ICLR 2027</small>
+<h1 id="heading">대본 수정 전후 비교</h1>
+<p class="lead feedback">“Should radar and turbulent flow really share the same decay curve?”</p>
+<p class="feedback"><a href="index.html?notes=1#correlations/6">7장에서 양수 두 값</a>을 짚어 주세요. SEVIR에서 학습한 필터가 만드는 잡음 상관은 한 프레임 간격에서 +0.09, 네 프레임 간격에서 +0.22입니다. 더 먼 쪽의 상관이 두 배 넘게 크다는 점이 한 가지 비율로만 감소하는 EMA와의 차이를 보여 줍니다.</p>
+<small id="scope"><a href="index.html?notes=1">발표자 화면</a>과 <a href="script.html">녹음 대본</a>에서 같은 대본을 사용합니다. <a href="?read=1">영문 리허설 대본</a>에서는 연출 메모를 숨깁니다.</small>
+</header>
+<div class="feedback">
+<section>
+<h2>녹음 전에 이어 읽을 대목</h2>
+<ol>
+<li><a href="index.html?notes=1#clocks">4장 · 두 시간축</a>　“There are two kinds of time here.”를 먼저 말한 뒤 확산 단계 t와 영상 프레임 k를 차례로 짚습니다.</li>
+<li><a href="index.html?notes=1#ema/6">6장</a>과 <a href="index.html?notes=1#correlations">7장 · 데이터에 따라 달라지는 잡음 상관</a>　같은 곡선 두 개가 서로 다른 모양으로 바뀔 때 “multiple time scales”를 강조합니다. <a href="index.html?notes=1#learned">23장</a>에서 두 곡선을 다시 살펴봅니다.</li>
+<li><a href="index.html?notes=1#coordinate/5">9장</a>과 <a href="index.html?notes=1#cholesky/6">16장 · 첫 번째 잡음 값</a>　“Point six goes in. Point six comes out.”을 같은 박자로 읽습니다. “Remember point six?”에서 첫 행의 가중치가 1이라는 사실로 돌아옵니다.</li>
+<li><a href="index.html?notes=1#branches">17장 · 서로 다른 이력</a>　“The signal has a history.”와 “What about the noise?” 사이에 쉬고 두 행렬을 비교합니다.</li>
+<li><a href="index.html?notes=1#consistency">21장 · 이상적인 한 단계</a>　“What does one ideal step estimate?”라고 물은 뒤 두 경로를 따라갑니다. 마름모가 나타날 때 halfway between을 읽습니다.</li>
+<li><a href="index.html?notes=1#trajectory/3">29장 · 두 경로의 끝점</a>　교차하는 두 선을 보여준 뒤 각 시점의 값과 두 시점 사이의 변화량을 구분합니다.</li>
+</ol>
+</section>
+<section>
+<h2>녹음 분량</h2>
+<table><thead><tr><th>구간</th><th>수정 전</th><th>수정 후</th><th>차이</th></tr></thead><tbody id="lengths"></tbody><tfoot id="total"></tfoot></table>
+<p id="allocation"></p>
+<small>영어 본문만 공백 기준으로 셌습니다. 숫자와 수식의 실제 발화 길이, 영상을 보면서 쉬는 시간은 녹음 전까지 확정할 수 없습니다.</small>
+</section>
+<section>
+<h2>장면별로 비교하기</h2>
+<p>각 장면에서 검수한 대표 문장과 편집 이유를 골랐습니다. 구절 번호와 영문을 누르면 해당 발표 화면이 열립니다. 전체 구절 비교를 펼치면 수정한 문장, 유지한 문장, 무음 구간을 순서대로 확인할 수 있습니다.</p>
+</section>
+</div>
+<div id="entries"></div>
+<footer class="feedback">
+<h2>한 번 본 뒤 답할 수 있어야 할 질문</h2>
+<p><b>모델은 무엇을 배우나요?</b> 감쇠와 진동, 각 모드의 비중을 학습합니다. 이 조합에 따라 서로 다른 시간 척도에서 프레임이 섞입니다. 7장과 23장의 곡선은 주입하는 잡음의 상관입니다. 실제 기상 현상의 주기를 복원했다는 뜻은 아닙니다.</p>
+<p><b>왜 첫 프레임이 특별한가요?</b> 긴 필터가 기대하는 과거 입력이 없습니다. 원하는 상관 행렬을 먼저 정하고, 클립 안에서 뽑은 잡음만으로 각 프레임의 잡음 분산을 1로 맞춥니다. 관측값을 쓸 수 있는 신호와 미래에만 뽑는 잡음은 시작 위치가 다릅니다.</p>
+<p><b>무엇이 더 정확해졌나요?</b> 각 시점의 픽셀값 분포와 시점 사이의 변화량을 따로 평가했습니다. 평균적인 변화량을 잘 맞힌다고 해서 움직임의 방향까지 맞혔다고 말할 수는 없습니다.</p>
+<small>수정 후 발표는 36개 장면, 231개 영어 자막, 7개 무음 구간으로 구성했습니다. 방법과 증명의 범위는 <a href="https://arxiv.org/abs/2611.06652">논문</a>의 방법론과 실험, 부록 C의 지표 정의 및 부록 D의 분석과 대조했습니다. 녹음과 실제 청중 반응은 포함하지 않았습니다.</small>
+</footer>
+</main>
+<script src="js/narration.js?v=10"></script><script src="js/results-script.js?v=10"></script><script src="js/review.js?v=10"></script>
+<script>
+const el=id=>document.getElementById(id);
+const read=new URLSearchParams(location.search).get('read')==='1';
+const num=i=>String(i+1).padStart(2,'0');
+if(read){
+  document.body.className='read';document.title='영문 리허설 대본 · DSSD';
+  el('heading').textContent='영문 리허설 대본';
+  el('toggle').textContent='검토 의견 보기';
+}
+function wordCount(rows){return rows.map(r=>r.lines.filter(Boolean).join(' ')).join(' ').trim().split(/\s+/).length}
+function stats(a,b,label){
+  const old=wordCount(revisions.slice(a,b).map(r=>({lines:r.before}))),current=wordCount(sceneList.slice(a,b));
+  return `<tr><td>${label}</td><td>${old.toLocaleString('en')}</td><td>${current.toLocaleString('en')}</td><td>${current-old>0?'+':''}${current-old}</td></tr>`;
+}
+el('lengths').innerHTML=[[0,7,'1–7 도입과 배경'],[7,13,'8–13 시간축의 기억'],[13,18,'14–18 상관과 분산'],[18,23,'19–23 학습과 이론'],[23,27,'24–27 예측 사례'],[27,31,'28–31 평가 지표'],[31,36,'32–36 분석과 결론']].map(row=>stats(...row)).join('');
+el('total').innerHTML=stats(0,36,'전체 단어 수');
+const changed=revisions.reduce((total,{scene,before})=>total+scene.lines.filter((line,k)=>line!==before[k]).length,0);
+el('allocation').textContent=`영문 자막 ${cuts.filter(c=>c.line).length}개 중 ${changed}개를 수정하거나 추가했습니다. 기존 구절 주소와 무음 구간 ${cuts.filter(c=>c.pause).length}개를 유지했습니다.`;
+function url(scene,k){return 'index.html?notes=1'+address({scene,k});}
+el('entries').innerHTML=revisions.map(({scene,before,start,end,reason},i)=>{
+  const lines=scene.lines;
+  el('which').add(new Option(num(i)+'  '+scene.title,scene.id));
+  const spoken=(v,k)=>v?`<a href="${url(scene,k)}">${lineHTML(v)}</a>`:'';
+  const pair=(first,last,note='')=>{
+    const label=first===last?scene.ids[first]:scene.ids[first]+'–'+scene.ids[last];
+    const link=`<a href="${url(scene,first)}">구절 ${label}</a>`;
+    if(!lines[first])return `<div class="pair">${link}<span class="pause">무음 · ${scene.pauses[first]}</span></div>`;
+    const old=before.slice(first,last+1).filter(Boolean).join(' ');
+    const current=lines.slice(first,last+1);
+    const after=current.map((s,j)=>spoken(s,first+j)).join(' ');
+    const same=old===current.join(' ');
+    return `<div class="pair${note?' focus':''}">${link}<span lang="en"><small lang="ko">수정 전</small>${lineHTML(old)||'—'}</span><span lang="en"><small lang="ko">${same?'유지':'수정 후'}</small>${after}</span>${note?'<p>'+note+'</p>':''}</div>`;
+  };
+  const content=read?`<p class="reading" lang="en">${lines.map(spoken).filter(Boolean).join(' ')}</p>`:
+    `<p>${scene.direction}</p><details><summary>전체 구절 비교</summary><div class="full">${lines.map((_,k)=>pair(k,k)).join('')}</div></details>
+     <div class="changes">${pair(start,end,reason)}</div>`;
+  return `<article id="${scene.id}"><div><small lang="en">${num(i)} &nbsp; / &nbsp; ${scene.title}</small><a href="${url(scene,0)}">장면 보기</a></div>${content}</article>`;
+}).join('');
+function sync(){
+  const target=el(location.hash.slice(1));
+  if(target?.matches('article,main')){el('which').value=target.id;target.scrollIntoView();}
+  el('toggle').href=(read?'review.html':'review.html?read=1')+location.hash;
+}
+el('which').onchange=()=>{location.hash=el('which').value;sync();};
+window.addEventListener('hashchange',sync);
+document.fonts.ready.then(sync);
+</script></body>
+</html>
