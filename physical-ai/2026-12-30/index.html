@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>WSP4VLA · Physical AI Team Meeting · 2026-12-30</title>
+<meta name="description" content="WSP4VLA · 로봇 정책의 가중치 편집과 과제 간 일반화. 2026-12-30 DSBA Lab 발표자료와 연구 요약.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WSP4VLA · Physical AI Team Meeting · 2026-12-30">
+<meta property="og:description" content="WSP4VLA · 로봇 정책의 가중치 편집과 과제 간 일반화">
+<meta property="og:image" content="https://uye01.github.io/lab-meeting/physical-ai/2026-12-30/preview.jpg">
+<meta property="og:image:alt" content="WSP4VLA와 로봇 팔이 표시된 발표 표지">
+<meta property="og:url" content="https://uye01.github.io/lab-meeting/physical-ai/2026-12-30/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uye01.github.io/lab-meeting/physical-ai/2026-12-30/">
+<link rel="icon" href="assets/dsba.svg"><link rel="stylesheet" href="deck.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M7 12h4V5h5m-5 7h5m-5 0v7h5"/><circle cx="4.5" cy="12" r="2.5"/><rect x="16" y="3" width="6" height="4" rx="1"/><rect x="16" y="10" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M4 5q0-2 2-2h12q2 0 2 2v10l-6 6H6q-2 0-2-2Z"/><path d="M14 21v-4q0-2 2-2h4M8 8h8m-8 4h5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5M15 3h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9H9V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .6 6"/></symbol>
+<symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M1 12h4m7-11v4m11 7h-4m-7 11v-4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6q-1 7-9 10-8-3-9-10V6Zm-4 10 3 3 5-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-robot" viewBox="0 0 24 24"><path d="M2 21h11M4 21l1-6m5-2 2 8M5 10l4-7 4 1-3 8m3-9 6 4m-8 1 5 2m1 2-2 3 1.5 3m4-6 2 3-1.5 3"/><circle cx="7" cy="12" r="3"/><circle cx="19" cy="10" r="2.6"/></symbol>
+<symbol id="i-chain" viewBox="0 0 24 24"><path d="M9 7H7a5 5 0 0 0 0 10h2m6 0h2a5 5 0 1 0 0-10h-2M8 12h8"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4.5-3L13 3.5a5.3 5.3 0 0 1 7.5 7.5L18 13.5M6 10.5 3.5 13a5.3 5.3 0 0 0 7.5 7.5l2.5-2.5"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3 3V7"/></symbol>
+<symbol id="i-popup" viewBox="0 0 24 24"><path d="M10 6H4v14h14v-6"/><rect x="10" y="3" width="11" height="11" rx="2"/></symbol>
+</svg>
+<div id="app"><div class="screen">
+<div class="top chrome">
+<button class="brand" data-act="start" aria-label="표지로 이동"><img src="assets/dsba.svg" alt="">DSBA Lab</button>
+<span class="divider"></span><a href="../" class="event" title="날짜별 발표 목록" aria-label="Physical AI Team Meeting 날짜별 발표 목록">Physical AI Team Meeting</a>
+<nav aria-label="발표 도구">
+<button data-act="flow" title="연구 흐름 (G)" aria-label="연구 흐름"><svg aria-hidden="true" class="ico"><use href="#i-flow"/></svg><span>연구 흐름</span></button>
+<button data-act="toc" title="슬라이드 목록 (O)" aria-label="슬라이드 목록"><svg class="ico"><use href="#i-grid"/></svg><span>목차</span></button>
+<button data-act="notes" aria-controls="notes" aria-expanded="false" title="슬라이드 노트 (N)" aria-label="슬라이드 노트"><svg class="ico"><use href="#i-note"/></svg><span>노트</span></button>
+<span class="divider"></span><button data-act="fullscreen" title="전체 화면 (F)" aria-label="전체 화면"><svg class="ico"><use href="#i-full"/></svg></button>
+</nav></div>
+<main id="stage" aria-label="발표 슬라이드" tabindex="-1"><div id="sheet"><section class="slide cover" aria-label="1 WSP4VLA">
+<div class="coverCopy">
+<div class="kicker">Weight Space Programming</div><h1>WSP<span>4</span>VLA</h1>
+<h2>로봇 정책의 가중치 편집과<br>과제 간 일반화</h2>
+<div class="by"><span><b>Hankyeol Kim</b><i></i>Jinwoo Park<i></i>Woojun Lee</span><span>Jaeik Park<i></i>Pilsung Kang</span></div></div>
+<div class="heroArt">
+<div class="blueprint"></div>
+<svg class="path" viewBox="0 0 1000 1000" aria-hidden="true">
+<g stroke="#6389c3" opacity=".7" stroke-width="1.5" fill="none"><path d="M100 236h21m-10.5-10.5v21M805 140h21m-10.5-10.5v21M910 638h21m-10.5-10.5v21M470 854h21m-10.5-10.5v21M539 455h21m-10.5-10.5v21"/></g>
+<g transform="translate(256 873) scale(1 .31)" stroke="#3264f4" fill="none"><circle r="134" opacity=".44" stroke-width="2"/><circle r="172" stroke-dasharray="5 10" opacity=".62" stroke-width="2"/><circle class="sonar" r="110" stroke-width="2.5"/></g>
+<path d="M256 604V868" class="dash" stroke-dasharray="9 10" stroke-width="3" fill="none" stroke="#285eff"/>
+</svg>
+<img class="arm" src="assets/arm.png" alt="연구에 사용한 로봇 팔의 구조를 바탕으로 제작한 설명용 렌더링" draggable="false">
+<svg class="path" viewBox="0 0 1000 1000" aria-hidden="true">
+<path d="M184 527v-20h20m104 0h20v20M184 606v20h20m104 0h20v-20" stroke="#285eff" stroke-width="3" fill="none"/>
+<g class="beam" fill="#275bff"><circle r="5" cx="256" cy="642"/></g>
+</svg></div></section>
+<section class="slide wsp" aria-label="2 원하는 동작을 설명하면 LLM이 가중치 편집 코드를 작성"><header><div class="kicker">배경  /  Weight Space Programming (WSP)</div><h1>원하는 동작을 설명하면 LLM이 가중치 편집 코드를 작성</h1><p></p></header>
+<div class="wflow"><div class="witem"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><strong>LLM</strong><small>가중치와 보정 자료 분석</small></div><span class="pipe"><i></i></span><div class="witem"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><strong>편집 프로그램 <em>f</em></strong><small>보정 자료로 Δ 계산</small></div><span class="pipe"><i></i></span><div class="witem"><span class="matrix" aria-hidden="true" style="--n:5"><i style="--i:0;--v:0.18"></i><i style="--i:1;--v:0.297"></i><i style="--i:2;--v:0.414"></i><i style="--i:3;--v:0.414"></i><i style="--i:4;--v:0.531"></i><i style="--i:5;--v:0.648"></i><i style="--i:6;--v:0.648"></i><i style="--i:7;--v:0.765"></i><i style="--i:8;--v:0.882"></i><i style="--i:9;--v:0.882"></i><i style="--i:10;--v:0.999"></i><i style="--i:11;--v:0.18"></i><i style="--i:12;--v:0.18"></i><i style="--i:13;--v:0.297"></i><i style="--i:14;--v:0.414"></i><i style="--i:15;--v:0.414"></i><i style="--i:16;--v:0.531"></i><i style="--i:17;--v:0.648"></i><i style="--i:18;--v:0.648"></i><i style="--i:19;--v:0.765"></i><i style="--i:20;--v:0.882"></i><i style="--i:21;--v:0.882"></i><i style="--i:22;--v:0.999"></i><i style="--i:23;--v:0.18"></i><i style="--i:24;--v:0.18"></i></span><strong>가중치 변경량 <em>Δ</em></strong><small>원본 가중치에 더할 값</small></div><span class="pipe"><i></i></span><div class="witem"><svg class="ico" aria-hidden="true"><use href="#i-robot"/></svg><strong>편집된 정책</strong><small>로봇에서 행동 실행</small></div></div>
+<div class="toy"><div><span class="eyebrow">한 개의 가중치로 보는 예시</span><h3 id="toyTitle">센서 입력 × 가중치 = 출력</h3><div class="tabs" role="group" aria-label="센서 예시"><button data-switch="sensor" data-val="0" aria-pressed="true">원래 상태</button><button data-switch="sensor" data-val="1" aria-pressed="false">센서 변경</button><button data-switch="sensor" data-val="2" aria-pressed="false">가중치 보정</button></div></div>
+<div class="equation"><div><small>입력</small><b id="tx">10</b></div>×<div><small>가중치</small><b id="tw">2</b></div>=<div><small>출력</small><b id="ty">20</b></div><div class="tinyBars"><span>목표 20</span><i></i><i id="outbar" style="width:100%"></i></div></div></div><div class="take">코드는 변경량을 계산하는 규칙이고, Δ는 그 규칙으로 구한 값</div></section>
+<section class="slide origin" aria-label="3 파리에서 시작한 VLA 연구"><header><div class="kicker">연구 동기  /  NeurIPS 2026 · Paris</div><h1>파리에서 시작한 VLA 연구</h1><p></p></header>
+<div class="originBody">
+<figure class="anecdote"><span class="qmark">“</span>
+<blockquote>WSP로 모델의 safety를<br>살짝만 낮춰 보라고 했더니<br><em>과하게 unsafe해졌더라.</em>”</blockquote>
+<figcaption>NeurIPS 2026에서 만난 KAIST 석사과정생과의 대화</figcaption><svg class="paris" viewBox="0 0 600 142" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<g opacity=".52"><path d="M0 108h44V83h12l19-10 18 10h16v26h22V67h10v-7h32v7h10v40h12V82l17-11 19 11v26h38V88h17V62h7v26h18v20h53M6 118h575M50 88h54m28-15h50m14 16h35m-89-5h30m-30 10h30M519 108h7V91h20V70l13-12 13 12v37h26"/><path d="M54 137h255M93 127h270m-13 10h178m-110-11h169"/></g>
+<path d="M393 110h32c2-30 48-30 50 0h32M392 111c32-23 51-68 56-100h4c5 32 24 77 56 100M450 11V2m-6 24h12m-31 40h50m-65 20h81M430 84l20-49 20 49m-33-18 25-10-19-9m20 37-28-9 24-9m12 18h-42m-11 2-10 24m74-24 10 24"/>
+<path d="M343 48q7-6 14 0 3-13 22-8m115-18q5-6 14-1 7-12 20-11" stroke-width="2"/></svg></figure>
+<div class="why"><div><b>가중치 편집의 가능성</b><p>프롬프트 몇 번으로 추가 학습 없이 성능을 높일 수 있다면, WSP도 유효한 training method가 될 수 있다는 생각</p></div>
+<div><b>예상보다 컸던 변화</b><p>원하는 행동만 바꾸고 기존 능력을 지키는 방법에 주목</p></div>
+<div><b>로봇 정책으로 확장</b><p>당시 적용 사례가 드물던 VLA에서 WSP의 효과를 빠르게 검증하고 발표하기로 결정</p></div></div></div><div class="take">시각 환경이 바뀌어도 로봇이 익숙한 동작을 수행하도록 가중치를 편집하는 연구로 구체화</div></section>
+<section class="slide prior" aria-label="4 WSP로 오류를 고치고 기존 기술을 보존한 선행연구"><header><div class="kicker">배경  /  선행연구</div><h1>WSP로 오류를 고치고 기존 기술을 보존한 선행연구</h1><p></p></header><div class="priorList"><div class="priorRow"><svg class="ico" aria-hidden="true"><use href="#i-aim"/></svg><div><b>Patch, Don’t Retrain</b><small>Koterov et al. · 2026</small></div><strong>로봇 팔의 위치 오차 보정</strong><p>SmolVLA 가중치를 수정해 집기 동작 개선</p></div><div class="priorRow"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><div><b>WeightCode</b><small>Li et al. · 2026</small></div><strong>편집 코드 재사용</strong><p>독립적으로 학습한 비전 모델에도 효과 유지</p></div><div class="priorRow"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><div><b>ALTER</b><small>Li et al. · 2026</small></div><strong>기존 조작 기술의 보존</strong><p>Fine-tuning 후 기존 기술의 성능 저하 억제</p></div></div><div class="take">이번 연구에서는 과제가 바뀔 때 편집 코드와 가중치 변경량을 각각 재사용할 수 있는지 검증</div></section>
+<section class="slide flow" aria-label="5 과제 간 재사용과 기존 동작 보존">
+<header><div class="kicker">연구 흐름</div><h1>과제 간 재사용과 기존 동작 보존</h1><p></p></header>
+<div class="flowBody"><div class="flowHead"><span>아이디어<svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></span><span>실험<svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></span><span>결과<svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></span><span>해석과 주장</span></div>
+<button class="flowRow" data-track="rule" data-jump="11" title="규칙 재사용 근거 보기">
+ <span class="flowIdea"><span class="flowIcon"><svg aria-hidden="true" class="ico"><use href="#i-code"/></svg></span><span><strong>규칙 재사용</strong><small>같은 코드로 다시 계산</small></span></span>
+ <span class="flowExp"><strong>카메라 회전</strong><small>변경량 복사 <span aria-hidden="true">→</span> 과제별 재계산</small></span>
+ <span class="flowResult"><strong><span>58.0%</span> <i>→</i> 77.7%</strong><small>회전 시 성공률</small></span>
+ <span class="flowClaim">카메라 회전 시 변경량보다 계산 규칙의 재사용이 유리</span><svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></button><button class="flowRow" data-track="joint" data-jump="14" title="공동 편집 근거 보기">
+ <span class="flowIdea"><span class="flowIcon"><svg aria-hidden="true" class="ico"><use href="#i-stack"/></svg></span><span><strong>공동 편집</strong><small>여러 과제에 한 정책</small></span></span>
+ <span class="flowExp"><strong>보정에 쓰지 않은 58개 과제</strong><small>원본 정책 <span aria-hidden="true">→</span> 공동 정책</small></span>
+ <span class="flowResult"><strong><span>11회</span> <i>→</i> 83회</strong><small>동시 성공 · 116회 중</small></span>
+ <span class="flowClaim">같은 흐림에서는 새 과제의 보정 영상 없이도 개선 가능</span><svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></button><button class="flowRow" data-track="keep" data-jump="16" title="기존 동작 보존 근거 보기">
+ <span class="flowIdea"><span class="flowIcon"><svg aria-hidden="true" class="ico"><use href="#i-shield"/></svg></span><span><strong>기존 동작 보존</strong><small>원래 출력의 변화 억제</small></span></span>
+ <span class="flowExp"><strong>가중치 변경량의 크기 고정</strong><small>크기만 축소 <span aria-hidden="true">→</span> 출력도 보존</small></span>
+ <span class="flowResult"><strong><span>16.7%</span> <i>→</i> 3.4%</strong><small>성공하던 동작의 실패율</small></span>
+ <span class="flowClaim">편집 크기가 같아도 방향에 따라 실패율이 달라짐</span><svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></button></div>
+<div class="flowFoot">동시 성공은 같은 출발점에서 원래 영상과 흐린 영상으로 두 번 모두 성공한 경우</div></section>
+<section class="slide vla" aria-label="6 VLA에서 편집할 위치는 시각 연결층"><header><div class="kicker">공통 방법  /  Vision-Language-Action</div><h1>VLA에서 편집할 위치는 시각 연결층</h1><p>VLA는 카메라 영상과 언어 지시, 로봇 상태를 바탕으로 다음 동작을 결정</p></header>
+<div class="vlaFlow">
+<div class="sceneIn"><div id="scenePic"><img class="" src="assets/kitchen.png" alt="기본 시점의 주방" draggable="false"></div><span id="vlaHint">장면 카메라</span></div><span class="pipe"><i></i></span>
+<div class="enc"><div class="tokens"><span class="matrix" aria-hidden="true" style="--n:5"><i style="--i:0;--v:0.18"></i><i style="--i:1;--v:0.297"></i><i style="--i:2;--v:0.414"></i><i style="--i:3;--v:0.414"></i><i style="--i:4;--v:0.531"></i><i style="--i:5;--v:0.648"></i><i style="--i:6;--v:0.648"></i><i style="--i:7;--v:0.765"></i><i style="--i:8;--v:0.882"></i><i style="--i:9;--v:0.882"></i><i style="--i:10;--v:0.999"></i><i style="--i:11;--v:0.18"></i><i style="--i:12;--v:0.18"></i><i style="--i:13;--v:0.297"></i><i style="--i:14;--v:0.414"></i><i style="--i:15;--v:0.414"></i><i style="--i:16;--v:0.531"></i><i style="--i:17;--v:0.648"></i><i style="--i:18;--v:0.648"></i><i style="--i:19;--v:0.765"></i><i style="--i:20;--v:0.882"></i><i style="--i:21;--v:0.882"></i><i style="--i:22;--v:0.999"></i><i style="--i:23;--v:0.18"></i><i style="--i:24;--v:0.18"></i></span><span class="matrix" aria-hidden="true" style="--n:5"><i style="--i:0;--v:0.18"></i><i style="--i:1;--v:0.414"></i><i style="--i:2;--v:0.648"></i><i style="--i:3;--v:0.765"></i><i style="--i:4;--v:0.999"></i><i style="--i:5;--v:0.297"></i><i style="--i:6;--v:0.414"></i><i style="--i:7;--v:0.648"></i><i style="--i:8;--v:0.882"></i><i style="--i:9;--v:0.999"></i><i style="--i:10;--v:0.297"></i><i style="--i:11;--v:0.531"></i><i style="--i:12;--v:0.648"></i><i style="--i:13;--v:0.882"></i><i style="--i:14;--v:0.18"></i><i style="--i:15;--v:0.297"></i><i style="--i:16;--v:0.531"></i><i style="--i:17;--v:0.765"></i><i style="--i:18;--v:0.882"></i><i style="--i:19;--v:0.18"></i><i style="--i:20;--v:0.414"></i><i style="--i:21;--v:0.531"></i><i style="--i:22;--v:0.765"></i><i style="--i:23;--v:0.999"></i><i style="--i:24;--v:0.18"></i></span><span class="matrix" aria-hidden="true" style="--n:5"><i style="--i:0;--v:0.18"></i><i style="--i:1;--v:0.531"></i><i style="--i:2;--v:0.882"></i><i style="--i:3;--v:0.18"></i><i style="--i:4;--v:0.531"></i><i style="--i:5;--v:0.882"></i><i style="--i:6;--v:0.18"></i><i style="--i:7;--v:0.531"></i><i style="--i:8;--v:0.882"></i><i style="--i:9;--v:0.18"></i><i style="--i:10;--v:0.531"></i><i style="--i:11;--v:0.882"></i><i style="--i:12;--v:0.18"></i><i style="--i:13;--v:0.531"></i><i style="--i:14;--v:0.882"></i><i style="--i:15;--v:0.18"></i><i style="--i:16;--v:0.531"></i><i style="--i:17;--v:0.882"></i><i style="--i:18;--v:0.18"></i><i style="--i:19;--v:0.531"></i><i style="--i:20;--v:0.882"></i><i style="--i:21;--v:0.18"></i><i style="--i:22;--v:0.531"></i><i style="--i:23;--v:0.882"></i><i style="--i:24;--v:0.18"></i></span></div><b>Vision encoder</b><small>영상에서 특징 추출</small></div><span class="pipe"><i></i></span>
+<div class="focusLayer"><span class="matrix" aria-hidden="true" style="--n:6"><i style="--i:0;--v:0.18"></i><i style="--i:1;--v:0.297"></i><i style="--i:2;--v:0.414"></i><i style="--i:3;--v:0.414"></i><i style="--i:4;--v:0.531"></i><i style="--i:5;--v:0.648"></i><i style="--i:6;--v:0.648"></i><i style="--i:7;--v:0.765"></i><i style="--i:8;--v:0.882"></i><i style="--i:9;--v:0.882"></i><i style="--i:10;--v:0.999"></i><i style="--i:11;--v:0.18"></i><i style="--i:12;--v:0.18"></i><i style="--i:13;--v:0.297"></i><i style="--i:14;--v:0.414"></i><i style="--i:15;--v:0.414"></i><i style="--i:16;--v:0.531"></i><i style="--i:17;--v:0.648"></i><i style="--i:18;--v:0.648"></i><i style="--i:19;--v:0.765"></i><i style="--i:20;--v:0.882"></i><i style="--i:21;--v:0.882"></i><i style="--i:22;--v:0.999"></i><i style="--i:23;--v:0.18"></i><i style="--i:24;--v:0.18"></i><i style="--i:25;--v:0.297"></i><i style="--i:26;--v:0.414"></i><i style="--i:27;--v:0.414"></i><i style="--i:28;--v:0.531"></i><i style="--i:29;--v:0.648"></i><i style="--i:30;--v:0.648"></i><i style="--i:31;--v:0.765"></i><i style="--i:32;--v:0.882"></i><i style="--i:33;--v:0.882"></i><i style="--i:34;--v:0.999"></i><i style="--i:35;--v:0.18"></i></span><b>Visual projection</b><small>영상 특징의 차원 변환</small><em>편집 대상</em></div><span class="pipe"><i></i></span>
+<div class="policy"><div class="language"><span>언어 지시</span><span>로봇 상태</span></div><div class="pbox">행동 결정</div><svg viewBox="0 0 200 62"><path d="M3 46C40 47 50 4 84 11S140 63 197 18"/><path d="M3 27C42 10 68 55 103 38S144 15 197 38"/></svg><small>팔 이동 · 그리퍼 개폐</small></div>
+</div>
+<div class="controlRow"><span>장면 입력 전환</span><div class="tabs" role="group" aria-label="시각 조건"><button data-switch="changes" data-val="0" aria-pressed="true">Clean</button><button data-switch="changes" data-val="1" aria-pressed="false">Blur</button><button data-switch="changes" data-val="2" aria-pressed="false">Shadow</button><button data-switch="changes" data-val="3" aria-pressed="false">Translation</button><button data-switch="changes" data-val="4" aria-pressed="false">Occlusion</button><button data-switch="changes" data-val="5" aria-pressed="false">Rotation</button></div><span class="minor" id="envName">LIBERO-90</span></div><div class="take">시각 연결층은 영상 특징을 뒷단 모델이 처리할 수 있는 입력으로 변환</div></section>
+<section class="slide views" aria-label="7 시뮬레이션에서 비교한 다섯 가지 시각 변화"><header><div class="kicker">공통 방법  /  Visual changes</div><h1>시뮬레이션에서 비교한 다섯 가지 시각 변화</h1><p>각 장면에서 물체와 로봇의 상태는 그대로 유지</p></header><div class="viewPairs"><div class="viewPair" style="--i:0"><div class="vName"><strong>Rotation</strong><small>카메라 회전</small></div><div class="seam"><img class="" src="assets/drawer-210-original.png" alt="원래 영상" draggable="false"><div><img class="" src="assets/drawer-210-rotated.png" alt="카메라 회전" draggable="false"></div><i></i></div></div><div class="viewPair" style="--i:1"><div class="vName"><strong>Blur</strong><small>흐림</small></div><div class="seam"><img class="" src="assets/kitchen.png" alt="원래 영상" draggable="false"><div><img class="" src="assets/kitchen-blur.png" alt="흐림" draggable="false"></div><i></i></div></div><div class="viewPair" style="--i:2"><div class="vName"><strong>Shadow</strong><small>그림자</small></div><div class="seam"><img class="" src="assets/kitchen.png" alt="원래 영상" draggable="false"><div><img class="" src="assets/kitchen-shadow.png" alt="그림자" draggable="false"></div><i></i></div></div><div class="viewPair" style="--i:3"><div class="vName"><strong>Translation</strong><small>평행이동</small></div><div class="seam"><img class="" src="assets/kitchen.png" alt="원래 영상" draggable="false"><div><img class="" src="assets/kitchen-offset.png" alt="평행이동" draggable="false"></div><i></i></div></div><div class="viewPair" style="--i:4"><div class="vName"><strong>Occlusion</strong><small>부분 가림</small></div><div class="seam"><img class="" src="assets/coffee.png" alt="원래 영상" draggable="false"><div><img class="" src="assets/coffee-mask.png" alt="부분 가림" draggable="false"></div><i></i></div></div></div>
+<div class="wipe"><b>Clean</b><input type="range" id="wipeControl" aria-label="변경 영상과 원래 영상 비교" min="0" max="100" value="100"><b>Perturbed</b><button class="" data-act="wipe" title="전환 애니메이션 다시 보기" aria-label="전환 애니메이션 다시 보기"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div><div class="take">원래 영상(Clean)과 바뀐 영상(Perturbed)에서 같은 과제의 성공 여부를 각각 평가</div></section>
+<section class="slide pairing" aria-label="8 같은 순간의 두 영상으로 보정 목표 설정"><header><div class="kicker">공통 방법  /  영상 쌍</div><h1>같은 순간의 두 영상으로 보정 목표 설정</h1><p>두 영상이 시각 연결층을 통과할 때 비슷한 값을 내도록 보정</p></header>
+<div class="pairs"><div class="framepair">
+ <div><b>원래 시점</b><div id="origFrame"><img class="" src="assets/drawer-210-original.png" alt="서랍 과제의 원래 시점" draggable="false"></div></div><span class="pairedIcon"><svg class="ico" aria-hidden="true"><use href="#i-chain"/></svg></span>
+ <div><b>카메라 35° 회전</b><div id="rotFrame"><img class="" src="assets/drawer-210-rotated.png" alt="서랍 과제의 회전 시점" draggable="false"></div></div>
+ </div><div class="matchText"><div class="eyebrow">LIBERO &nbsp; / &nbsp; SMOLVLA</div><h2>검은 그릇을 서랍에 <br>넣고 닫기</h2><p>같은 로봇 동작을 두 카메라 시점에서 재생해 영상 쌍을 구성함.</p>
+ <div class="caption">동작별 장면 선택</div><div class="tabs" role="group" aria-label="서랍 과제의 동작"><button data-switch="frames" data-val="0" aria-pressed="false">시작</button><button data-switch="frames" data-val="1" aria-pressed="true">그릇 넣기</button><button data-switch="frames" data-val="2" aria-pressed="false">서랍 닫기</button></div></div></div>
+<div class="take">같은 순간을 비교하면 로봇의 움직임과 카메라 회전의 영향을 구분 가능</div></section>
+<section class="slide ridge" aria-label="9 Ridge regression으로 가중치 변경량 계산"><header><div class="kicker">공통 방법  /  Ridge regression</div><h1>Ridge regression으로 가중치 변경량 계산</h1><p>보정 오차와 가중치 변경량의 크기를 함께 줄이는 선형 회귀 방법</p></header>
+<div class="ridgeContent"><div class="penalties">
+<div><i class="blue"><svg class="ico" aria-hidden="true"><use href="#i-aim"/></svg></i><div><b>보정할 값 &nbsp; Δ</b><p>원래 가중치에 더할 값</p></div></div>
+<div><i class="mint"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></i><div><b>Least squares &nbsp; · &nbsp; 최소제곱법</b><p>목표가 1일 때 오차 (Δ − 1)²을 최소화하면 Δ = 1</p></div></div>
+<div><i class="violet"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg></i><div><b>Ridge penalty &nbsp; · &nbsp; λΔ²</b><p>오차에 λΔ²을 더하면 λ가 클수록 Δ가 작아짐.</p></div></div>
+</div><div class="trade"><div class="topline"><b>목표 변경량이 1인 경우</b><small>가상 예시</small></div>
+<div class="scale"><span>선택한 변경량 Δ</span><strong id="delta">0.50</strong></div><div class="single"><i id="deltaBar"></i></div>
+<div class="scale"><span>목표와의 차이 |1 − Δ|</span><strong id="error">0.50</strong></div><div class="single"><i id="errorBar"></i></div>
+<label for="ridgeRange">규제 강도 <output id="lambda">λ = 1.0</output></label>
+<input id="ridgeRange" type="range" step=".1" min="0" max="4" value="1"><div class="ends"><span>최소제곱법</span><span>강한 규제</span></div></div></div><div class="take">Fixed ridge는 규제 강도를 정하는 공식을 미리 고정하고 Δ는 과제별로 계산하는 비교 방법</div></section>
+<section class="slide methods" aria-label="10 변경량 복사, 과제별 재계산, 공동 편집"><header><div class="kicker">실험 설계  /  세 가지 보정 방식</div><h1>변경량 복사, 과제별 재계산, 공동 편집</h1><p>같은 편집 코드에 입력할 영상과 배포할 정책 수를 기준으로 비교</p></header><div class="lanes"><div class="lane labels"><span>보정 방식</span><span>영상 수집 및 편집 과정</span><span>배포 정책 수</span></div><div class="lane copy"><div><strong>변경량 복사</strong><small>기존 변경량 사용</small></div><div class="xfer"><span class="stamp gray">기존 과제 영상</span><span class="pipe"><i></i></span><span class="stamp program">같은 코드</span><span class="pipe"><i></i></span><span class="stamp weight">Δ 한 개</span><span class="pipe"><i></i></span><span class="stamp gray">그대로 적용</span></div><b>1개</b></div><div class="lane refit"><div><strong>과제별 재계산</strong><small>계산 규칙만 재사용</small></div><div class="xfer"><span class="stamp gray">각 과제 영상</span><span class="pipe"><i></i></span><span class="stamp program">같은 코드</span><span class="pipe"><i></i></span><span class="stamp weight">과제별 Δ</span><span class="pipe"><i></i></span><span class="stamp gray">각각 적용</span></div><b>과제 수만큼</b></div><div class="lane joint"><div><strong>공동 편집</strong><small>변경량 하나를 공유</small></div><div class="xfer"><span class="stamp gray">여러 과제 영상</span><span class="pipe"><i></i></span><span class="stamp program">같은 코드</span><span class="pipe"><i></i></span><span class="stamp weight">Δ 한 개</span><span class="pipe"><i></i></span><span class="stamp gray">공통 적용</span></div><b>1개</b></div></div></section>
+<section data-track="rule" class="slide baseline" aria-label="11 카메라 회전 시 과제별 재계산으로 성공률 상승"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-code"/></svg>규칙 재사용  /  카메라 회전</div><h1>카메라 회전 시 과제별 재계산으로 성공률 상승</h1><p>SmolVLA · LIBERO 12개 과제   /   복사는 기존 과제의 영상 158쌍, 재계산은 대상 과제의 영상 총 767쌍 사용</p></header>
+<div class="barlayout"><div class="barPanel"><div class="topline"><b>회전 조건 성공률</b><small>방법별 960회</small></div>
+<div class="bar " style="--order:0"><span>원본 정책</span><div><i style="--end:59.6%"></i></div><b>59.6%</b></div><div class="bar dim" style="--order:1"><span>변경량 복사</span><div><i style="--end:58.0%"></i></div><b>58.0%</b></div><div class="bar strong" style="--order:2"><span>과제별 재계산</span><div><i style="--end:77.7%"></i></div><b>77.7%</b></div><div class="bar teal" style="--order:3"><span>Fixed ridge</span><div><i style="--end:78.6%"></i></div><b>78.6%</b></div>
+</div><div class="callout"><span>복사 대비 재계산</span><h2>+19.7<span>%p</span></h2><small>95% 신뢰구간 &nbsp; +10.1 ~ +28.4%p</small>
+<div class="evidence">별도 평가에서도 10개 프로그램 모두 재계산이 우세<button class="moreStudy" data-jump="20" title="10개 프로그램에서 반복된 과제별 재계산의 이득">프로그램별 결과<svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></button></div></div></div><div class="take">Fixed ridge와의 차이는 −0.9%p   ·   LLM이 정한 규칙의 우위는 불확실함</div></section>
+<section data-track="joint" class="slide jointResults" aria-label="12 두 환경에서 달랐던 공동 편집의 효과"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-stack"/></svg>공동 편집  /  보정에 사용한 과제</div><h1>두 환경에서 달랐던 공동 편집의 효과</h1><p>같은 영상으로 만든 개별 정책 32개와 공동 정책 1개를 비교</p></header><div class="jointWrap"><div class="jointPanel"><div class="jointTitle"><div><img class="" src="assets/kitchen.png" alt="" draggable="false"><img class="" src="assets/kitchen-blur.png" alt="" draggable="false"></div><div><h3>X-VLA · LIBERO-90</h3><small>32개 과제 · 흐림</small></div></div><div class="compactbar "><span>원본</span><div><i style="--end:12.5%;--order:0"></i></div><b>8<small> / 64</small></b></div><div class="compactbar "><span>개별 정책</span><div><i style="--end:68.75%;--order:1"></i></div><b>44<small> / 64</small></b></div><div class="compactbar strong"><span>공동 정책</span><div><i style="--end:78.125%;--order:2"></i></div><b>50<small> / 64</small></b></div><div class="diffline">공동 − 개별 <b>+9.4%p</b> &nbsp; 95% CI [−4.7, +23.4]</div></div><div class="jointPanel"><div class="jointTitle"><div><img class="" src="assets/coffee.png" alt="" draggable="false"><img class="" src="assets/coffee-mask.png" alt="" draggable="false"></div><div><h3>SmolVLA · Meta-World</h3><small>16개 과제 · 그림자와 가림</small></div></div><div class="compactbar "><span>원본</span><div><i style="--end:20.833333333333332%;--order:0"></i></div><b>20<small> / 96</small></b></div><div class="compactbar "><span>개별 정책</span><div><i style="--end:47.916666666666664%;--order:1"></i></div><b>46<small> / 96</small></b></div><div class="compactbar strong"><span>공동 정책</span><div><i style="--end:30.208333333333332%;--order:2"></i></div><b>29<small> / 96</small></b></div><div class="diffline">공동 − 개별 <b>−17.7%p</b> &nbsp; 95% CI [−28.1, −8.3]</div></div></div><div class="take">흐림에서는 우열이 불확실하고 그림자와 가림을 함께 보정한 조건에서는 개별 정책이 우세함</div></section>
+<section data-track="joint" class="slide demo recover" aria-label="13 흐린 영상에서 책 정리 동작을 회복한 사례"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-stack"/></svg>공동 편집  /  새 과제 시뮬레이션</div><h1>흐린 영상에서 책 정리 동작을 회복한 사례</h1><p>책을 뒤쪽 칸에 넣는 과제는 공동 정책을 만들 때 제외</p></header><div class="demoBody"><div class="duo"><div class="clip" data-clip="blur-B"><div class="cliplabel"><strong>원본 정책</strong><span class="failure">400단계 · 실패</span></div>
+ <div class="window"><video muted playsinline preload="none" poster="assets/blur-Bagentview.png" aria-label="원본 정책 시뮬레이션"></video><span class="step"></span></div>
+ <div class="input"><img class="" src="assets/start-blur.png" alt="로봇이 처음 받은 장면" draggable="false"><div><small>첫 입력</small>흐림 영상</div></div></div><div class="clip" data-clip="blur-V"><div class="cliplabel"><strong>공동 편집 정책</strong><span class="success">123단계 · 성공</span></div>
+ <div class="window"><video muted playsinline preload="none" poster="assets/blur-Vagentview.png" aria-label="공동 편집 정책 시뮬레이션"></video><span class="step"></span></div>
+ <div class="input"><img class="" src="assets/start-blur.png" alt="로봇이 처음 받은 장면" draggable="false"><div><small>첫 입력</small>흐림 영상</div></div></div></div>
+ <div class="demoInfo"><div class="eyebrow">X-VLA &nbsp; / &nbsp; LIBERO-90</div>
+ <h2>책을 집어 정리함의 <br>뒤쪽 칸에 넣기</h2><p>같은 흐림에서 공동 정책만 성공함.</p>
+ <div class="tabs" role="group" aria-label="입력 조건"><button data-switch="condition" data-val="0" aria-pressed="true">Blur</button><button data-switch="condition" data-val="1" aria-pressed="false">Clean</button><button data-switch="condition" data-val="2" aria-pressed="false">입력 비교</button></div><div class="angle"><div class="tabs" role="group" aria-label="관찰 카메라"><button data-switch="camera" data-val="0" aria-pressed="true">정면</button><button data-switch="camera" data-val="1" aria-pressed="false">측면</button></div></div><small>큰 화면은 동작 관찰용 영상</small></div></div>
+ <div class="transport"><button class="" data-act="play" title="재생 또는 일시정지 (K)" aria-label="재생 또는 일시정지 (K)"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button><button class="" data-act="restart" title="처음부터 재생" aria-label="처음부터 재생"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button><output>0:00</output><input aria-label="동작 영상 탐색" type="range" min="0" max="400" value="0" step="1"><output>0:20</output><button data-act="speed" aria-label="재생 속도">1×</button></div></section>
+<section data-track="joint" class="slide heldout" aria-label="14 보정에 쓰지 않은 58개 과제의 동시 성공 증가"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-stack"/></svg>공동 편집  /  새 과제 전체</div><h1>보정에 쓰지 않은 58개 과제의 동시 성공 증가</h1><p>같은 출발점에서 원래 영상과 바뀐 영상으로 두 번 모두 성공한 경우를 집계</p></header>
+<div class="gridHead"><div class="tabs" role="group" aria-label="시각 교란"><button data-switch="env" data-val="0" aria-pressed="true">합성 흐림</button><button data-switch="env" data-val="1" aria-pressed="false">평행이동</button></div><span>X-VLA · LIBERO-90 &nbsp; / &nbsp; 한 칸은 초기 상태 1개</span></div>
+<div class="statePlots"><div><div class="counts"><span>원본 정책</span><b id="priorCount"></b></div><div class="dots" id="baseDots"></div></div>
+<div><svg class="ico" aria-hidden="true"><use href="#i-stack"/></svg></div><div><div class="counts"><span>공동 편집 정책</span><b id="afterCount"></b></div><div class="dots" id="editedDots"></div></div></div>
+<div class="legend"><span>동시 성공</span><span>그 외</span><span id="keepCount"></span></div><div class="take"><span id="gridStory"></span><button class="moreStudy" data-jump="22" title="영상 수가 같아도 달라지는 보정 효과">영상 수를 맞춘 비교<svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></button></div></section>
+<section data-track="keep" class="slide keep" aria-label="15 보정 후에도 원래 영상의 출력을 유지하는 방법"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-shield"/></svg>기존 동작 보존  /  출력 보존 항</div><h1>보정 후에도 원래 영상의 출력을 유지하는 방법</h1><p>흐린 영상에 맞춰 가중치를 바꾸면 선명한 영상의 출력까지 달라질 수 있음</p></header>
+<div class="keepPanels">
+<div class="goalText"><div class="eyebrow">Protection term &nbsp; · &nbsp; 출력 보존 항</div>
+<h2>같은 영상을 입력해 <br>편집 전후의 출력 비교</h2>
+<p>원래 영상에서 시각 연결층의 출력이 달라지면 그 차이의 제곱을 보정 오차에 더함.</p>
+<div class="tabs" role="group" aria-label="출력 보존 항 설정"><button data-switch="keep" data-val="0" aria-pressed="true">보존 항 제외</button><button data-switch="keep" data-val="1" aria-pressed="false">보존 항 적용</button></div></div>
+<div class="keepChart"><div class="topline"><b>편집 전후의 연결층 출력</b><small>가상 예시 · 점선은 목표 10</small></div>
+<div class="kbar"><div><img class="" src="assets/start-clean.png" alt="선명한 책 정리 장면" draggable="false"><strong>Clean</strong><span>편집 전 10</span><b id="cleanVal">11.33</b></div><div class="meter"><i></i></div></div>
+<div class="kbar"><div><img class="" src="assets/start-blur.png" alt="흐린 책 정리 장면" draggable="false"><strong>Blur</strong><span>편집 전 6</span><b id="blurVal">8.67</b></div><div class="meter"><i></i></div></div>
+<div id="kEffect">Clean 출력 변화량 &nbsp; +1.33</div></div></div><div class="take">Ridge penalty는 변경량의 크기를, 출력 보존 항은 원래 영상에서의 출력 변화를 제한</div></section>
+<section data-track="keep" class="slide protect" aria-label="16 출력 보존 항으로 기존 동작의 실패율 감소"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-shield"/></svg>기존 동작 보존  /  변경 방향의 효과</div><h1>출력 보존 항으로 기존 동작의 실패율 감소</h1><p>세 모델에서 흐림과 평행이동을 각각 보정한 뒤 원래 영상으로 다시 평가</p></header>
+<div class="barlayout"><div class="barPanel"><div class="topline"><b>성공하던 동작의 실패율</b><small>6개 조건 평균</small></div>
+<div class="bar dim" style="--order:0"><span>보존 항 제외</span><div><i style="--end:38.3%"></i></div><b>38.3%</b></div><div class="bar " style="--order:1"><span>크기만 축소</span><div><i style="--end:16.7%"></i></div><b>16.7%</b></div><div class="bar teal" style="--order:2"><span>보존 항 적용</span><div><i style="--end:3.4%"></i></div><b>3.4%</b></div>
+</div><div class="callout"><span>크기만 축소한 경우 대비</span><h2>−13.3<span>%p</span></h2><small>감소 폭의 95% 신뢰구간 &nbsp; 6.6 ~ 20.2%p</small>
+<p>6개 조건 모두에서 실패율 감소</p></div></div><div class="take">같은 크기로 편집해도 원래 출력을 유지하는 방향을 택할 때 기존 동작을 더 많이 보존</div></section>
+<section class="slide closing" aria-label="17 다른 과제로 편집 방법을 옮길 때의 판단 기준"><header><div class="kicker">핵심 결론</div><h1>다른 과제로 편집 방법을 옮길 때의 판단 기준</h1><p>학회 제출을 위해 행동층 편집과 실물 검증 설계를 고도화 중</p></header>
+<div class="closingBody"><div class="summaryItems"><div data-track="rule"><b><svg aria-hidden="true" class="ico"><use href="#i-code"/></svg>규칙 재사용</b><h2>대상 과제의 보정 영상이 있으면 같은 코드로 재계산</h2><p>카메라 회전에서 변경량 복사보다 성공률이 19.7%p 높음</p></div><div data-track="joint"><b><svg aria-hidden="true" class="ico"><use href="#i-stack"/></svg>공동 편집</b><h2>보정 영상이 없으면 같은 시각 변화에 맞춘 공동 정책 평가</h2><p>흐림에서 동시 성공 72건 증가   ·   여러 변화를 함께 보정할 때는 한계</p></div><div data-track="keep"><b><svg aria-hidden="true" class="ico"><use href="#i-shield"/></svg>기존 동작 보존</b><h2>편집 크기와 원래 영상에서의 출력 변화를 함께 제한</h2><p>같은 편집 크기에서 기존 동작의 실패율이 16.7%에서 3.4%로 감소</p></div></div><div class="closingVisual"><img class="" src="assets/arm.png" alt="설명용 로봇 팔 렌더링" draggable="false"><span>WSP<em>4</em>VLA</span></div></div></section>
+<section class="slide extension" aria-label="18 행동층별 편집량 조절의 효과는 환경마다 다름"><header><div class="kicker">고도화  /  행동 모듈 편집</div><h1>행동층별 편집량 조절의 효과는 환경마다 다름</h1><p>여덟 개 행동층에 변경량을 균등하게 나누거나, 행동 오차를 더 줄이는 층에 많이 배분</p></header>
+<div class="forest"><div class="topline"><b>동시 성공률 차이 &nbsp; · &nbsp; 층별 배분 − 균등 배분</b><small>점은 추정값 &nbsp; · &nbsp; 선은 95% 신뢰구간</small></div>
+<svg viewBox="0 0 1210 264" role="img" aria-label="LIBERO-Plus에서 −0.13%p, Meta-World에서 +1.04%p">
+<line x1="391" y1="28" x2="391" y2="200" stroke="#e2e8f2" stroke-dasharray="6 5" stroke-width="2"/><text x="391" y="236" text-anchor="middle" fill="#63738e">-3%p</text><line x1="492" y1="28" x2="492" y2="200" stroke="#e2e8f2" stroke-dasharray="6 5" stroke-width="2"/><text x="492" y="236" text-anchor="middle" fill="#63738e">-2%p</text><line x1="593" y1="28" x2="593" y2="200" stroke="#e2e8f2" stroke-dasharray="6 5" stroke-width="2"/><text x="593" y="236" text-anchor="middle" fill="#63738e">-1%p</text><line x1="694" y1="28" x2="694" y2="200" stroke="#526583" stroke-dasharray="6 5" stroke-width="2"/><text x="694" y="236" text-anchor="middle" fill="#63738e">0%p</text><line x1="795" y1="28" x2="795" y2="200" stroke="#e2e8f2" stroke-dasharray="6 5" stroke-width="2"/><text x="795" y="236" text-anchor="middle" fill="#63738e">+1%p</text><line x1="896" y1="28" x2="896" y2="200" stroke="#e2e8f2" stroke-dasharray="6 5" stroke-width="2"/><text x="896" y="236" text-anchor="middle" fill="#63738e">+2%p</text><line x1="997" y1="28" x2="997" y2="200" stroke="#e2e8f2" stroke-dasharray="6 5" stroke-width="2"/><text x="997" y="236" text-anchor="middle" fill="#63738e">+3%p</text>
+<g transform="translate(0,70)"><text x="0" y="7">LIBERO-Plus</text>
+ <line x1="418.27" x2="943.47" y1="0" y2="0" class="ciLine"/>
+ <path d="M418.27 -12v24 M943.47 -12v24" stroke="#2360ee" stroke-width="3"/>
+ <circle cx="680.87" cy="0" r="9" fill="#2356ec"/><text x="1200" text-anchor="end" y="8">-0.13%p</text></g><g transform="translate(0,155)"><text x="0" y="7">Meta-World</text>
+ <line x1="709.1500000000001" x2="904.08" y1="0" y2="0" class="ciLine"/>
+ <path d="M709.1500000000001 -12v24 M904.08 -12v24" stroke="#2360ee" stroke-width="3"/>
+ <circle cx="799.04" cy="0" r="9" fill="#2356ec"/><text x="1200" text-anchor="end" y="8">+1.04%p</text></g>
+</svg></div><div class="take">두 환경에 공통된 이득은 불확실함   ·   Meta-World에서는 원본 대비 기존 동작의 성공률 하락</div></section>
+<section class="slide future" aria-label="19 실물 카메라 이동 후 동작 회복 검증 계획"><header><div class="kicker">고도화  /  실물 검증 제안</div><h1>실물 카메라 이동 후 동작 회복 검증 계획</h1><p>같은 물체 배치에서 카메라 이동 전후의 성공 여부를 모두 측정하는 설계안</p></header>
+<div class="futureWrap"><div class="futureImg"><img class="" src="assets/drawer-210-original.png" alt="원래 시점" draggable="false"><img class="" src="assets/drawer-210-rotated.png" alt="회전한 시점" draggable="false"><small>시점 변화의 예시 &nbsp; · &nbsp; LIBERO 시뮬레이션</small></div>
+<div class="futureText"><div><h3>보정 방식 4가지 비교</h3><p>원본 정책, 변경량 복사, 과제별 재계산, 영상 정렬</p></div>
+<div><h3>총 240회 평가 제안</h3><p>과제 3개 × 배치 10개 × 방법 4개 × 시점 2개</p></div>
+<div><h3>현장 비용과 실패 원인 기록</h3><p>영상 쌍 수집 시간, 배치 오차, 사람의 개입 횟수 측정</p></div></div></div><div class="take">현재까지의 행동 결과는 시뮬레이션에서 관찰   ·   실물 검증은 제안 단계</div></section>
+<section data-track="rule" class="slide replica" aria-label="20 10개 프로그램 모두 재계산이 복사보다 우세"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-code"/></svg>부록  /  규칙 재사용의 재현성</div><h1>10개 프로그램 모두 재계산이 복사보다 우세</h1><p>SmolVLA의 별도 평가 결과로, 그래프 한 행은 편집 프로그램 하나에 해당</p></header>
+<div class="repBody"><div class="sessions"><div class="topline"><b>회전 조건 성공 횟수 &nbsp; / &nbsp; 48회</b><div class="key"><span>복사</span><span>재계산</span><span>원본 29회</span></div></div><div class="session"><small>Astra</small><div class="axis"><i class="pin" style="left:37.5%">29</i><i class="segment" style="left:37.5%;width:33.333333333333336%;--order:0"></i><i class="endpin" style="left:70.83333333333333%">37</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:33.333333333333336%">28</i><i class="segment" style="left:33.333333333333336%;width:54.166666666666664%;--order:1"></i><i class="endpin" style="left:87.5%">41</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:12.5%">23</i><i class="segment" style="left:12.5%;width:58.333333333333336%;--order:2"></i><i class="endpin" style="left:70.83333333333333%">37</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:41.666666666666664%">30</i><i class="segment" style="left:41.666666666666664%;width:37.5%;--order:3"></i><i class="endpin" style="left:79.16666666666667%">39</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:54.166666666666664%">33</i><i class="segment" style="left:54.166666666666664%;width:8.333333333333334%;--order:4"></i><i class="endpin" style="left:62.5%">35</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:41.666666666666664%">30</i><i class="segment" style="left:41.666666666666664%;width:29.166666666666668%;--order:5"></i><i class="endpin" style="left:70.83333333333333%">37</i></div></div><div class="session"><small>Fable</small><div class="axis"><i class="pin" style="left:37.5%">29</i><i class="segment" style="left:37.5%;width:16.666666666666668%;--order:6"></i><i class="endpin" style="left:54.166666666666664%">33</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:37.5%">29</i><i class="segment" style="left:37.5%;width:20.833333333333332%;--order:7"></i><i class="endpin" style="left:58.333333333333336%">34</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:16.666666666666668%">24</i><i class="segment" style="left:16.666666666666668%;width:37.5%;--order:8"></i><i class="endpin" style="left:54.166666666666664%">33</i></div></div><div class="session"><small></small><div class="axis"><i class="pin" style="left:8.333333333333334%">22</i><i class="segment" style="left:8.333333333333334%;width:54.166666666666664%;--order:9"></i><i class="endpin" style="left:62.5%">35</i></div></div></div><div class="repInfo"><span>원본과 복사를 모두 상회</span><h2>10<small> / 10개</small></h2>
+<p>GPT-6.3-Astra &nbsp; 6개<br>Fable 5.2 &nbsp; 4개</p>
+<hr><b>기존 동작의 손실</b><p>원래 시점에서는 10개 중 9개 프로그램의 성공 횟수 감소</p></div></div></section>
+<section data-track="rule" class="slide cross" aria-label="21 다른 VLA 모델에서도 12개 조합 중 11개 개선"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-code"/></svg>부록  /  모델 간 규칙 재사용</div><h1>다른 VLA 모델에서도 12개 조합 중 11개 개선</h1><p>SmolVLA에서 얻은 세 규칙으로 X-VLA와 π₀.₅의 가중치 변경량을 각각 계산</p></header>
+<div class="crossBody"><div class="tableBlock"><div class="topline"><b>정상·교란 동시 성공 횟수 &nbsp; / &nbsp; 32회</b><small>괄호 안은 원본 대비 증감</small></div>
+<table><thead><tr><th>모델</th><th>교란</th><th>원본</th><th>분산 기반<br>규제</th><th>손목 특징<br>보존</th><th>특징<br>정규화</th></tr></thead><tbody><tr><th>X-VLA</th><td>흐림</td><td>2</td><td class="pos">12<span>+10</span></td><td class="pos">17<span>+15</span></td><td class="pos">17<span>+15</span></td></tr><tr><th>X-VLA</th><td>평행이동</td><td>11</td><td class="pos">15<span>+4</span></td><td class="pos">21<span>+10</span></td><td class="pos">21<span>+10</span></td></tr><tr><th>π₀.₅</th><td>흐림</td><td>8</td><td class="pos">16<span>+8</span></td><td class="pos">17<span>+9</span></td><td class="pos">16<span>+8</span></td></tr><tr><th>π₀.₅</th><td>평행이동</td><td>19</td><td class="pos">23<span>+4</span></td><td class="neg">15<span>-4</span></td><td class="pos">22<span>+3</span></td></tr></tbody></table></div>
+<div class="crossStat"><span>동시 성공 증가</span><h2>11<small> / 12</small></h2><p>편집 규칙 3개<br>모델 2개 × 교란 2종</p></div></div><div class="take">세 규칙의 평균 개선 폭은 원본 대비 +24.0%p   ·   95% 신뢰구간 +15.9 ~ +32.3%p</div></section>
+<section data-track="joint" class="slide budget" aria-label="22 같은 수의 영상이라도 대상 과제에서 수집할 때 유리"><header><div class="kicker"><svg aria-hidden="true" class="ico"><use href="#i-stack"/></svg>부록  /  공동 편집에 사용한 영상</div><h1>같은 수의 영상이라도 대상 과제에서 수집할 때 유리</h1><p>X-VLA의 보정 영상을 그룹당 64쌍으로 고정하고 영상 출처를 비교</p></header><div class="jointWrap"><div class="jointPanel"><div class="jointTitle"><div><img class="" src="assets/kitchen.png" alt="" draggable="false"><img class="" src="assets/kitchen-blur.png" alt="" draggable="false"></div><div><h3>합성 흐림</h3><small>정상·교란 동시 성공 횟수</small></div></div><div class="compactbar "><span>원본</span><div><i style="--end:12.5%;--order:0"></i></div><b>4<small> / 32</small></b></div><div class="compactbar "><span>외부 과제 영상</span><div><i style="--end:31.25%;--order:1"></i></div><b>10<small> / 32</small></b></div><div class="compactbar strong"><span>대상 과제 영상</span><div><i style="--end:78.125%;--order:2"></i></div><b>25<small> / 32</small></b></div><div class="diffline">대상 과제의 영상 사용 시 <b>15건 추가</b></div></div><div class="jointPanel"><div class="jointTitle"><div><img class="" src="assets/kitchen.png" alt="" draggable="false"><img class="" src="assets/kitchen-offset.png" alt="" draggable="false"></div><div><h3>평행이동</h3><small>정상·교란 동시 성공 횟수</small></div></div><div class="compactbar "><span>원본</span><div><i style="--end:43.75%;--order:0"></i></div><b>14<small> / 32</small></b></div><div class="compactbar "><span>외부 과제 영상</span><div><i style="--end:43.75%;--order:1"></i></div><b>14<small> / 32</small></b></div><div class="compactbar strong"><span>대상 과제 영상</span><div><i style="--end:62.5%;--order:2"></i></div><b>20<small> / 32</small></b></div><div class="diffline">외부 영상으로 보정 시 <b>원본과 동률</b></div></div></div><div class="take">평행이동에서는 다른 과제의 영상만으로 보정할 때 원본 대비 이득 없음</div></section>
+<section class="slide equations" aria-label="23 Ridge regression의 목적함수와 계수 선택"><header><div class="kicker">부록  /  편집 수식</div><h1>Ridge regression의 목적함수와 계수 선택</h1><p>세 항의 합이 최소가 되는 변경량 Δ를 계산해 원래 가중치에 더함</p></header>
+<div class="objective"><div><b>‖XΔᵀ − R‖²</b><span>보정 오차</span><p>X는 교란 입력 특징<br>R은 목표 출력 변화량</p></div>+<div><b>α ‖KΔᵀ‖²</b><span>출력 보존 항</span><p>K는 Clean 영상 등<br>출력을 유지할 입력 특징</p></div>+<div><b>λ ‖Δ‖²</b><span>Ridge penalty</span><p>가중치 변경량의<br>원소별 제곱합에 벌점 부여</p></div></div>
+<div class="coeffs"><div><strong>LLM 작성 규칙</strong><b>α = 2</b><span>λ는 회전 영상과 추가 참조 영상에서 구한 토큰 벡터 길이의 중앙값을 제곱한 값</span></div><div><strong>Fixed ridge</strong><b>α = 1</b><span>λ = tr(XᵀX) / d &nbsp; · &nbsp; 입력 특징의 제곱합을 입력 차원 d로 나눈 값</span></div></div></section>
+<section class="slide gallery" aria-label="24 원고 그림으로 보는 실험 설계와 결과"><header><div class="kicker">부록  /  논문 그림</div><h1>원고 그림으로 보는 실험 설계와 결과</h1><p></p></header>
+<div class="figureBox"><div class="figList"><button data-fig="1" aria-pressed="true">규칙과 가중치의 공유</button><button data-fig="2" aria-pressed="false">영상 보정과 동작 평가</button><button data-fig="3" aria-pressed="false">행동 회복과 보존</button><button data-fig="4" aria-pressed="false">복구 사례의 겹침</button><button data-fig="5" aria-pressed="false">영상 쌍의 대응</button></div>
+<button class="bigFig" data-act="zoom" title="원본 그림 확대"><img class="" src="assets/f1.png" alt="규칙과 가중치의 공유" draggable="false"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg></button></div></section>
+<section class="slide refs" aria-label="25 연구 자료와 선행연구"><header><div class="kicker">부록  /  참고자료</div><h1>연구 자료와 선행연구</h1><p>WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models</p></header><div class="links"><a target="_blank" rel="noreferrer" href="https://dsba-lab.github.io/WSP4VLA/"><b>WSP4VLA 프로젝트</b><span>Kim et al. · 연구 개요와 시뮬레이션 사례</span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a><a target="_blank" rel="noreferrer" href="https://github.com/DSBA-Lab/WSP4VLA"><b>WSP4VLA 공개 코드</b><span>DSBA Lab · 공개본 구현과 결과표</span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a><a target="_blank" rel="noreferrer" href="https://rikiyat.github.io/blog/weight-space-programming/"><b>Sparks of Weight-Space Programming</b><span>Takehi et al. · WSP의 원리</span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2612.10458"><b>Patch, Don’t Retrain</b><span>Koterov et al. · 로봇의 오차 보정</span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2611.25476"><b>WeightCode</b><span>Bo Li et al. · 편집 코드 재사용</span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2612.16706"><b>Learn, Then Edit (ALTER)</b><span>Zirui Li et al. · 기존 기술 보존</span><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a></div><div class="take"><a class="license" href="assets/licenses.txt" target="_blank">시각 자료와 글꼴의 라이선스</a></div></section></div></main>
+<footer class="chrome">
+<div id="pager" aria-live="polite"><b>01</b><span>/</span><span id="total"></span></div>
+<div class="progress" role="group" aria-label="슬라이드로 이동"></div>
+<button class="turn" data-act="prev" title="이전 슬라이드 (←)" aria-label="이전 슬라이드"><svg class="ico"><use href="#i-left"/></svg></button>
+<button class="turn" data-act="next" title="다음 슬라이드 (→)" aria-label="다음 슬라이드"><svg class="ico"><use href="#i-right"/></svg></button>
+</footer></div>
+<aside id="notes" hidden><div class="asidehead"><b>슬라이드 노트</b>
+<button data-act="popup" aria-label="발표자 창 열기" title="발표자 창 열기 (P)"><svg class="ico"><use href="#i-popup"/></svg></button>
+<button data-act="notes" aria-label="노트 닫기" title="노트 닫기"><svg class="ico"><use href="#i-close"/></svg></button></div><div id="noteBody"></div></aside></div>
+<dialog id="overview"><div class="asidehead"><b>슬라이드 목차</b><button data-act="close" aria-label="목차 닫기"><svg class="ico"><use href="#i-close"/></svg></button></div>
+<div class="toc"></div><div class="tips"><kbd>←</kbd><kbd>→</kbd> 슬라이드 이동 <kbd>G</kbd> 연구 흐름 <kbd>N</kbd> 노트 <kbd>P</kbd> 발표자 창 <kbd>F</kbd> 전체 화면 <kbd>K</kbd> 영상 재생 <kbd>Esc</kbd> 닫기</div></dialog>
+<dialog id="zoom"><button data-act="close" aria-label="그림 닫기"><svg class="ico"><use href="#i-close"/></svg></button><img alt="확대한 논문 그림"></dialog>
+<script id="metadata" type="application/json">[
+  {
+    "sec": "연구 소개",
+    "title": "WSP4VLA",
+    "notes": [
+      [
+        "연구 질문",
+        "카메라가 움직이거나 화면이 흐려진 뒤 로봇이 익숙한 과제에 실패할 때, 한 과제에서 얻은 보정을 다른 과제에도 적용할 수 있는지 검증함."
+      ],
+      [
+        "핵심 구분",
+        "가중치를 바꾸는 계산 규칙과 그 규칙으로 구한 변경량의 재사용을 구분함. 달라진 환경에서의 행동 회복과 기존 능력의 보존을 함께 측정함."
+      ],
+      [
+        "공동 연구진",
+        "Hankyeol Kim, Jinwoo Park, Woojun Lee, Jaeik Park, Pilsung Kang. 표지는 연구에 사용한 로봇 팔의 구조를 바탕으로 제작한 설명용 렌더링임."
+      ]
+    ],
+    "source": "WSP4VLA · Physical AI Team Meeting"
+  },
+  {
+    "sec": "배경  /  Weight Space Programming (WSP)",
+    "title": "원하는 동작을 설명하면 LLM이 가중치 편집 코드를 작성",
+    "notes": [
+      [
+        "WSP의 역할",
+        "대규모 언어 모델(LLM)이 원본 모델의 가중치와 관측 자료를 살펴보고, 어느 층의 값을 어떻게 바꿀지 코드로 작성함. 이 코드가 계산한 변경량 Δ를 원래 가중치 W에 더함."
+      ],
+      [
+        "센서 예시",
+        "입력 10과 가중치 2의 곱은 20임. 센서 교체로 입력이 5가 되면 출력이 10으로 감소함. 가중치를 4로 바꾸면 다시 20을 얻음. 원리 설명을 위한 가상 수치임."
+      ],
+      [
+        "이번 연구의 범위",
+        "한 번 만든 코드를 새 관측에 다시 적용할 수 있는지 검증함. 로봇의 동작을 결정할 때는 편집 프로그램을 작성한 LLM을 추가로 호출할 필요가 없음."
+      ]
+    ],
+    "source": "Takehi et al. (2026) · 원고 §2–3, 부록 C"
+  },
+  {
+    "sec": "연구 동기  /  NeurIPS 2026 · Paris",
+    "title": "파리에서 시작한 VLA 연구",
+    "notes": [
+      [
+        "개인적 계기",
+        "NeurIPS 2026 파리에서 KAIST 석사과정생에게 들은 사례임. Safety를 소폭 낮추려 했는데 예상보다 큰 행동 변화가 나타났다는 일화로, 본 연구에서 측정한 결과는 아님."
+      ],
+      [
+        "처음 세운 가설",
+        "몇 번의 프롬프트로 기존 모델의 가중치를 직접 수정해 반복적인 추가 학습 없이 강력한 모델을 얻을 수 있다면, WSP가 유효한 training method로 자리 잡을 가능성이 있다고 판단함."
+      ],
+      [
+        "VLA 연구로 이어진 이유",
+        "연구를 시작할 당시 VLA에 WSP를 적용한 선행 사례가 드물다고 보고 빠른 실증을 목표로 삼음. 현재는 학회 제출을 위해 편집 범위와 검증 방법을 고도화 중임."
+      ]
+    ],
+    "source": "연구자의 개인적 경험 · NeurIPS 2026, Paris"
+  },
+  {
+    "sec": "배경  /  선행연구",
+    "title": "WSP로 오류를 고치고 기존 기술을 보존한 선행연구",
+    "notes": [
+      [
+        "선행연구의 범위",
+        "Patch, Don’t Retrain은 로봇 정책의 오류를 직접 수정한 사례임. WeightCode는 서로 다른 모델에서 편집 코드를 재사용할 수 있는지 검증함."
+      ],
+      [
+        "기존 기술의 보존",
+        "ALTER는 fine-tuning 뒤 기존 과제에서 나타나는 성능 저하를 줄이기 위해 추가 가중치의 작동 조건을 편집함."
+      ],
+      [
+        "본 연구의 질문",
+        "같은 로봇 정책으로 여러 과제를 수행할 때 새로운 과제의 영상이 필요한 조건, 그 과제만의 가중치가 필요한 조건, 기존 능력의 보존 여부를 분리해 검토함."
+      ]
+    ],
+    "source": "원고 §2 · 원문 링크는 마지막 참고자료에 수록"
+  },
+  {
+    "sec": "연구 흐름",
+    "title": "과제 간 재사용과 기존 동작 보존",
+    "notes": [
+      [
+        "규칙 재사용",
+        "카메라가 회전했을 때 같은 편집 코드를 새 과제의 영상에 적용하면, 이전 과제의 변경량을 복사할 때보다 성공률이 19.7%p 높음. 재계산에는 대상 과제의 영상이 필요함."
+      ],
+      [
+        "공동 편집",
+        "32개 과제의 영상을 모아 만든 정책을 보정에 쓰지 않은 58개 과제에 적용함. 같은 초기 상태에서 원래 영상과 흐린 영상으로 각각 성공한 경우가 116개 중 11개에서 83개로 증가함. 다른 시각 변화에서도 항상 같은 이득이 보장되지는 않음."
+      ],
+      [
+        "기존 동작 보존",
+        "원래 영상에서 잘하던 동작이 편집 뒤 실패하는 비율을 비교함. 변경량의 크기를 맞춰도 시각 연결층의 출력을 유지하는 방향으로 편집하면 실패율이 낮아짐. 세 행은 서로 다른 실험과 지표를 사용함."
+      ]
+    ],
+    "source": "WSP4VLA · 원고 표 1, 15, 19 · 세 가지 핵심 비교"
+  },
+  {
+    "sec": "공통 방법  /  Vision-Language-Action",
+    "title": "VLA에서 편집할 위치는 시각 연결층",
+    "notes": [
+      [
+        "시각 정보의 경로",
+        "Vision encoder가 영상을 숫자 벡터로 변환하고, visual projection이 이를 뒷단 모델에 맞는 차원으로 바꿈. SmolVLA에서는 토큰마다 12,288개 입력을 960개 출력으로 변환함."
+      ],
+      [
+        "보정할 위치",
+        "대표 프로그램은 이 시각 연결층의 가중치만 수정함. 여기서 출력은 연결층을 통과한 특징 벡터를 뜻함. 실제 로봇의 행동 성공 여부는 별도 평가함."
+      ],
+      [
+        "입력 전환",
+        "사진은 시뮬레이션 장면이며 격자와 곡선은 계산 과정을 나타내는 개념도임. 아래 버튼으로 시각 변화에 따른 입력 예시를 확인할 수 있음."
+      ]
+    ],
+    "source": "원고 §3.2, §4.1 · 그림 2(a–b)"
+  },
+  {
+    "sec": "공통 방법  /  Visual changes",
+    "title": "시뮬레이션에서 비교한 다섯 가지 시각 변화",
+    "notes": [
+      [
+        "카메라 회전",
+        "LIBERO 서랍 과제에서 카메라를 35° 회전함. 같은 행동을 원래 시점에서 재생해 로봇 상태가 같은 순간의 영상 쌍을 확보함."
+      ],
+      [
+        "합성 변화",
+        "흐림·그림자·평행이동은 LIBERO-90의 주방 장면에, 부분 가림은 Meta-World의 커피 과제 장면에 적용한 예시임. 모든 환경에서 다섯 조건을 전부 평가한 것은 아님."
+      ],
+      [
+        "비교 방법",
+        "슬라이더를 왼쪽으로 옮기면 원래 영상, 오른쪽으로 옮기면 시각 변화가 적용된 영상이 보임. 바뀐 영상에서도 같은 과제를 완료하는지 평가함."
+      ]
+    ],
+    "source": "원고 그림 2(a) · LIBERO, LIBERO-90, Meta-World"
+  },
+  {
+    "sec": "공통 방법  /  영상 쌍",
+    "title": "같은 순간의 두 영상으로 보정 목표 설정",
+    "notes": [
+      [
+        "영상 쌍의 단위",
+        "동일 초기 상태에서 행동을 재생하고 로봇 상태와 손목 카메라 영상의 일치를 확인함. 물체를 추적해 픽셀 위치를 맞추는 방식은 사용하지 않음. 회전된 카메라로 기록한 행동을 원래 시점에서 재생함. 원래 영상과 회전 영상이 시각 연결층을 통과한 뒤 비슷한 출력을 내도록 보정함."
+      ],
+      [
+        "비교 결과",
+        "같은 영상 767쌍에서 목표 출력만 바꾼 별도 시험. 정확한 대응은 117/144회, 평균 출력은 101/144회, 섞은 대응 두 번은 83·90/144회 성공함."
+      ],
+      [
+        "해석 범위",
+        "평균 목표 대비 추가 성공 16건은 기존 성공 손실 감소 12건과 추가 복구 4건의 합임. 다른 체크포인트와 설정에서는 정확한 대응과 섞은 대응이 7/20회로 같았음."
+      ]
+    ],
+    "source": "원고 §3.2, 부록 A · 그림 5 · LIBERO 서랍 과제"
+  },
+  {
+    "sec": "공통 방법  /  Ridge regression",
+    "title": "Ridge regression으로 가중치 변경량 계산",
+    "notes": [
+      [
+        "기본 원리",
+        "Ridge regression은 최소제곱법에 회귀계수의 제곱합에 비례하는 비용을 추가하는 선형 회귀 방법임. 이번 연구에서는 가중치 변경량 Δ가 회귀계수에 해당함."
+      ],
+      [
+        "예시 계산",
+        "한 개의 변경량만 고려할 때 (Δ − 1)² + λΔ²을 최소화하는 값은 Δ = 1/(1+λ)임. λ = 0일 때 1, λ = 1일 때 0.5, λ = 4일 때 0.2임."
+      ],
+      [
+        "로봇 모델에 적용",
+        "실제 입력 특징과 목표 출력의 차이로 행렬 형태의 Δ를 계산함. 연결층이 선형이므로 반복 역전파 없이 연립방정식을 한 번 풀어 계산 가능함. Fixed ridge는 사람이 계수 산정 공식을 미리 정한 비교 방법임. 편집 프로그램은 LLM이 정한 공식을 사용함."
+      ]
+    ],
+    "source": "원고 §3.2 · 수치 예시는 Ridge penalty의 효과를 설명하기 위한 단순화"
+  },
+  {
+    "sec": "실험 설계  /  세 가지 보정 방식",
+    "title": "변경량 복사, 과제별 재계산, 공동 편집",
+    "notes": [
+      [
+        "변경량 복사",
+        "처음 보정한 과제에서 미리 구한 변경량을 다른 과제에 그대로 적용함. 대상 과제에서 보정 영상을 수집하지 않아도 됨."
+      ],
+      [
+        "과제별 재계산",
+        "기존 코드를 고정한 채 각 과제의 영상으로 원본 가중치에서 출발해 매번 다시 계산함. 과제 수만큼 전용 정책이 생김."
+      ],
+      [
+        "공동 편집",
+        "여러 과제의 보정 자료를 모아 하나의 변경량을 계산함. 보정에 참여한 과제와 제외한 과제에서의 효과를 구분함. 복사와 공동 편집은 모두 한 정책을 사용할 수 있으며 두 분류는 겹칠 수 있음."
+      ]
+    ],
+    "source": "원고 §3.3, §4.2 · 그림 1"
+  },
+  {
+    "sec": "규칙 재사용  /  카메라 회전",
+    "title": "카메라 회전 시 과제별 재계산으로 성공률 상승",
+    "notes": [
+      [
+        "Fixed ridge regression",
+        "Ridge regression에서 출력 보존과 변경량 규제의 강도를 정하는 공식을 사전에 고정함. 가중치 변경량 Δ 자체는 각 과제의 영상으로 새로 계산함. LLM이 작성한 규칙과 같은 영상으로 비교함. 계수의 차이는 부록에 제시함."
+      ],
+      [
+        "보정 영상의 차이",
+        "복사는 처음 보정한 3개 과제의 영상 158쌍, 재계산은 대상 과제 12개의 총 767쌍을 사용함. 보정과 평가의 카메라 각도는 ±20°, ±35°로 동일하며 초기 상태는 다름. 12개 과제 × 4개 각도 × 10개 초기 상태 × 2개 정책 난수 시드로 방법별 960회 평가함. 원본 572회, 복사 557회, 재계산 746회, Fixed ridge 755회 성공함."
+      ],
+      [
+        "효과의 범위",
+        "복사 대비 순증 189건 중 131건은 Object 과제 3개에 집중됨. LLM의 재계산과 Fixed ridge의 차이는 −0.9%p이고 95% 신뢰구간은 −4.4~+2.3%p임. 우위나 동등성을 입증하기 어려움. 복사에서 재계산으로 바꾸면서 255건은 실패에서 성공, 66건은 성공에서 실패로 전환됨. 두 LLM이 만든 10개 프로그램을 사용한 별도 48회 평가에서도 모두 복사보다 재계산이 우세함."
+      ]
+    ],
+    "source": "원고 §5.1 · 표 1, 부록 B",
+    "track": "rule"
+  },
+  {
+    "sec": "공동 편집  /  보정에 사용한 과제",
+    "title": "두 환경에서 달랐던 공동 편집의 효과",
+    "notes": [
+      [
+        "흐림",
+        "32개 과제에서 8쌍씩 총 256쌍을 사용함. 공동 정책은 흐림으로 사라진 정상 성공 54건 중 41건을 복구함. 개별 편집 대비 성공률 차이의 95% 신뢰구간은 0을 포함함."
+      ],
+      [
+        "그림자와 가림",
+        "16개 과제의 125장에 두 교란을 각각 합성해 총 250쌍을 구성함. 과제와 교란을 동시에 통합하므로 두 요인의 효과를 구분하기 어려움. 과제와 교란을 따로 처리하는 개별 정책은 과제 16개와 교란 2종의 조합으로 총 32개임."
+      ],
+      [
+        "범위",
+        "이 장은 보정에 참여한 과제의 별도 시작 상태에서 시험한 결과임. 양쪽 그래프의 대괄호는 95% 신뢰구간임. 서로 다른 환경의 절대 성공률은 직접 비교하기 어려움."
+      ]
+    ],
+    "source": "원고 §5.2 · 표 2, 부록 B",
+    "track": "joint"
+  },
+  {
+    "sec": "공동 편집  /  새 과제 시뮬레이션",
+    "title": "흐린 영상에서 책 정리 동작을 회복한 사례",
+    "notes": [
+      [
+        "세 가지 비교",
+        "Blur에서는 흐린 영상을, Clean에서는 원래 영상을 두 정책에 입력함. 입력 비교에서는 원본 정책에 서로 다른 영상을 입력함. 로봇이 실제로 받은 첫 장면은 각 영상 아래의 작은 사진임. 큰 영상은 동작을 확인하기 위한 선명한 관찰 화면임."
+      ],
+      [
+        "회복과 보존",
+        "흐림 조건에서 원본은 400단계까지 실패하고 공동 편집은 123단계에 성공함. 원래 영상에서도 원본은 122단계, 공동 편집은 121단계에 성공함. 같은 초기 상태와 난수를 사용함."
+      ],
+      [
+        "일반화의 범위",
+        "뒤쪽 칸에 책을 넣는 과제는 보정에서 제외됨. 왼쪽과 오른쪽 칸에 책을 넣는 과제는 보정에 포함됐고 같은 배경을 공유함. 완전히 낯선 환경에서의 성능은 미확인 상태임."
+      ]
+    ],
+    "source": "X-VLA · LIBERO-90 책 정리 과제의 시뮬레이션 기록 · 원고 그림 1, 2(c)",
+    "track": "joint"
+  },
+  {
+    "sec": "공동 편집  /  새 과제 전체",
+    "title": "보정에 쓰지 않은 58개 과제의 동시 성공 증가",
+    "notes": [
+      [
+        "설계",
+        "LIBERO-90의 보정용 32개 과제를 제외한 나머지 58개 과제에서 각 2개 시작을 평가함. 교란마다 정책 하나를 유지하고 평가 과제에서는 보정 영상을 수집하지 않음. 두 격자의 같은 위치는 동일한 출발 상태임. 보정에 사용한 영상은 32개 과제에서 8쌍씩 수집한 총 256쌍임. 동시 성공은 두 성공률을 확인한 이후 추가한 탐색 지표임."
+      ],
+      [
+        "합성 흐림",
+        "원본의 정상 성공 112건 중 흐림으로 실패한 101건에서 74건을 복구함. 기존 정상 성공 110건을 유지하고 1건을 새로 얻어 편집 후 정상 성공은 111건임. 58개 과제 중 44개는 동시 성공이 증가하고 13개는 같으며 1개는 감소함."
+      ],
+      [
+        "평행이동",
+        "원본 47건에서 66건으로 동시 성공이 증가함. 보정 과제와 평가 과제 간에 배경이나 지시문이 일부 겹침. 사전학습 노출 여부도 확인하지 않음."
+      ]
+    ],
+    "source": "원고 부록 E · 표 15 · LIBERO-90 초기 상태별 평가 기록",
+    "track": "joint"
+  },
+  {
+    "sec": "기존 동작 보존  /  출력 보존 항",
+    "title": "보정 후에도 원래 영상의 출력을 유지하는 방법",
+    "notes": [
+      [
+        "출력의 의미",
+        "여기서 출력은 영상 특징이 시각 연결층을 통과한 후의 숫자 벡터임. 같은 원래 영상에서 편집 전후의 차이가 작도록 하는 비용이 protection term임. 가중치 크기에 부과하는 ridge penalty와 역할이 다름."
+      ],
+      [
+        "가상 수치의 근거",
+        "두 가중치의 변경량을 a, b로 두고 Clean 출력은 10+a, Blur 출력은 6+a+b로 설정함. 목적함수는 (a+b−4)² + αa² + a² + b²임. α를 0에서 2로 올리면 Clean 출력 변화가 1.33에서 0.57로 감소함."
+      ],
+      [
+        "해석",
+        "이 예시에서는 원래 값을 더 잘 지키는 대신 Blur 출력은 목표에서 조금 멀어짐. 실제 실험에서는 정상 및 교란 조건의 로봇 행동을 모두 측정해 효과를 확인함."
+      ]
+    ],
+    "source": "원고 §3.2 · Protection term의 효과를 보여 주는 가상 회귀 예시",
+    "track": "keep"
+  },
+  {
+    "sec": "기존 동작 보존  /  변경 방향의 효과",
+    "title": "출력 보존 항으로 기존 동작의 실패율 감소",
+    "notes": [
+      [
+        "기존 성공 손실률",
+        "SmolVLA, X-VLA, π₀.₅에 흐림과 평행이동을 각각 적용함. 원래 영상에서 성공하던 사례 중 편집 뒤 실패로 바뀐 비율임. 백분율은 여섯 조건의 동일 가중 평균이고 횟수는 손실 건수의 합임. 보존 항 제외 시 60건, 크기만 축소 시 27건, 보존 항 적용 시 5건의 기존 성공을 잃음."
+      ],
+      [
+        "크기만 축소",
+        "출력 보존 항을 뺀 채 계산한 Δ의 방향을 유지하고, 크기만 보존 항을 적용한 Δ와 같게 줄임. 이때 손실률은 16.7%임. 보존 항을 넣어 방향까지 바꾸면 3.4%로 낮아짐."
+      ],
+      [
+        "동시 성공의 불확실성",
+        "동시 성공은 크기만 축소했을 때 80/192, 출력 보존 항 적용 시 92/192임. 차이는 +6.25%p이고 95% 신뢰구간은 −1.56~+14.06%p임. 기존 능력을 보존해도 바뀐 영상에서 성공률이 항상 오르지는 않음."
+      ]
+    ],
+    "source": "원고 §5.6 · 표 19",
+    "track": "keep"
+  },
+  {
+    "sec": "핵심 결론",
+    "title": "다른 과제로 편집 방법을 옮길 때의 판단 기준",
+    "notes": [
+      [
+        "판단 순서",
+        "보정 영상을 얻을 수 있는 과제의 범위, 같은 종류의 교란이 반복되는지, 보존해야 할 기존 동작이 무엇인지 먼저 확인함."
+      ],
+      [
+        "기여",
+        "편집 규칙의 전이와 변경량의 공유가 성립하는 조건을 구분함. 동일한 편집 크기에서 출력 보존 항을 적용하면 기존에 성공하던 동작을 더 많이 유지함."
+      ],
+      [
+        "한계",
+        "LLM 설계의 우월성, fine-tuning 대비 총비용 절감, 여러 번의 연속 편집에서의 안정성과 실물 로봇 효과는 미확인 상태임. 학회 제출을 위해 행동 모듈의 가중치 편집과 실물 검증 설계를 고도화 중임."
+      ]
+    ],
+    "source": "WSP4VLA · 원고 §5–7 · 고도화와 세부 근거는 다음 장부터 수록"
+  },
+  {
+    "sec": "고도화  /  행동 모듈 편집",
+    "title": "행동층별 편집량 조절의 효과는 환경마다 다름",
+    "notes": [
+      [
+        "목표",
+        "학회 제출을 위해 편집 범위를 넓히고 검증 방법을 고도화 중임. 시각 연결층과 로봇의 행동을 생성하는 층을 따로 또는 함께 편집한 뒤, 행동층 사이의 변경량 배분 방식에 집중함."
+      ],
+      [
+        "배분 방식",
+        "보정 과정에서 각 층의 중간 출력인 활성값을 바꿔 보고 행동 오차가 얼마나 줄어드는지 측정함. 이 점수로 변경량을 나눈 방식과 여덟 층에 고르게 나눈 방식을 비교함. 층별 방향과 전체 편집 크기를 통제함."
+      ],
+      [
+        "검증 결과",
+        "두 환경의 74개 과제에서 네 가지 시각 변화를 포함해 총 18,020회 평가함. 동시 성공률 차이는 LIBERO-Plus에서 −0.13%p, Meta-World에서 +1.04%p임. Meta-World에서 층별 배분은 원본 정책보다 원래 영상과 바뀐 영상의 개별 성공률이 각각 5.80%p와 1.93%p 낮았음."
+      ]
+    ],
+    "source": "고도화 · LIBERO-Plus 및 Meta-World의 행동층 배분 비교"
+  },
+  {
+    "sec": "고도화  /  실물 검증 제안",
+    "title": "실물 카메라 이동 후 동작 회복 검증 계획",
+    "notes": [
+      [
+        "현재의 한계",
+        "모든 행동 결과는 시뮬레이션에서 얻음. 양팔 조작 시뮬레이션 ALOHA에서는 정상 원본 성공도 최대 2/16회로 복구 기회가 적었고 복구 사례를 확인하지 못함."
+      ],
+      [
+        "제안 설계",
+        "처음 보정한 2개 과제와 평가 3개 과제를 구분함. 변경량 복사는 2개 과제에서 각 8쌍, 과제별 재계산과 영상 정합은 평가 과제별 16쌍을 사용하도록 제안함."
+      ],
+      [
+        "판정 기준",
+        "회전 조건에서 재계산이 원본과 복사를 모두 앞서는지, 양쪽 성공이 늘고 기존 정상 성공이 유지되는지 확인함. 240회는 제안된 평가량이며 실물에서 실험하지 않음."
+      ]
+    ],
+    "source": "고도화 · 실물 로봇 검증 설계안 · 원고 §6"
+  },
+  {
+    "sec": "부록  /  규칙 재사용의 재현성",
+    "title": "10개 프로그램 모두 재계산이 복사보다 우세",
+    "notes": [
+      [
+        "편집 규칙 생성",
+        "GPT-6.3-Astra가 작성한 6개와 Fable 5.2가 작성한 4개 프로그램을 비교함. 각 경우에 처음 검증을 통과한 후보를 사용함."
+      ],
+      [
+        "비교 방법",
+        "앞서 본 960회 평가와 별개로 12개 과제에서 초기 상태 2개와 회전 각도 2개를 조합해 48회 평가함. 원래 시점은 24회 평가함."
+      ],
+      [
+        "이득과 한계",
+        "10개 모두에서 재계산이 복사와 원본(29/48)을 앞섬. Fixed ridge(38/48)를 앞선 경우는 41회와 39회로 두 개임. 원래 시점에서 10개 중 9개 프로그램의 성공 횟수가 감소함."
+      ]
+    ],
+    "source": "원고 §5.7 · 표 7, 18 · 회전 조건 재현성 평가",
+    "track": "rule"
+  },
+  {
+    "sec": "부록  /  모델 간 규칙 재사용",
+    "title": "다른 VLA 모델에서도 12개 조합 중 11개 개선",
+    "notes": [
+      [
+        "규칙의 차이",
+        "분산 기반 규제는 특징의 분산 등에 따라 규제 강도를 정함. 손목 특징 보존은 손목 카메라 영상의 표현도 유지하도록 함. 특징 정규화는 연결층 출력의 크기를 조정함."
+      ],
+      [
+        "설계",
+        "시각 연결층만 편집하는 규칙 중 대표 프로그램 이외의 세 가지를 평가함. 8개 과제의 같은 영상 64쌍을 두 모델에 제공하고 별도 32개 과제에서 동시 성공을 평가함. 모델마다 Δ는 따로 계산함."
+      ],
+      [
+        "예외",
+        "손목 특징 보존 규칙을 적용한 π₀.₅의 평행이동에서 동시 성공이 19회에서 15회로 감소함. 12개 조합은 평가 과제와 초기 상태를 공유하며, 각각의 통계적 유의성은 확인되지 않음."
+      ]
+    ],
+    "source": "원고 §5.7 · 부록 F–G, 표 20",
+    "track": "rule"
+  },
+  {
+    "sec": "부록  /  공동 편집에 사용한 영상",
+    "title": "같은 수의 영상이라도 대상 과제에서 수집할 때 유리",
+    "notes": [
+      [
+        "동일 영상 예산",
+        "LIBERO-90의 평가 과제 32개를 8개씩 네 그룹으로 구분함. 그룹마다 대상 8개 또는 외부 8개 과제에서 8쌍씩 수집해 공동 편집함. 외부 과제는 두 배정의 평균임."
+      ],
+      [
+        "영상 출처의 효과",
+        "흐림 조건의 외부 영상은 개별 사용 시 4회, 합치면 10회 성공함. 같은 수의 대상 과제 영상을 합치면 25회 성공함. 앞서 256쌍을 쓴 58개 과제 전이와 설정이 다름."
+      ],
+      [
+        "입력 영상 처리 대조",
+        "평행이동의 경계 픽셀 반복을 감지해 영상을 되돌린 경우 27/32회 성공함. 합성 교란의 단서를 이용한 방법으로 실물 카메라에서 동일한 단서가 생긴다는 보장은 없음."
+      ]
+    ],
+    "source": "원고 §5.6 · 부록 E, 표 16",
+    "track": "joint"
+  },
+  {
+    "sec": "부록  /  편집 수식",
+    "title": "Ridge regression의 목적함수와 계수 선택",
+    "notes": [
+      [
+        "선형층",
+        "원본 연결층 W의 출력에 더해지는 변화는 XΔᵀ임. R은 원래 시점의 출력에서 교란 시점의 출력을 뺀 값임. 각 노름은 프로베니우스 노름임."
+      ],
+      [
+        "계수의 역할",
+        "α는 기존 출력이 변할 때 부과하는 비용, λ는 변경량 자체의 크기에 부과하는 비용을 조절함. 카메라 회전 조건에서 LLM이 작성한 규칙은 α = 2이고 Fixed ridge는 α = 1임. 두 방식 모두 λ의 수치는 보정 영상에 따라 달라질 수 있음."
+      ],
+      [
+        "해법",
+        "선형 연립방정식을 촐레스키 분해로 풀어 얻은 변경량을 원본 가중치에 더함. 다른 모든 층의 가중치는 그대로 유지함."
+      ]
+    ],
+    "source": "원고 §3.2 식 1–2, §5.1, 부록 D"
+  },
+  {
+    "sec": "부록  /  논문 그림",
+    "title": "원고 그림으로 보는 실험 설계와 결과",
+    "notes": [
+      [
+        "실험 설계",
+        "그림 1은 책을 정리함에 넣는 세 과제에서 규칙 재사용과 공동 편집을 설명함. 그림 2는 교란 종류와 시각 연결층의 보정 원리, 실제 평가 장면을 제시함."
+      ],
+      [
+        "결과",
+        "그림 3은 교란 성공과 동시 성공의 차이, 그림 4는 원천과 대상 과제에서 구한 정책의 복구 사례 교집합을 표시함. 그림 4는 사후 비교임."
+      ],
+      [
+        "대응",
+        "그림 5는 동일한 영상을 유지한 상태에서 목표 프레임을 정확히 맞추거나 섞어 배정한 조건임."
+      ]
+    ],
+    "source": "WSP4VLA · 원고 그림 1–5"
+  },
+  {
+    "sec": "부록  /  참고자료",
+    "title": "연구 자료와 선행연구",
+    "notes": [
+      [
+        "연구 범위",
+        "시각 연결층의 편집과 과제 간 일반화를 다룬 연구에 행동층 편집을 포함한 고도화 진행 상황과 실물 검증 제안을 추가함. 공개판의 수록 범위와 차이가 있을 수 있음."
+      ],
+      [
+        "공동 연구진",
+        "Hankyeol Kim, Jinwoo Park, Woojun Lee, Jaeik Park, Pilsung Kang."
+      ],
+      [
+        "시각 자료",
+        "논문 그림과 저장된 연구 기록을 사용함. X-VLA 동작은 원기록과 대조해 시뮬레이터 자세를 두 시점에서 렌더링함. 표지는 robosuite 로봇 모델로 제작한 설명용 렌더링임."
+      ]
+    ],
+    "source": "WSP4VLA · 연구 자료 및 고도화 진행 상황"
+  }
+]</script>
+<script src="states.js"></script><script src="deck.js"></script>
+</body></html>
