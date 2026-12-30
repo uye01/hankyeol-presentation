@@ -23,6 +23,9 @@ header,.brand,.back,.pdf,.info,.source,.archive li {display:flex;align-items:cen
 header {justify-content:space-between;height:clamp(78px,10vh,96px);border-bottom:1px solid var(--rule)}
 .brand {gap:10px;font-size:21px;line-height:1;font-weight:780;letter-spacing:-.035em}
 .source,.back {gap:8px;color:#3f506b;font-weight:610;font-size:16px;min-height:46px}
+.profile-links {display:flex;align-items:center;gap:clamp(16px,2.2vw,30px)}
+.homepage {color:var(--blue)}
+.homepage:hover {text-decoration:underline;text-underline-offset:4px}
 .source svg {width:17px;height:17px;stroke-width:2}
 .back:hover svg {transform:translateX(-3px)}
 .source:hover svg {transform:translate(2px,-2px)}
@@ -124,7 +127,13 @@ header {justify-content:space-between;height:clamp(78px,10vh,96px);border-bottom
   .collections {margin-top:20px;gap:14px}
   .cover img {height:17vh}
 }
+@media(max-width:510px){
+  .homepage .owner {display:none}
+  .profile-links {gap:14px}
+}
 @media(max-width:359px){
+  .source {font-size:14px}
+  .source svg {display:none}
   .label {padding:13px}
   .label h2 {font-size:18px}
   .label p {font-size:14px}
