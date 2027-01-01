@@ -45,7 +45,6 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
 }
 .papers {--accent:#017e76;--tint:#e4f7f3}
 .publications {--accent:#ba481a;--tint:#fff1e6}
-.thesis {--accent:#5b41c4;--tint:#f1eeff}
 .collection:focus-visible {border-radius:17px}
 .cover {background:var(--tint);overflow:hidden}
 .cover img {width:100%;height:clamp(140px,17vw,180px);object-fit:contain;display:block;transition:transform .45s cubic-bezier(.2,.68,.25,1)}
@@ -84,19 +83,22 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
 .shortcut {display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:9px;font-weight:590;color:#324863}
 .shortcut svg {height:17px;width:17px;color:#7588a3}
 .shortcut:hover {border-color:#abc0fb}
-@media(min-width:1200px){
+@media(min-width:920px){
   .home,header:has(.profile-links) {width:min(92%,1248px)}
-  .collections {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:none}
-  .label {padding:17px 14px 19px;row-gap:5px;column-gap:4px}
-  .label h2 {font-size:clamp(17px,1.41vw,20px)}
-  .label p {grid-column:1/-1;font-size:14px}
+  .collections {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:none}
+  .label {padding:clamp(15px,1.7vw,23px);row-gap:5px;column-gap:6px}
+  .label h2 {font-size:clamp(17px,1.78vw,23px)}
+  .label p {grid-column:1/-1;font-size:clamp(14px,1.27vw,16px);text-wrap:balance}
   .go {grid-row:1;width:21px;background:none}
   .go svg {width:20px;height:20px}
 }
 @media(max-width:1120px){
   .wrap {width:89%}
 }
-@media(max-width:880px){
+@media(min-width:761px) and (max-width:919px){
+  .collection:last-child:nth-child(odd) {grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}
+}
+@media(max-width:919px){
   .collections {gap:18px}
   .label {row-gap:4px}
   .label p {grid-column:1/-1}
@@ -130,6 +132,7 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
   .archive li {padding-block:20px;gap:17px}
   .resources {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
   .shortcut,.archive .pdf {justify-content:center;font-size:14px;padding-inline:6px;gap:5px}
+  .resources .shortcut:last-child:nth-child(3) {grid-column:1/-1}
 }
 @media(max-width:520px){
   header:has(.profile-links) {flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:20px 0 3px}
