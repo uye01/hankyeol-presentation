@@ -88,9 +88,10 @@ In a separate test, Oddin solved 17 of 30 Dot to Dot problems.
 We hid each block from all later steps.
 Replaying the same text, Oddin solved just *one*.
 
-#close|One final image|처음의 왼쪽 신호등으로 돌아간다. 마지막 두 QR 코드는 왼쪽부터 Jaeyong Ko와 Hankyeol Kim의 홈페이지로 연결된다. 인사한 뒤 3초 정도 멈춘다.
+#close|Visual reasoning with Oddin|처음의 왼쪽 신호등으로 돌아가 답을 확인한다. Oddin의 기여를 한 문장으로 정리한 뒤 두 저자의 개인 홈페이지에서 다른 연구도 볼 수 있다고 안내한다. 왼쪽은 Jaeyong Ko, 오른쪽은 Hankyeol Kim의 홈페이지다. 감사 인사 후 QR 코드를 3초 정도 더 보여 준다.
 Back at the intersection, *two seconds* remain.
-Oddin tracks the changes with latent blocks and draws the scene just once.
+We proposed *Oddin*, a new approach to visual reasoning in unified multimodal models.
+You can find more of our work on our *personal websites*.
 Thanks for watching.
 `;
 

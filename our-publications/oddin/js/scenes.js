@@ -858,15 +858,16 @@ layers.close=k=>{
   if(k===0){
     photo('answer',400,395,578);
     west('answer',400,395,578);
-      label('after','Three seconds later',812,334,66,white,660);
+    label('after','Three seconds later',812,334,66,white,660);
     put('answer',[],()=>{
       circle(855,479,36,'#ffda00');
       textAt('2 s',933,484,96,white,690);
     });
     return;
   }
-  label('oddin','Oddin',87,152,107,aqua,710);
-  label('motto','Draw only the final answer.',95,267,58,white,625);
+  label('oddin','Oddin',87,140,102,aqua,710);
+  label('motto','Latent visual reasoning',95,238,54,white,625);
+  label('model','in unified multimodal models',95,299,54,white,625);
   photo('input',205,470,191);
   arrow('a',323,470,383);
   block('a',465,470,236,false);
@@ -875,6 +876,7 @@ layers.close=k=>{
   photo('answer',876,470,191);
   label('authors','Jaeyong Ko*     Hankyeol Kim*     Pilsung Kang†',96,659,30,white,580);
   label('affil','DSBA Lab   /   Seoul National University',96,707,24,muted,510);
+  if(k>=2)mid('more','Explore more of our work',1267,165,35,aqua,510);
   const authors=[
     ['jaeyong','Jaeyong Ko','jaeyongko.github.io'],
     ['contact','Hankyeol Kim','uye01.github.io']
