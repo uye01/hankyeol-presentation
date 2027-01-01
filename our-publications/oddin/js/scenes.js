@@ -275,7 +275,7 @@ layers.vbvr=step=>{
     mid('taskRule','Dot to Dot    ·    One reference image after each new line',800,656,34,gold);
   }else{
     rule('focusPath',1255,591,1505,591,aqua,3);
-    mid('taskRule','7 selected tasks    ·    Final-image accuracy',800,656,36,aqua);
+    mid('taskRule','7 selected tasks    ·    Interleaved accuracy above 20% on each',800,656,33,aqua);
   }
 };
 
@@ -511,7 +511,7 @@ layers.teacher=k=>{
       mid('keep','17,051',800,583,95,aqua);
       mid('pass','traces with a verified final image',800,670,35,white);
     }
-  }else mid('teacherNote','Generate text and images with the base model.',800,600,37,blue);
+  }else mid('teacherNote','The teacher must match the number of reference images.',800,600,36,blue);
   if(k===3){
     const y2=552;
     rule('split',92,431,1505,431,grid);
@@ -521,8 +521,8 @@ layers.teacher=k=>{
       else if(i<5)block('student'+i,x,y2,206,false,1,.065*i);
       else photo('inter3',x,y2,151,1,.25,'target');
     });
-    mid('change1','Replace',555,673,25,aqua);
-    mid('change2','Replace',907,673,25,aqua);
+    mid('change1','Latent block',555,673,25,aqua);
+    mid('change2','Latent block',907,673,25,aqua);
     mid('keepTarget','Training target',1300,673,25,gold);
   }
 };
@@ -576,6 +576,32 @@ layers.loss=step=>{
     mid('output2','2 trainable rows',1182,638,30,white);
     return;
   }
+  if(step===5){
+    // Only the image and text gradients reach the blocks. The special-token
+    // cross-entropy gradient stops at the two output rows.
+    headline('How gradients reach the blocks');
+    label('imgLoss','Final image loss',96,316,38,aqua,610);
+    label('textLoss','Text distillation loss',96,484,38,blue,610);
+    put('merge',[],()=>{
+      graph([[397,316],[490,316],[564,400]],aqua,3);
+      graph([[456,484],[490,484],[564,400]],blue,3);
+      node(564,400,white,6);
+    });
+    arrow('gradient1',575,400,654,white);
+    put('fixed',[],()=>{
+      rect(680,319,322,162,'#121920',0,12);
+      rect(680,319,322,162,subtle,2,12);
+      textAt('Frozen layers',841,377,37,white,630,'center');
+      textAt('Weights stay fixed',841,431,26,muted,520,'center');
+    });
+    arrow('gradient2',1026,400,1115,white);
+    block('train',1324,358,345,true,1,.25);
+    mid('emb','Block embeddings',1324,447,34,aqua);
+    mid('lora','+ LoRA adapters',1324,493,32,aqua);
+    rule('grad',94,586,1505,586,grid);
+    mid('no','No intermediate image targets',800,658,44,white);
+    return;
+  }
   const k=step-1;
   headline('Three training signals');
   const ids=['gen','kl','ce'],xs=[415,851,1285],colors=[aqua,blue,gold];
@@ -583,14 +609,14 @@ layers.loss=step=>{
   const names=['Final image','Text distillation','Block or image'];
   eq('sum','ℒ =',141,296,64,white);
   for(let j=0;j<3;j++){
-    const hot=j===k-1||k===4;
+    const hot=j===k-1;
     const c=hot?colors[j]:muted;
     const x=xs[j];
     eq(ids[j],terms[j],x,296,hot?64:57,c);
     mid('term'+j,names[j],x,382,29,c);
     if(j<2)eq('plus'+j,'+',x+218,296,55,muted);
   }
-  if(k<4)rule('hot',xs[k-1]-151,422,xs[k-1]+151,422,colors[k-1],3);
+  rule('hot',xs[k-1]-151,422,xs[k-1]+151,422,colors[k-1],3);
   if(k===1){
     photo('input',222,581,197);
     arrow('edit',346,581,413);
@@ -613,8 +639,9 @@ layers.loss=step=>{
     label('kl','Match next-token',1064,539,42,white);
     label('kl2','distributions',1064,592,42,white);
     label('kl3','KL divergence',1064,653,29,blue);
-  }else if(k===3){
-    label('event','Next action',155,578,47,white,620);
+  }else{
+    label('event','Next action',155,556,47,white,620);
+    label('ce','Cross-entropy',156,611,29,gold,550);
     put('fork',[],()=>{
       graph([[460,580],[535,580],[613,519],[676,519]],aqua,3);
       graph([[535,580],[613,641],[676,641]],gold,3);
@@ -624,9 +651,7 @@ layers.loss=step=>{
     mid('done','<img>',791,641,40,gold);
     label('more','Add a latent block',959,519,39,aqua);
     label('done','Draw the final image',959,641,39,gold);
-  }else{
-    block('train',800,532,404);
-    mid('no','No intermediate image reconstruction',800,654,48,white);
+    mid('rows','This loss updates only the two output rows.',800,719,28,muted);
   }
 };
 
@@ -670,6 +695,7 @@ layers.accuracy=k=>{
 layers.tasks=k=>{
   headline('Higher accuracy on six of seven tasks');
   const left=560,scale=6.9;
+  const rowY=i=>300+i*52;
   put('legend',[],()=>{
     textAt('Poster results  ·  100 problems per task',94,239,26,muted,550);
     circle(632,239,9,blue,false,4);textAt('Interleaved',653,239,26,blue,600);
@@ -678,19 +704,19 @@ layers.tasks=k=>{
   });
   [0,25,50,75,100].forEach(n=>{
     const x=left+scale*n;
-    rule('tick'+n,x,290,x,667,grid,1);
-    mid('tick'+n,n+'%',x,704,22,muted);
+    rule('tick'+n,x,275,x,640,grid,1);
+    mid('tick'+n,n+'%',x,666,22,muted);
   });
   if(k){
-    const y=k===1?476:420;
-    put('focus',[y],v=>rect(75,v-27,1440,54,k===1?'#0e2925':'#2f2110',0,6));
+    const y=rowY(k===1?3:2);
+    put('focus',[y],v=>rect(75,v-25,1440,50,k===1?'#0e2925':'#2f2110',0,6));
   }
   tasks.forEach(([name,a,b],i)=>{
     const selected=k===1?i===3:k===2?i===2:false;
     const alpha=!k||selected?1:.48;
-    const y=308+i*56;
+    const y=rowY(i);
     const x1=left+a*scale,x2=left+b*scale;
-    label('task'+i,name,94,y,29,white,selected?665:515,'left',434,alpha);
+    label('task'+i,name+(i===4?'*':''),94,y,29,white,selected?665:515,'left',434,alpha);
     put('pair'+i,[x1,x2,y],(x,u,v)=>{
       line(x,v,u,v,b<a?gold:'#758595',3);
       circle(x,v,8,ink);circle(x,v,8,blue,false,4);
@@ -700,20 +726,26 @@ layers.tasks=k=>{
     },alpha,i*.045);
     label('change'+i,(b>a?'+':'−')+Math.abs(b-a),1457,y,32,b>a?aqua:gold,660,'right',110,alpha);
   });
+  label('scorer','* For object tracking, the scorer also uses the first image generated by Interleaved.',94,720,24,muted,495);
 };
 layers.cost=k=>{
   overline('VBVR-Pro-RL');
-  headline(k?'Average generated tokens per problem':'Generated tokens per image');
+  headline(k?'Average generated tokens per problem':'How many tokens per step?');
   if(!k){
-    photo('inter1',310,418,235);
-    photo('inter2',800,418,235);
-    photo('inter3',1290,418,235);
-    mid('u','1,026 tokens per image, including the two boundary tokens',800,647,36);
+    mid('image','Intermediate image',427,238,34,blue);
+    mid('block','Latent block',1173,238,34,aqua);
+    rule('split',800,224,800,700,grid);
+    photo('inter1',427,420,258);
+    block('unit',1173,420,568);
+    mid('nImg','1,026 tokens',427,616,55,blue);
+    mid('nBlk','6 tokens',1173,616,55,aqua);
+    mid('u','1,024 image tokens + 2 boundary tokens',427,688,28,muted);
+    mid('v','4 latent tokens + 2 boundary tokens',1173,688,28,muted);
     return;
   }
   const x=401,s=.109;
   const colors=[purple,aqua,blue];
-  ['Text','Latent','Image'].forEach((name,i)=>{
+  ['Text','Blocks','Image'].forEach((name,i)=>{
     const u=403+169*i;
     put('key'+i,[u],a=>rect(a,226,19,19,colors[i],0,2));
     label('key'+i,name,u+36,236,26,colors[i]);
@@ -731,7 +763,7 @@ layers.cost=k=>{
     });
     const n=row.reduce((a,b)=>a+b,0);
     label('total'+i,n.toLocaleString('en-US'),x+n*s+24,y,45,white,650,'left',158,1,.3);
-    label('break'+i,i?'371 text  +  24 latent  +  1,026 image':'725 text  +  8,135 image',x,y+66,26,muted,495);
+    label('break'+i,i?'371 text  +  24 in blocks  +  1,026 image':'725 text  +  8,135 image',x,y+66,26,muted,495);
     label('summary'+i,i?'4 blocks + 1 image':'7.9 images',94,y+58,25,muted,500);
   }
   if(k===1)mid('unit','Image tokens account for most of the total.',800,601,41,blue);
