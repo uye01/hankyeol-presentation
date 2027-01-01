@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recording script · Oddin</title>
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="film.css?v=3">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="film.css?v=4">
 <style>
 body{height:auto;display:block;overflow:auto;scroll-padding-top:70px}
 html{scroll-padding-top:72px}
@@ -42,16 +42,17 @@ section .pause{color:#92bdb6;font-size:16px;letter-spacing:0;margin:6px 0}
   <a href="https://github.com/Video-Reason/VBVR-Pro-Bench">Task scorers ↗</a>
   <a href="https://arxiv.org/abs/2408.11039">Transfusion ↗</a>
   <a href="https://arxiv.org/abs/2609.11929">SenseNova-U1.5 ↗</a>
+  <a href="https://arxiv.org/abs/2106.09685">LoRA ↗</a>
 </aside>
 </div>
 </article>
-<script src="js/narration.js?v=6"></script>
+<script src="js/narration.js?v=7"></script>
 <script>
 const index=document.getElementById('index'),mode=document.getElementById('mode');
 document.getElementById('script').innerHTML=sceneList.map((scene,i)=>{
   index.add(new Option(scene.title,scene.id));
   const lines=scene.lines.map((v,k)=>`<a href="index.html${address({scene,k})}"${v?'':' class="pause" lang="ko"'}>${v?lineHTML(v):'무음 · '+scene.pauses[k]}</a>`).join('');
-  return `<section id="${scene.id}"><small>${actName(i)}</small><h2>${scene.title}</h2>${lines}<p lang="ko">${scene.direction}</p></section>`;
+  return `<section id="${scene.id}"><small>${actName(i)}</small><h2>${scene.title}</h2>${lines}<p lang="ko">${lineHTML(scene.direction)}</p></section>`;
 }).join('');
 const sync=()=>{
   const id=location.hash.slice(1);

@@ -71,6 +71,13 @@ function cue(index,instant=false){
   const hash=address(c);
   if(location.hash!==hash)history.replaceState(null,'',hash);
   $('image').setAttribute('aria-label',c.scene.title+(c.line?'. '+c.line.replaceAll('*',''):''));
+  const paper=paperRefs[hash],link=$('paper');
+  link.hidden=!paper;
+  if(paper){
+    link.href='https://arxiv.org/abs/'+paper.id;
+    link.style.top=paper.y+'px';
+    link.setAttribute('aria-label','Open the '+paper.title+' paper on arXiv');
+  }
   $('project').hidden=c.scene.id!=='close'||c.k<1;
   if(!same)caption(c);
   const ms=instant||same?0:motionTime(c,changed);
@@ -153,6 +160,7 @@ $('noteLines').onclick=e=>{const b=e.target.closest('button');if(b)cue(+b.datase
 window.addEventListener('hashchange',()=>{if(!host)cue(locate());});
 if(audience){
   for(const el of [$('notes'),$('controls'),$('displayStatus')])el.remove();
+  $('paper').tabIndex=-1;
   for(const link of $('project').children)link.tabIndex=-1;
   window.addEventListener('message',e=>{
     if(!readyForCuts||!fromDisplay(e,host)||e.data?.type!=='oddin-frame')return;

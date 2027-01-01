@@ -10,6 +10,29 @@ function photo(name,x,y,size,opacity=1,delay=0,key=name){
     ctx.drawImage(art[name],u-w/2,v-w/2,w,w);
   },opacity,delay);
 }
+// Render the title area from page 1 at its original aspect ratio. Only the
+// arXiv label links out, so clicking a paper still advances the presentation.
+const paperRefs={
+  '#model':  {asset:'paperTransfusion',title:'Transfusion',id:'2408.11039',credit:'Zhou et al.  ·  2024',width:842,y:606},
+  '#model/2':{asset:'paperSenseNova',title:'SenseNova-U1.5',id:'2609.11929',credit:'Diao et al.  ·  2026',width:874,y:526},
+  '#vbvr/2': {asset:'paperVBVR',title:'VBVR-Pro',id:'2608.26105',credit:'Xu et al.  ·  2026',width:904,y:647}
+};
+function paperPlate(hash){
+  const {asset,id,credit,width,y}=paperRefs[hash],img=art[asset];
+  const x=1506-width,h=width*img.naturalHeight/img.naturalWidth;
+  // The correspondence line follows the affiliations without a bottom margin.
+  const pad=asset==='paperVBVR'?29:0;
+  put('paper/'+asset,[],()=>{
+    const top=y-46-h-pad;
+    ctx.imageSmoothingQuality='high';
+    if(pad)rect(x,top+h-2,width,pad+2,'#fff');
+    ctx.drawImage(img,x,top,width,h);
+    textAt(credit,x,y,26,muted,510);
+    textAt('arXiv:'+id,1464,y,26,aqua,540,'right');
+    graph([[1480,y+9],[1500,y-11],[1484,y-11]],aqua,2.8);
+    line(1500,y-11,1500,y+5,aqua,2.8);
+  },1,.12);
+}
 function arrow(key,x,y,end,color=muted,alpha=1){
   put('arrow/'+key,[x,y,end],(u,v,w)=>{
     w=mix(u,w,reveal);
@@ -28,10 +51,18 @@ function slots(x,y,side){
     rect(u-side/2,y-side/2,side,side,g,0,side*.19);
   }
 }
-function block(key,x,y,width,brackets=true,alpha=1,delay=0){
-  put('block/'+key,[x,y,width,brackets?1:0],(u,v,w,b)=>{
+function block(key,x,y,width,brackets=true,alpha=1,delay=0,embeddings=false){
+  put('block/'+key,[x,y,width,brackets?1:0,embeddings?1:0],(u,v,w,b,labels)=>{
     const size=w/9;
     slots(u,v,size);
+    if(labels>0){
+      ctx.save();
+      ctx.globalAlpha*=labels;
+      for(let j=0;j<4;j++){
+        mathAt('e_{'+(j+1)+'}',u+(j-1.5)*size*1.26,v,size*.58,'#052528');
+      }
+      ctx.restore();
+    }
     if(b>0){
       ctx.globalAlpha*=b;
       textAt('<lnt>',u-size*2.8,v,size*.63,aqua,520,'right',size*2.3,mono);
@@ -204,12 +235,24 @@ layers.vbvr=step=>{
     tag('out','Final image',1260,689,aqua,'center',21);
     return;
   }
+  if(step===1){
+    tag('date','August 2026',95,147,aqua,'left',22);
+    label('from','From VBVR',90,249,72,white,675);
+    label('to','to VBVR-Pro',90,329,72,white,675);
+    rule('suite',94,408,522,408,grid,3);
+    for(const [i,change] of ['revised tasks','new tasks'].entries()){
+      const y=481+i*84;
+      label('count'+i,'150',92,y,52,i?aqua:white,650);
+      label('change'+i,change,212,y,39,i?aqua:muted,510);
+    }
+    paperPlate('#vbvr/2');
+    return;
+  }
   if(step===2||step===3)overline('VBVR-Pro');
-  if(step<3){
-    headline(step===1?'From VBVR to VBVR-Pro':'300 visual reasoning tasks');
+  if(step===2){
+    headline('300 visual reasoning tasks');
     label('date','August 2026',1500,157,30,muted,540,'right');
-    if(step===1)mid('lineage','150 revised VBVR tasks   +   150 new tasks',800,696,32,aqua);
-    else mid('size','1.25 million training examples across 250 tasks',800,696,32,aqua);
+    mid('size','1.25 million training examples across 250 tasks',800,696,32,aqua);
     const samples=[['pipes','Rotation Puzzle'],['unjoined','Dot to Dot'],['dominoes','Domino Chain'],['input','Traffic Light']];
     samples.forEach(([file,title],i)=>{
       const x=247+369*i;
@@ -268,40 +311,41 @@ layers.visual=k=>{
 // Both models mix text and images. Only the second diagram has two branches.
 layers.model=k=>{
   overline('Unified multimodal models');
-  headline(k?'SenseNova-U1.5':'Transfusion');
-  const left=467,right=1133;
+  const ref=k?'#model/2':'#model';
+  headline(paperRefs[ref].title);
+  paperPlate(ref);
+  const cx=340;
   put('backbone',[k],t=>{
-    // The shared trunk separates into the two SenseNova pathways.
-    if(t===0){
-      rect(134,354,1332,162,blue+'14');
-      rect(134,354,1332,162,blue,2.4);
+    // The shared Transformer splits into two branches.
+    if(!t){
+      rect(94,247,492,360,blue+'14',0,13);
+      rect(94,247,492,360,blue,2.4,13);
       return;
     }
-    for(const [i,x] of [left,right].entries()){
-      const w=666-89*t;
-      const col=t<.5?blue:i?gold:aqua;
-      const y=435-64*t;
-      rect(x-w/2,y-81,w,162,col+'14',0,16*t);
-      rect(x-w/2,y-81,w,162,col,2.4,16*t);
+    for(const [i,col] of [aqua,gold].entries()){
+      const height=180-38*t,top=i?427+54*t:247-16*t;
+      rect(94,top,492,height,col+'14',0,13);
+      rect(94,top,492,height,col,2.4,13);
     }
   });
   if(!k){
-    mid('joint','One shared Transformer',800,435,54,blue);
+    mid('joint','One Transformer',cx,316,46,blue);
+    rule('joint',148,371,532,371,blue,2,.5);
+    mid('textMode','Predict the next token',cx,427,33,white);
+    mid('plus','+',cx,479,32,blue);
+    mid('genMode','Denoise an image',cx,532,33,white);
   }else{
-    mid('u','Understanding branch',left,371,42,aqua);
-    mid('g','Generation branch',right,371,42,gold);
-    rule('uLink',left,452,left,535,aqua,3);
-    rule('gLink',right,452,right,535,gold,3);
-    rule('aLink',left,535,right,535,muted,3);
+    mid('u','Understanding branch',cx,279,38,aqua);
+    mid('textMode','Read images and predict text',cx,330,28,white,450,1,510);
+    mid('g','Generation branch',cx,529,38,gold);
+    mid('genMode','Generate images',cx,580,28,white,450,1,510);
     put('join',[],()=>{
-      node(left,535,aqua);node(right,535,gold);
-      rect(618,503,364,64,ink);
-      textAt('Shared attention',800,535,36,white,590,'center');
+      line(cx,373,cx,399,aqua,3);
+      line(cx,455,cx,481,gold,3);
+      node(cx,373,aqua,6);node(cx,481,gold,6);
+      textAt('Shared attention',cx,427,30,white,590,'center');
     },1,.36);
   }
-  mid('textMode',k?'Read images and predict text':'Predict the next token',left,k?245:292,32,white);
-  mid('genMode',k?'Generate images':'Denoise an image',right,k?245:292,32,white);
-  mid('context','Text and images in one sequence',800,650,34,muted);
 };
 
 layers.crossing=k=>{
@@ -364,15 +408,59 @@ layers.draw=k=>{
   }
   if(k===3)mid('ask','Do we need the first two images?',796,665,42,gold);
 };
+// The same four independently learned inputs appear in each block. H denotes
+// the resulting hidden states, not another set of learned input embeddings.
+function learnedBlock(key,x,y,width,boundaries=true){
+  block(key,x,y,width,boundaries,1,0,true);
+}
+function explainTokens(){
+  headline('Inside a latent block');
+  learnedBlock('step1',800,420,972);
+  mid('definition','One learned vector',596,262,34,white);
+  rule('definition',596,294,596,358,white,2.5);
+  for(const [i,x] of [392,1208].entries()){
+    rule('mark'+i,x,471,x,554,aqua,2);
+    mid('mark'+i,i?'End token':'Start token',x,602,32,aqua);
+  }
+  put('span',[],()=>{
+    graph([[542,509],[542,532],[1058,532],[1058,509]],white,2.5);
+    line(800,532,800,554,white,2.5);
+  });
+  mid('four','4 latent tokens',800,602,37,white);
+}
+function explainContext(){
+  headline('Same input vectors, different context');
+  mid('past','Earlier inputs',487,242,29,muted);
+  mid('same','Shared embeddings',944,242,29,aqua);
+  mid('states','Hidden states',1385,242,29,white);
+  rule('separator',94,481,1506,481,grid);
+  for(const [i,y] of [365,596].entries()){
+    const n=i+1;
+    label('row'+i,'Block '+n,94,y,32,white);
+    photo('input',308,y,116,1,0,'ctx'+i);
+    textSymbol('context'+i,442,y-8);
+    if(i){
+      block('previous',579,y-8,220,false);
+      mid('previous','Block 1',579,y+42,21,aqua);
+      textSymbol('later',707,y-8);
+    }
+    learnedBlock('step'+n,944,y,525,false);
+    arrow('read'+n,1114,y,1274,muted);
+    mid('read'+n,'Attention',1194,y-37,24,muted);
+    eq('state'+n,'H_{'+n+'}',1385,y,67,white);
+  }
+}
 layers.blocks=k=>{
   overline('Oddin',aqua);
+  if(k===1)return explainTokens();
+  if(k===2)return explainContext();
   headline(k===0?'One block per intermediate image':'Interleaved latent reasoning');
   timeline();
   for(const i of [1,2]){
     block('step'+i,lanes[i],443,255,true,1,(i-1)*.22);
     mid('step'+i,'Latent block '+i,lanes[i],528,26,aqua);
   }
-  if(k<3){
+  if(k<4){
     put('outline3',[lanes[3]],u=>rect(u-138,305,276,276,grid,2,3));
     eq('img','<img>',lanes[3],443,43,gold);
     mid('out','Final image',lanes[3],528,26,gold);
@@ -380,14 +468,14 @@ layers.blocks=k=>{
     photo('answer',lanes[3],443,276);
     west('answer',lanes[3],443,276);
   }
-  if(k===0)mid('detail','4 learned tokens  +  2 boundary tokens',800,661,36,white);
-  if(k===1||k===2){
+  if(k===0)mid('detail','The understanding branch reads text and latent blocks.',800,661,34,white);
+  if(k===3){
     rule('und',461,610,1127,610,aqua,3);
     rule('gen',1225,610,1503,610,gold,3);
-    mid('und',k===1?'Understanding branch  ·  text + blocks':'<lnt>   Continue reasoning',794,664,31,aqua);
-    mid('gen',k===1?'Generation branch':'<img>   Draw',1364,664,30,gold);
+    mid('und','<lnt>   Add another block',794,664,31,aqua);
+    mid('gen','<img>   Draw',1364,664,30,gold);
   }
-  if(k===3)mid('summary','2 latent blocks    ·    1 generated image',800,661,39,aqua);
+  if(k===4)mid('summary','2 latent blocks    ·    1 generated image',800,661,39,aqua);
 };
 
 function textSymbol(id,x,y,opacity=1){
@@ -439,28 +527,57 @@ layers.teacher=k=>{
   }
 };
 
-layers.loss=k=>{
-  headline(k===0?'What changes during training?':'Three training signals');
-  if(!k){
+layers.loss=step=>{
+  if(step===0){
+    headline('Where is LoRA active?');
+    label('fixed','Frozen SenseNova-U1.5 backbone',1505,158,29,muted,520,'right');
     label('branch','Understanding branch',93,283,35,aqua,620);
     label('gen','Generation branch',1096,283,35,gold,620);
     rule('b1',94,329,942,329,aqua);
     rule('b2',1100,329,1502,329,gold);
     textSymbol('T1',177,432);
     arrow('T1',252,432,322);
-    block('train',538,432,350);
+    block('train',538,432,378);
     arrow('T2',753,432,823);
     textSymbol('T2',889,432);
     arrow('T3',965,432,1060);
     mid('img','<img>',1177,432,33,gold);
     arrow('T4',1255,432,1302);
     photo('answer',1412,432,176);
-    rule('bracket',354,503,722,503,aqua,3);
-    mid('trainable','Block-only LoRA',538,553,29,aqua);
-    mid('frozen','Frozen image generator',1300,553,29,muted);
-    mid('adapt','We also train the latent embeddings and the output weights for <lnt> and <img>.',800,682,30,white);
+    put('bracket',[],()=>graph([[337,489],[337,511],[739,511],[739,489]],aqua,3));
+    mid('trainable','LoRA on',538,563,34,aqua);
+    mid('off1','LoRA off',177,563,28,muted);
+    mid('off2','LoRA off',889,563,28,muted);
+    mid('frozen','Frozen image generator',1300,563,29,muted);
+    mid('adapt','Low-rank adaptation    ·    Rank 16    ·    α = 32',800,682,32,white);
     return;
   }
+  if(step===1){
+    headline('What else do we train?');
+    label('fixed','Frozen SenseNova-U1.5 backbone',1505,158,29,muted,520,'right');
+    mid('inputs','Block embeddings',438,278,39,aqua);
+    mid('output','Output layer',1182,278,39,white);
+    rule('divide',815,248,815,653,grid);
+    learnedBlock('train',438,456,645);
+    mid('inputs2','4 latent tokens + 2 boundary tokens',438,638,30,white);
+    put('rows',[],()=>{
+      for(let i=0;i<10;i++){
+        const y=359+21*i;
+        const col=i===2?aqua:i===7?gold:grid;
+        rect(936,y,166,15,col,0,2);
+        if(i===2||i===7){
+          const first=i===2;
+          line(1107,y+7,1152,y+7,col,2.5);
+          textAt(first?'<lnt>':'<img>',1176,y+7,29,col,550,'left',130,mono);
+          textAt(first?'Next block':'Final image',1306,y+7,30,white,530);
+        }
+      }
+    });
+    mid('output2','2 trainable rows',1182,638,30,white);
+    return;
+  }
+  const k=step-1;
+  headline('Three training signals');
   const ids=['gen','kl','ce'],xs=[415,851,1285],colors=[aqua,blue,gold];
   const terms=['λ_{gen} ℒ_{gen}','λ_{KL} T^{2} ℒ_{KL}','λ_{CE} ℒ_{CE}'];
   const names=['Final image','Text distillation','Block or image'];

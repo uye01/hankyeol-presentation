@@ -26,11 +26,12 @@ With each update, the timer counts down. Four, three, *two*.
 We spend *50 denoising steps* per image, redrawing the same road.
 Could we track those changes without drawing every step?
 
-#blocks|Four tokens per step|같은 위치에 중간 이미지 대신 블록이 나타난다. 4개는 학습 토큰 수이며 양쪽 경계 토큰은 따로 센다. 마지막에 실제 Oddin 출력을 보여 준다.
-Oddin replaces each intermediate image with a block of *four learned tokens*.
-The understanding branch reads these blocks alongside the text.
-It decides when to draw the final image.
-After *two blocks*, Oddin draws the correct time.
+#blocks|Inside a latent block|청록색 칸 하나가 latent token이다. 블록 안의 네 입력 임베딩은 독립적으로 학습하고 모든 블록에서 같은 순서로 재사용한다. 양쪽 경계 토큰까지 세면 블록당 여섯 자리다. 같은 벡터로 시작해도 입력 그림과 앞선 추론에 attention을 적용한 뒤의 은닉 상태는 달라진다. 블록 수는 모델이 결정한다.
+Oddin replaces each intermediate image with a *latent block*.
+It contains four *latent tokens*, each with its own learned vector.
+We reuse those vectors. Their hidden states depend on the image and the reasoning so far.
+The understanding branch decides whether to add another block or draw the answer.
+Here, Oddin draws the correct time after *two blocks*.
 
 #vbvr|Why we chose VBVR-Pro|최종 그림만으로 채점할 수 있어야 중간 그림을 생략한 모델도 평가할 수 있다. 2026년 8월 발표된 VBVR-Pro는 VBVR 150개 과제를 개편하고 150개를 추가했다. 125만 개는 250개 훈련 과제의 전체 예시 수다. 교사 성공률이 20%를 넘고 최종 그림을 자동 채점할 수 있는 7개 과제를 골랐다.
 Since Oddin draws only once, we need tasks with a verifiable *final image*.
@@ -45,8 +46,9 @@ In *self-distillation*, SenseNova serves as both teacher and student.
 We kept *17,051* teacher solutions with verified final images.
 The student keeps the text and replaces intermediate images with blocks.
 
-#loss|Three training signals|먼저 고정된 생성부와 블록 전용 LoRA를 보여 준다. 수식은 읽지 않고 각 항이 가르치는 행동을 말한다. 중간 이미지 복원 손실은 없다.
-We freeze the backbone and use LoRA only inside blocks.
+#loss|Training the latent blocks|기존 모델 가중치는 고정한다. LoRA는 경계 토큰을 포함한 블록 위치에서만 작동한다. rank는 16, α는 32다. 블록 입력 임베딩과 출력층의 두 행도 학습한다. 출력층의 <lnt>는 다음 블록을, <img>는 최종 이미지 생성을 시작한다. 수식은 읽지 않고 세 가지 학습 신호의 역할을 설명한다.
+We freeze SenseNova and train small *LoRA adapters* that act only inside latent blocks.
+We also train the block embeddings and *two rows* of the output layer.
 The student learns to draw the teacher’s *final image*, focusing on changed regions.
 It also matches the teacher’s next-token predictions.
 A third objective teaches it when to draw.
