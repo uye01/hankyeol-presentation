@@ -717,12 +717,19 @@ layers.close=k=>{
   photo('answer',876,470,191);
   label('authors','Jaeyong Ko*     Hankyeol Kim*     Pilsung Kang†',96,659,30,white,580);
   label('affil','DSBA Lab   /   Seoul National University',96,707,24,muted,510);
-  put('qr',[],()=>{
-    ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(art.contact,1071,187,330,330);
-  },1,.21);
-  tag('contact','Hankyeol Kim',1236,578,white,'center',22);
-  mid('site','uye01.github.io',1236,634,39,aqua);
+  const authors=[
+    ['jaeyong','Jaeyong Ko','jaeyongko.github.io'],
+    ['contact','Hankyeol Kim','uye01.github.io']
+  ];
+  authors.forEach(([id,name,site],i)=>{
+    const x=1130+i*274;
+    put('qr/'+id,[],()=>{
+      ctx.imageSmoothingEnabled=false;
+      ctx.drawImage(art[id],x-116,230,232,232);
+    },1,.21);
+    tag('contact'+i,name,x,511,white,'center',21);
+    mid('site'+i,site,x,550,26,aqua,254);
+  });
 };
 
 layers.mistake=k=>{

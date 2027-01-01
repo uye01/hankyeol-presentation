@@ -153,7 +153,7 @@ $('noteLines').onclick=e=>{const b=e.target.closest('button');if(b)cue(+b.datase
 window.addEventListener('hashchange',()=>{if(!host)cue(locate());});
 if(audience){
   for(const el of [$('notes'),$('controls'),$('displayStatus')])el.remove();
-  $('project').tabIndex=-1;
+  for(const link of $('project').children)link.tabIndex=-1;
   window.addEventListener('message',e=>{
     if(!readyForCuts||!fromDisplay(e,host)||e.data?.type!=='oddin-frame')return;
     const {index,cc:visible}=e.data;

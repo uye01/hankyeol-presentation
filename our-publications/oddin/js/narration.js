@@ -85,7 +85,7 @@ Oddin solved 17 of 30 Dot to Dot problems.
 We replayed the text but hid the blocks from later attention.
 Oddin then solved just *one*.
 
-#close|One final image|처음의 왼쪽 신호등으로 돌아간다. 마지막 QR은 포스터의 발표자 홈페이지로 연결된다. 인사한 뒤 3초 정도 멈춘다.
+#close|One final image|처음의 왼쪽 신호등으로 돌아간다. 마지막 두 QR 코드는 왼쪽부터 Jaeyong Ko와 Hankyeol Kim의 홈페이지로 연결된다. 인사한 뒤 3초 정도 멈춘다.
 Back at the intersection, *two seconds* remain.
 Oddin reasons through the steps and draws only the final answer.
 Thanks for watching.

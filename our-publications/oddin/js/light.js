@@ -14,7 +14,7 @@ const ctx=surface.getContext('2d',{alpha:false});
 const face='Pretendard,Arial,sans-serif',serif='LMMath,Georgia,serif',mono='ui-monospace,"SFMono-Regular",Consolas,monospace';
 const art={};
 const tau=Math.PI*2;
-const files=['pipes','dominoes','unjoined','dots5','target','problem','pass','extra','input','inter1','inter2','inter3','answer','SNU_logo_240906','logo_dark','contact','scale',
+const files=['pipes','dominoes','unjoined','dots5','target','problem','pass','extra','input','inter1','inter2','inter3','answer','SNU_logo_240906','logo_dark','contact','jaeyong','scale',
   'dots1','dots2','dots3','dots4','attention1','attention2','attention3','attention4'];
 const srcs=Object.fromEntries(files.map(id=>[id,'assets/'+id+'.png']));
 const mediaReady=Promise.all([...Object.entries(srcs).map(([key,src])=>{
