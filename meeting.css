@@ -44,6 +44,7 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
   transition:border-color .22s,transform .22s,box-shadow .22s;
 }
 .papers {--accent:#017e76;--tint:#e4f7f3}
+.publications {--accent:#ba481a;--tint:#fff1e6}
 .thesis {--accent:#5b41c4;--tint:#f1eeff}
 .collection:focus-visible {border-radius:17px}
 .cover {background:var(--tint);overflow:hidden}
@@ -68,6 +69,8 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
 .archive ul {list-style:none}
 .archive li {flex-wrap:wrap;gap:22px;padding:31px 0;border-bottom:1px solid var(--rule)}
 .entry {display:grid;grid-template-columns:auto minmax(130px,215px) 1fr 30px;align-items:center;gap:clamp(18px,2.5vw,36px);width:100%}
+.venue {width:130px}
+.venue small {display:block;color:var(--muted);font-weight:520;font-size:15px}
 .entry time,.entry strong {font-size:18px;font-weight:660;font-variant-numeric:tabular-nums;letter-spacing:0}
 .entry img {width:100%;height:auto;border:1px solid var(--rule);border-radius:10px}
 .entry h3 {letter-spacing:-.045em;font-size:33px;font-weight:760}
@@ -82,18 +85,16 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
 .shortcut svg {height:17px;width:17px;color:#7588a3}
 .shortcut:hover {border-color:#abc0fb}
 @media(min-width:1200px){
-  .collections {grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
-  .label {row-gap:5px}
-  .label h2 {font-size:clamp(20px,1.6vw,23px)}
-  .label p {grid-column:1/-1;font-size:15px}
-  .go {grid-row:1;width:28px;background:none}
+  .home,header:has(.profile-links) {width:min(92%,1248px)}
+  .collections {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:none}
+  .label {padding:17px 14px 19px;row-gap:5px;column-gap:4px}
+  .label h2 {font-size:clamp(17px,1.41vw,20px)}
+  .label p {grid-column:1/-1;font-size:14px}
+  .go {grid-row:1;width:21px;background:none}
   .go svg {width:20px;height:20px}
 }
 @media(max-width:1120px){
   .wrap {width:89%}
-}
-@media(min-width:761px) and (max-width:1199px){
-  .collection:last-child:nth-child(odd) {grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
 }
 @media(max-width:880px){
   .collections {gap:18px}
@@ -120,6 +121,8 @@ header {justify-content:space-between;gap:16px;height:80px;border-bottom:1px sol
   .info {font-size:15px}
   .entry {grid-template-columns:1fr 24px;gap:13px 12px}
   .entry time,.entry strong {font-size:17px}
+  .venue {width:auto}
+  .venue small {display:inline;margin-left:9px}
   .entry img {grid-column:span 2}
   .entry>svg {grid-column:2;grid-row:1;justify-self:end}
   .entry>div {grid-column:span 2}

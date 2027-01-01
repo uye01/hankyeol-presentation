@@ -1,0 +1,598 @@
+// One visual state per cue. Photos are original evaluation outputs or references.
+// The four glowing slots form a recurring schematic, not decoded latent images.
+let artOffset=0;
+const motionTime=(c,changed)=>c.scene.id==='draw'&&c.k===1?1510:
+  c.scene.id==='attention'&&c.k===3?1820:changed?930:800;
+
+function photo(name,x,y,size,opacity=1,delay=0,key=name){
+  put('photo/'+key,[x,y,size],(u,v,w)=>{
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(art[name],u-w/2,v-w/2,w,w);
+  },opacity,delay);
+}
+function arrow(key,x,y,end,color=muted,alpha=1){
+  put('arrow/'+key,[x,y,end],(u,v,w)=>{
+    w=mix(u,w,reveal);
+    line(u,v,w,v,color,2.8);
+    graph([[w-10,v-8],[w,v],[w-10,v+8]],color,2.8);
+  },alpha);
+}
+function overline(t,color=aqua){tag('section',t,94,83,color,'left',21);}
+function headline(t){label('headline',t,90,158,63,white,680);}
+function slots(x,y,side,vertical=false){
+
+  for(let j=0;j<4;j++){
+    const u=x+(vertical?j%2-.5:j-1.5)*side*1.26;
+    const v=y+(vertical?Math.floor(j/2)-.5:0)*side*1.26;
+    glow(u,v,side*1.55,'#26d6c22c');
+    const g=ctx.createLinearGradient(u-side*.5,v-side*.5,u+side*.5,v+side*.5);
+    g.addColorStop(0,'#d9fff6');g.addColorStop(.36,aqua);g.addColorStop(1,'#1ba9ac');
+    rect(u-side/2,v-side/2,side,side,g,0,side*.19);
+  }
+
+}
+function block(key,x,y,width,brackets=true,alpha=1,delay=0){
+  put('block/'+key,[x,y,width,brackets?1:0],(u,v,w,b)=>{
+    const size=w/9;
+    slots(u,v,size);
+    if(b>0){
+      ctx.globalAlpha*=b;
+      textAt('<lnt>',u-size*2.8,v,size*.63,aqua,520,'right',size*2.3,mono);
+      textAt('</lnt>',u+size*2.8,v,size*.63,aqua,520,'left',size*2.45,mono);
+    }
+  },alpha,delay);
+}
+function west(key,x,y,w){
+  put('spot/'+key,[x,y,w],(u,v,s)=>{
+    const cx=u-s*.285,cy=v+s*.055;
+    circle(cx,cy,s*.141,ink,false,8);
+    circle(cx,cy,s*.141,gold,false,4);
+  });
+}
+
+// A moving iris. Curves pass through the four slots, then disperse into points.
+const rand=seeded(2027);
+const dust=Array.from({length:2300},()=>[rand(),rand(),rand(),rand(),rand()]);
+function iris(ph){
+  ctx.save();
+  ctx.rotate(-.19);
+  ctx.globalCompositeOperation='lighter';
+  glow(0,0,339,'#003a464d');
+  glow(-173,56,240,'#152da33a');
+  glow(135,-62,235,'#01958c24');
+  const grad=ctx.createLinearGradient(-390,140,320,-175);
+  for(const [pos,c] of [[0,'#402587'],[.24,'#6346fb'],[.46,'#1176fb'],[.64,'#17dfd5'],[.87,'#97ffe9'],[1,'#388bf6']])grad.addColorStop(pos,c);
+  const base=ctx.globalAlpha;
+  ctx.strokeStyle=grad;ctx.fillStyle=grad;
+  function curve(t,h,d){
+    const a=Math.PI*t,v=Math.sin(a),phase=a*3+ph+2*h;
+    const x=920*(t-.5)+v*24*Math.sin(phase*.7);
+    const y=d*(222-54*h+18*Math.sin(phase))*v+(1-v)*(47*h+62*Math.sin(phase+1.3*d))+
+        52*Math.sin(phase+1.8*d)*(1-v*v)+h*26*Math.cos(5*a+ph)+11*Math.cos(4*a-ph);
+    return [x,y];
+  }
+  for(const d of [-1,1])for(let i=0;i<46;i++){
+    const h=i/45;
+    ctx.beginPath();
+    for(let j=0;j<=130;j++){
+      const [x,y]=curve(j/130,h,d);
+      if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.lineWidth=i%11===0?1.6:.86;
+    ctx.globalAlpha=base*(i%11===0?.68:.17);
+    ctx.stroke();
+  }
+  // Nested contours, and radial fibres whose phase changes continuously.
+  for(let i=0;i<37;i++){
+    const t=i/36;
+    ctx.beginPath();
+    for(let j=0;j<=160;j++){
+      const a=j*tau/160;
+      const r=87+t*83+Math.sin(a*4+t*9+ph)*9+Math.cos(a*7-2*ph+t*3)*5;
+      ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+    }
+    ctx.globalAlpha=base*(.12+.13*Math.cos(5*t)**2);
+    ctx.lineWidth=1.1;ctx.stroke();
+  }
+  for(let i=0;i<360;i++){
+    const a=i*tau/360;
+    const r=88+7*Math.sin(19*a+ph)+6*Math.sin(7*a+ph);
+    const end=150+18*Math.sin(a*13-ph)+6*Math.sin(37*a+ph);
+    ctx.globalAlpha=base*(i%7===0?.6:.17);
+    ctx.beginPath();ctx.moveTo(r*Math.cos(a),r*Math.sin(a));
+    ctx.quadraticCurveTo(123*Math.cos(a+.14),123*Math.sin(a+.14),end*Math.cos(a+.21),end*Math.sin(a+.21));
+    ctx.lineWidth=i%7===0?1.5:.75;ctx.stroke();
+  }
+  for(const [p,h,a,b,j] of dust){
+    let x,y;
+    if(b>.25){
+      [x,y]=curve((p+ph*.027)%1,h,b>.625?1:-1);
+      y+=(j-.5)*(15+130*a*a);x+=(a-.5)*53;
+    }else{
+      const r=80+j*102,theta=p*tau+ph*.14;
+      x=r*Math.cos(theta);y=r*Math.sin(theta);
+    }
+    const s=.8+2.8*Math.pow(a,4);
+    ctx.globalAlpha=base*(.17+.68*b)*(.73+.27*Math.sin(p*47+ph*3));
+    ctx.fillRect(x,y,s,s);
+  }
+  ctx.globalAlpha=base;
+  ctx.globalCompositeOperation='source-over';
+  ctx.rotate(.19);
+  slots(0,0,34,true);
+  const fade=ctx.createLinearGradient(-490,0,-250,0);
+  fade.addColorStop(0,ink);fade.addColorStop(.36,'#000c');fade.addColorStop(1,'#0000');
+  ctx.fillStyle=fade;ctx.fillRect(-580,-350,331,700);
+  ctx.restore();
+}
+function logos(x,y){
+  put('logos',[x,y],(u,v)=>{
+    ctx.filter='brightness(0) invert(1)';
+    ctx.drawImage(art.SNU_logo_240906,u,v-44,85,88);
+    ctx.filter='grayscale(1) contrast(210%)';
+    ctx.drawImage(art.logo_dark,u+112,v-58,228,117);
+  });
+}
+layers.cover=k=>{
+  put('iris',[1215,365,k===1?1.045:1],(x,y,z)=>{
+    ctx.translate(x,y);ctx.scale(z,z);
+    iris(reduced.matches?0:(performance.now()+artOffset)*.00042);
+  });
+  tag('event','LVR Workshop  /  WACV 2027',96,92,aqua,'left',23);
+  rule('event',527,92,581,92,'#41545a',2);
+  tag('track','Non-archival poster',604,92,muted,'left',18);
+  label('oddin','Oddin',83,241,k===2?165:155,aqua,755);
+  label('title','Latent Visual Reasoning',91,387,68,white,675);
+  label('title2','in Unified Multimodal Models',91,463,63,white,675);
+  label('subtitle','via Self-Distillation from Image Generation',94,544,39,white,490);
+  label('authors','Jaeyong Ko*     Hankyeol Kim*     Pilsung Kang†',96,635,30,white,580);
+  label('affil','DSBA Lab   /   Seoul National University',96,681,24,muted,510);
+  label('credit','* Equal contribution      † Corresponding author',96,719,19,muted,450);
+  logos(1120,663);
+};
+
+layers.crossing=k=>{
+  photo('input',400,395,578);
+  if(k>=1)west('input',400,395,578);
+  tag('task','VBVR-Pro   /   Traffic Light',819,193,blue,'left',21);
+  label('q','Three seconds',813,301,83,white,680);
+  label('q2','later?',813,389,83,gold,680);
+  if(k>0){
+    put('lamp',[847,549],(x,y)=>{
+      circle(x,y,24,'#05c029');textAt('1 s',x+48,y,46,white,660);
+    });
+  }
+  if(k>=2){
+    arrow('turn',997,549,1074);
+    put('yellow',[1140,549],(x,y)=>{
+      circle(x,y,24,'#ffca09');textAt('4 s',x+48,y,46,white,660);
+    });
+    arrow('ask',1285,549,1362);
+    label('guess','?',1410,550,64,gold,640);
+    label('rule','Each color lasts four seconds.',818,642,30,muted,480);
+  }
+};
+
+const lanes=[224,604,984,1364];
+function timeline(){
+  for(const [i,x] of lanes.entries()){
+    tag('time'+i,i?'Second '+i:'Input',x,249,i===3?gold:muted,'center',21);
+    if(i)arrow('lane'+i,x-220,443,x-160,subtle);
+  }
+  photo('input',lanes[0],443,276);
+}
+layers.draw=k=>{
+  overline('SenseNova-U1.5',blue);
+  headline('Interleaved reasoning');
+  timeline();
+  for(let i=1;i<=3;i++){
+    const x=lanes[i],dim=k===3&&i!==3,show=k>0||i===1;
+    if(show)photo('inter'+i,x,443,276,dim?.3:1,k===1?(i-1)*.29:0);
+    else put('outline'+i,[x],u=>rect(u-138,305,276,276,grid,2,3));
+    if(k===1){
+      put('timer'+i,[x,646],(u,v)=>{
+        circle(u-29,v,13,'#ffce12');textAt((5-i)+' s',u+18,v,36,white,630,'center');
+      },1,(i-1)*.29);
+    }
+    if(k===3&&i<3)mid('skip'+i,'?',x,443,105,gold,150);
+  }
+  if(k===0)mid('draw','Text   →   Image   →   Text   →   Image   →   …',800,663,34,blue);
+  if(k===2)mid('redraw','Three full images in the reasoning trace',800,665,38,white);
+  if(k===3)mid('ask','Do we need the first two images?',796,665,42,gold);
+};
+layers.blocks=k=>{
+  overline('Oddin',aqua);
+  headline(k===0?'One block per intermediate image':'Interleaved latent reasoning');
+  timeline();
+  for(const i of [1,2]){
+    block('step'+i,lanes[i],443,255,true,1,(i-1)*.22);
+    mid('step'+i,'Latent block '+i,lanes[i],528,26,aqua);
+  }
+  if(k<3){
+    put('outline3',[lanes[3]],u=>rect(u-138,305,276,276,grid,2,3));
+    eq('img','<img>',lanes[3],443,43,gold);
+    mid('out','Final image',lanes[3],528,26,gold);
+  }else{
+    photo('answer',lanes[3],443,276);
+    west('answer',lanes[3],443,276);
+  }
+  if(k===0)mid('detail','4 learned tokens  +  2 boundary tokens',800,661,36,white);
+  if(k===1||k===2){
+    rule('und',461,610,1127,610,aqua,3);
+    rule('gen',1225,610,1503,610,gold,3);
+    mid('und',k===1?'Understanding branch  ·  text + blocks':'<lnt>   Continue reasoning',794,664,31,aqua);
+    mid('gen',k===1?'Generation branch':'<img>   Draw',1364,664,30,gold);
+  }
+  if(k===3)mid('summary','2 latent blocks    ·    1 generated image',800,661,39,aqua);
+};
+
+function textSymbol(id,x,y,opacity=1){
+  put('text/'+id,[x,y],(u,v)=>{
+    for(let j=-1;j<=1;j++) line(u-26,v+j*13,u+(j===1?7:26),v+j*13,white,5);
+    textAt('Text',u,v+50,21,muted,550,'center');
+  },opacity);
+}
+layers.teacher=k=>{
+  if(k===0){
+    mid('how','How do the tokens learn?',800,294,81,white,1420);
+    block('step1',800,481,638);
+    return;
+  }
+  overline('SenseNova-U1.5');
+  headline('Offline self-distillation');
+  tag('sample','Sequence illustration',1503,156,muted,'right',16);
+  const y=k<3?376:313;
+  const xs=[383,555,735,907,1087,1300];
+  label('teacher','Teacher',94,y,39,blue,615);
+  xs.forEach((x,i)=>{
+    if(i%2===0)textSymbol('teach'+i,x,y);
+    else photo('inter'+((i+1)/2),x,y,151,1,.05*i);
+    if(i<5)arrow('t'+i,x+(i%2?94:56),y,x+(i%2?121:81),subtle);
+  });
+  if(k>=2){
+    put('check',[1300,y],(x,v)=>{
+      rect(x-81,v-81,162,162,aqua,3,2);
+      circle(x+87,v-70,26,aqua);
+      graph([[x+76,v-70],[x+84,v-62],[x+99,v-79]],ink,5);
+    });
+    if(k===2){
+      mid('keep','17,051',800,583,95,aqua);
+      mid('pass','traces with a verified final image',800,670,35,white);
+    }
+  }else mid('teacherNote','Generate text and images with the base model.',800,600,37,blue);
+  if(k===3){
+    const y2=552;
+    rule('split',92,431,1505,431,grid);
+    label('student','Student',94,y2,39,aqua,615);
+    xs.forEach((x,i)=>{
+      if(i%2===0)textSymbol('student'+i,x,y2);
+      else if(i<5)block('student'+i,x,y2,206,false,1,.065*i);
+      else photo('inter3',x,y2,151,1,.25,'target');
+    });
+    mid('change1','Replace',555,673,25,aqua);
+    mid('change2','Replace',907,673,25,aqua);
+    mid('keepTarget','Training target',1300,673,25,gold);
+  }
+};
+
+layers.loss=k=>{
+  overline('Training');
+  headline(k===0?'What changes during training?':'Three training signals');
+  if(!k){
+    label('branch','Understanding branch',93,283,35,aqua,620);
+    label('gen','Generation branch',1096,283,35,gold,620);
+    rule('b1',94,329,942,329,aqua);
+    rule('b2',1100,329,1502,329,gold);
+    textSymbol('T1',177,432);
+    arrow('T1',252,432,322);
+    block('train',538,432,350);
+    arrow('T2',753,432,823);
+    textSymbol('T2',889,432);
+    arrow('T3',965,432,1060);
+    mid('img','<img>',1177,432,33,gold);
+    arrow('T4',1255,432,1302);
+    photo('answer',1412,432,176);
+    rule('bracket',354,503,722,503,aqua,3);
+    mid('trainable','Block-only LoRA',538,553,29,aqua);
+    mid('frozen','Frozen image generator',1300,553,29,muted);
+    mid('adapt','We also train the latent embeddings and two output rows.',800,682,30,white);
+    return;
+  }
+  const ids=['gen','kl','ce'],xs=[415,851,1285],colors=[aqua,blue,gold];
+  const terms=['λ_{gen} ℒ_{gen}','λ_{KL} T^{2} ℒ_{KL}','λ_{CE} ℒ_{CE}'];
+  const names=['Final image','Text distillation','Block or image'];
+  eq('sum','ℒ =',141,296,64,white);
+  for(let j=0;j<3;j++){
+    const hot=j===k-1||k===4;
+    const c=hot?colors[j]:muted;
+    const x=xs[j];
+    eq(ids[j],terms[j],x,296,hot?64:57,c);
+    mid('term'+j,names[j],x,382,29,c);
+    if(j<2)eq('plus'+j,'+',x+218,296,55,muted);
+  }
+  if(k<4)rule('hot',xs[k-1]-151,422,xs[k-1]+151,422,colors[k-1],3);
+  if(k===1){
+    photo('input',222,581,197);
+    arrow('edit',346,581,413);
+    photo('inter3',540,581,197);
+    west('target',540,581,197);
+    label('mse','Reconstruct the final image',751,548,44,white,620);
+    label('mse2','Give changed pixels extra weight.',752,614,34,aqua);
+    mid('input','Input',222,712,21,muted);
+    mid('target','Teacher target',540,712,21,muted);
+  }else if(k===2){
+    label('dist','Teacher',166,520,30,blue);
+    label('dist2','Student',166,645,30,aqua);
+    photo('inter1',476,520,96);
+    block('train',476,645,190,false);
+    arrow('p',578,520,688);
+    arrow('q',578,645,688);
+    eq('dist','p_{teacher}',812,517,50,blue);
+    eq('dist2','p_{student}',812,641,50,aqua);
+    rule('div',991,485,991,686,grid);
+    label('kl','Match next-token',1064,539,42,white);
+    label('kl2','distributions',1064,592,42,white);
+    label('kl3','KL divergence',1064,653,29,blue);
+  }else if(k===3){
+    label('event','Next action',155,578,47,white,620);
+    put('fork',[],()=>{
+      graph([[460,580],[535,580],[613,519],[676,519]],aqua,3);
+      graph([[535,580],[613,641],[676,641]],gold,3);
+      node(535,580,white,7);
+    });
+    mid('more','<lnt>',791,519,40,aqua);
+    mid('done','<img>',791,641,40,gold);
+    label('more','Add a latent block',959,519,39,aqua);
+    label('done','Draw the final image',959,641,39,gold);
+  }else{
+    block('train',800,532,404);
+    mid('no','No intermediate image reconstruction',800,654,48,white);
+  }
+};
+
+// Table 1. The same backbone under three reasoning strategies.
+const modes=['Text CoT','Interleaved','Oddin'];
+const modeColors=[purple,blue,aqua];
+const tasks=[
+  ['Traffic Light',52,68],['Separate Object Spinning',70,80],['Dot to Dot',63,49],
+  ['Rotation Puzzle',64,97],['Track Object Movement',37,44],['Domino Chain',53,76],['Sliding Puzzle',25,43]
+];
+layers.accuracy=k=>{
+  overline('VBVR-Pro-RL   /   SenseNova-U1.5');
+  headline('How often is the final image correct?');
+  if(!k){
+    for(const [i,[name]] of tasks.entries()){
+      const x=i>3?1152:632,y=322+(i%4)*91;
+      put('bullet'+i,[x,y],(u,v)=>circle(u,v,6,aqua),1,i*.06);
+      label('task'+i,name,x+25,y,33,white,530);
+    }
+    label('count','700',88,409,148,aqua,730);
+    label('problems','test problems',97,526,42,white,550);
+    label('each','100 per task',98,600,30,muted);
+    rule('sep',526,278,526,650,grid);
+    return;
+  }
+  tag('mean','Poster results    /    Mean accuracy on 700 problems',94,244,muted,'left',19);
+  const x=414;
+  for(const num of [0,25,50,75,100]){
+    const u=x+num*10.12;
+    rule('tick'+num,u,299,u,642,grid,1.5);
+    mid('tick'+num,num+'%',u,682,24,muted);
+  }
+  [39,52,65].forEach((n,i)=>{
+    const y=352+i*116,col=modeColors[i];
+    label('mode'+i,modes[i],94,y,38,i<k?col:subtle,615);
+    if(k<=i)return;
+    put('bar'+i,[x,y,n],(a,v,b)=>rect(a,v-22,b*10.12*reveal,44,col,0,3));
+    label('value'+i,n+'%',x+n*10.12+27,y,52,col,675,'left',154,1,.32);
+  });
+};
+layers.tasks=k=>{
+  overline('Poster results   /   100 problems per task');
+  headline('Higher accuracy on six of seven tasks');
+  const left=560,scale=6.9;
+  put('legend',[],()=>{
+    circle(632,239,9,blue,false,4);textAt('Interleaved',653,239,26,blue,600);
+    rect(857,230,18,18,aqua,0,3);textAt('Oddin',889,239,26,aqua,600);
+    textAt('Change (pp)',1491,239,25,muted,550,'right');
+  });
+  [0,25,50,75,100].forEach(n=>{
+    const x=left+scale*n;
+    rule('tick'+n,x,290,x,667,grid,1);
+    mid('tick'+n,n+'%',x,704,22,muted);
+  });
+  if(k){
+    const y=k===1?476:420;
+    put('focus',[y],v=>rect(75,v-27,1440,54,k===1?'#0e2925':'#2f2110',0,6));
+  }
+  tasks.forEach(([name,a,b],i)=>{
+    const selected=k===1?i===3:k===2?i===2:false;
+    const alpha=!k||selected?1:.48;
+    const y=308+i*56;
+    const x1=left+a*scale,x2=left+b*scale;
+    label('task'+i,name,94,y,29,white,selected?665:515,'left',434,alpha);
+    put('pair'+i,[x1,x2,y],(x,u,v)=>{
+      line(x,v,u,v,b<a?gold:'#758595',3);
+      circle(x,v,8,ink);circle(x,v,8,blue,false,4);
+      rect(u-8,v-8,16,16,aqua,0,2);
+      textAt(String(a),x+(a<b?-20:20),v,24,blue,590,a<b?'right':'left');
+      textAt(String(b),u+(a<b?20:-20),v,24,aqua,650,a<b?'left':'right');
+    },alpha,i*.045);
+    label('change'+i,(b>a?'+':'−')+Math.abs(b-a),1457,y,32,b>a?aqua:gold,660,'right',110,alpha);
+  });
+};
+layers.cost=k=>{
+  overline('VBVR-Pro-RL   /   Average per problem');
+  headline('Generated tokens');
+  if(!k){
+    photo('inter1',310,418,235);
+    photo('inter2',800,418,235);
+    photo('inter3',1290,418,235);
+    mid('u','1,026 tokens per image, including the two boundary tokens',800,647,36);
+    return;
+  }
+  const x=401,s=.109;
+  const colors=[purple,aqua,blue];
+  ['Text','Latent','Image'].forEach((name,i)=>{
+    const u=403+169*i;
+    put('key'+i,[u],a=>rect(a,226,19,19,colors[i],0,2));
+    label('key'+i,name,u+36,236,26,colors[i]);
+  });
+  for(const [i,row] of [[725,0,8135],[371,24,1026]].entries()){
+    if(i>=k)break;
+    const y=333+i*178;
+    label('mode'+(i+1),modes[i+1],94,y,37,modeColors[i+1],640);
+    put('stack'+i,[y],v=>{
+      let start=x;
+      row.forEach((n,m)=>{
+        if(n)rect(start,v-26,n*s*reveal,52,colors[m]);
+        start+=n*s*reveal;
+      });
+    });
+    const n=row.reduce((a,b)=>a+b,0);
+    label('total'+i,n.toLocaleString('en-US'),x+n*s+24,y,45,white,650,'left',158,1,.3);
+    label('break'+i,i?'371 text  +  24 latent  +  1,026 image':'725 text  +  8,135 image',x,y+66,26,muted,495);
+    label('summary'+i,i?'4 blocks + 1 image':'7.9 images',94,y+58,25,muted,500);
+  }
+  if(k===1)mid('unit','Image tokens account for most of the total.',800,601,41,blue);
+  if(k===3){
+    rule('last',94,627,1503,627,grid);
+    label('saving','84% fewer',94,690,62,aqua,695);
+    label('what','generated tokens per problem',454,694,37,white,540);
+  }
+};
+
+// Ground truth is shown above the actual attention tiles from the paper.
+// Coordinates are the newly connected dots on the 1024 × 1024 reference.
+const points=[[325,861],[746,810],[493,464],[831,283]];
+layers.attention=k=>{
+  overline('Dot to Dot   /   One example');
+  if(!k){
+    label('qatt','Where do the',92,330,78,white,670);
+    label('qatt2','blocks look?',92,427,78,aqua,670);
+    photo('dots1',1157,391,520);
+    return;
+  }
+  label('scale','Attention relative to uniform',1488,84,23,muted,500,'right',465,k>=2?1:0);
+  const size=247, top=k===1?423:297, bottom=564;
+  label('ref','Ground truth',89,top,28,white,600);
+  if(k>=2){
+    label('attn','Block',89,bottom-17,28,aqua,600);
+    label('attn2','attention',89,bottom+17,28,aqua,600);
+    put('scale',[],()=>{
+      ctx.drawImage(art.scale,1416,440,20,248);
+      for(const [v,y] of [['2.0',448],['1.0',567],['0.0',683]])textAt(v,1451,y,23,muted);
+    });
+  }
+  for(let i=0;i<4;i++){
+    const x=419+i*267;
+    tag('dotstep'+i,'Step '+(i+1),x,top-155,white,'center',19);
+    photo('dots'+(i+1),x,top,size,1,i*.07);
+    if(k>=2)photo('attention'+(i+1),x,bottom,size,1,i*.07);
+    if(k>=3){
+      put('focus'+i,[x],u=>{
+        const [a,b]=points[i];
+        const xx=u+size*(a/1024-.5);
+        for(const y of [top,bottom]){
+          const yy=y+size*(b/1024-.5);
+          circle(xx,yy,22,ink,false,5);
+          circle(xx,yy,22,gold,false,2.7);
+        }
+      },1,i*.241);
+    }
+  }
+};
+function tally(id,x,y,n,col){
+  // Aggregate icon counts only. Position does not denote a specific sample.
+  put(id,[x,y],(u,v)=>{
+    for(let i=0;i<30;i++){
+      const a=u+(i%10)*49,b=v+Math.floor(i/10)*49;
+      if(i<n)circle(a,b,14,col);
+      else circle(a,b,13,'#515966',false,2.8);
+    }
+  });
+}
+layers.mask=k=>{
+  overline('Dot to Dot   /   Masking study');
+  if(!k){
+    mid('qmask','Do the blocks affect the answer?',800,282,77,white);
+    for(let i=0;i<4;i++)block('mask'+i,343+i*304,469,319,false);
+    return;
+  }
+  headline('Correct answers on the same 30 problems');
+  tag('orig','Blocks visible',148,290,blue,'left',22);
+  tally('visible',164,380,17,blue);
+  label('orig','17',138,603,116,blue,700);
+  label('origtot','/ 30',297,623,52,muted,500);
+  rule('half',783,276,783,686,grid);
+  if(k===1){
+    label('what','What if we hide',925,424,53,white,610);
+    label('what2','all the blocks?',925,490,53,gold,610);
+  }
+  if(k>=2)tag('hide','All blocks masked',931,290,gold,'left',22);
+  if(k===2){
+    for(let i=0;i<2;i++){
+      const u=1038+i*281;
+      block('masked'+i,u,434,298,false,.53);
+      put('slash'+i,[u],a=>graph([[a-96,485],[a+96,383]],gold,5),1,.28);
+    }
+    mid('same','Same text, masked blocks',1174,604,34,white);
+  }
+  if(k===3){
+    tally('masked',946,380,1,gold);
+    label('masked','1',922,603,116,gold,700);
+    label('maskedtot','/ 30',1019,623,52,muted,500);
+  }
+};
+layers.close=k=>{
+  if(k===0){
+    photo('answer',400,395,578);
+    west('answer',400,395,578);
+    tag('task','Oddin   /   Final image',819,225,aqua,'left',21);
+    label('after','Three seconds later',812,334,66,white,660);
+    put('answer',[],()=>{
+      circle(855,479,36,'#ffda00');
+      textAt('2 s',933,484,96,white,690);
+    });
+    return;
+  }
+  label('oddin','Oddin',87,152,107,aqua,710);
+  label('motto','Draw only the final answer.',95,267,58,white,625);
+  photo('input',205,470,191);
+  arrow('a',323,470,383);
+  block('a',465,470,236,false);
+  block('b',618,470,236,false);
+  arrow('b',704,470,761);
+  photo('answer',876,470,191);
+  label('authors','Jaeyong Ko*     Hankyeol Kim*     Pilsung Kang†',96,659,30,white,580);
+  label('affil','DSBA Lab   /   Seoul National University',96,707,24,muted,510);
+  put('qr',[],()=>{
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(art.contact,1071,187,330,330);
+  },1,.21);
+  tag('contact','Hankyeol Kim',1236,578,white,'center',22);
+  mid('site','uye01.github.io',1236,634,39,aqua);
+};
+
+layers.mistake=k=>{
+  overline('Dot to Dot   /   Model outputs');
+  headline(k?'An extra line from 4 to 1':'Which dots connect to 4?');
+  ['problem','pass','extra'].forEach((file,i)=>{
+    const x=304+i*495;
+    mid('case'+i,['Input','Interleaved','Oddin'][i],x,240,31,[muted,blue,aqua][i]);
+    photo(file,x,500,427);
+    put('dot4'+i,[x],u=>{
+      circle(u+10,403,27,ink,false,4);
+      circle(u+10,403,27,gold,false,2);
+    });
+  });
+  if(k){
+    put('diagonal',[],()=>{
+      // Offset the guide so that the original red stroke remains visible.
+      const a=[1336,416],b=[1427,523];
+      line(...a,mix(a[0],b[0],reveal),mix(a[1],b[1],reveal),'#b74a00',4,[7,5]);
+      circle(1440,558,27,ink,false,4);
+      circle(1440,558,27,gold,false,2);
+    });
+  }
+};

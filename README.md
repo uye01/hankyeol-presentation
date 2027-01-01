@@ -1,6 +1,6 @@
 # Hankyeol's Presentation
 
-[발표 홈](https://uye01.github.io/hankyeol-presentation/)에서 팀 미팅 발표, 논문 리뷰, 석사논문 발표를 주제별로 볼 수 있습니다.
+[발표 홈](https://uye01.github.io/hankyeol-presentation/)에서 팀 미팅, 논문 리뷰, 연구 논문, 석사논문 발표를 주제별로 볼 수 있습니다.
 
 ## [Physical AI Team Meeting](https://uye01.github.io/hankyeol-presentation/physical-ai/)
 
@@ -14,7 +14,12 @@
 
 - [DSSD · Dynamical State-Space Diffusion for Spatiotemporal Prediction](https://uye01.github.io/hankyeol-presentation/paper-you-should-read/dssd/) · [발표 대본](paper-you-should-read/dssd/script.html)
 
-DSSD 발표는 클릭 또는 방향키로 진행합니다. `O`로 장면 목록, `N`으로 발표자 메모, `P`로 관객용 창을 엽니다.
+## [Our Publications](https://uye01.github.io/hankyeol-presentation/our-publications/)
+
+- [Oddin · WACV 2027 LVR Workshop](https://uye01.github.io/hankyeol-presentation/our-publications/oddin/) · [발표 대본](our-publications/oddin/script.html) · [포스터](our-publications/oddin/poster.pdf)
+- [DSSD · ICLR 2027](https://uye01.github.io/hankyeol-presentation/paper-you-should-read/dssd/) · [발표 대본](paper-you-should-read/dssd/script.html)
+
+Oddin과 DSSD 발표는 클릭 또는 방향키로 진행합니다. `O`로 장면 목록, `N`으로 발표자 메모, `P`로 관객용 창을 엽니다.
 
 ## [M.S. Thesis](https://uye01.github.io/hankyeol-presentation/ms-thesis/)
 
@@ -28,6 +33,7 @@ DSSD 발표는 클릭 또는 방향키로 진행합니다. `O`로 장면 목록,
 
 - 팀 미팅 발표는 `physical-ai/YYYY-MM-DD/`에 넣고 `physical-ai/index.html`의 해당 연도에 연결합니다.
 - 논문 리뷰는 `paper-you-should-read/<slug>/`에 넣고 `paper-you-should-read/index.html`에 연결합니다.
+- 연구 논문 발표는 `our-publications/<slug>/`에 넣고 `our-publications/index.html`에 연결합니다. DSSD처럼 두 목록에 함께 올릴 때는 기존 발표 주소를 공유합니다.
 - 석사논문 발표는 `ms-thesis/YYYY-MM-DD/`에 넣고 `ms-thesis/index.html`에 연결합니다.
 - 새 메뉴를 만들 때는 루트 `index.html`의 `nav.collections`에 목록 링크를 추가합니다.
 

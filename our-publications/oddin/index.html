@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>Oddin · LVR Workshop at WACV 2027</title>
+<meta property="og:title" content="Oddin: Latent Visual Reasoning in Unified Multimodal Models via Self-Distillation from Image Generation">
+<meta property="og:image" content="https://uye01.github.io/hankyeol-presentation/our-publications/oddin/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="film.css">
+</head>
+<body>
+<main>
+  <div id="screen">
+    <div id="frame">
+      <canvas id="image" width="2400" height="1350" role="img" aria-label="Oddin: Latent Visual Reasoning in Unified Multimodal Models via Self-Distillation from Image Generation"></canvas>
+      <div id="captions" aria-live="polite" aria-atomic="true"></div>
+      <a id="project" href="https://uye01.github.io/" target="_blank" rel="noopener" hidden aria-label="Hankyeol Kim’s homepage"></a>
+    </div>
+  </div>
+  <aside id="notes" hidden>
+    <header><b>Speaker notes</b><button id="hideNotes" data-icon="x" title="Close notes"></button></header>
+    <h2 id="noteTitle"></h2><div id="noteLines"></div>
+    <div id="direction" lang="ko"></div>
+    <a id="scriptLink" href="script.html" target="_blank" rel="noopener">Full script</a>
+  </aside>
+</main>
+<div id="displayStatus" hidden>
+  <div role="status"><b id="displayLabel"></b> <span id="displayHint"></span></div>
+  <button id="moveDisplay">Move to other display</button><button id="focusDisplay">Show window</button>
+  <button id="dismissDisplay" data-icon="x" title="Dismiss"></button>
+</div>
+<footer id="controls">
+  <div class="timeline" id="timeline"><div id="ticks"></div>
+    <input type="range" min="0" step="1" value="0" id="slider" aria-label="Narration position">
+  </div>
+  <nav>
+    <button id="browse" data-icon="list" title="Browse scenes (O)"><span id="act">Scenes</span></button>
+    <button id="back" data-icon="prev" title="Previous line (Left)"></button>
+    <button id="next" title="Next line (Space)"><span id="nextText">Next line</span><kbd>Space</kbd></button>
+    <button id="forward" data-icon="next" title="Next scene (Page Down)"></button>
+    <div id="sceneLabel"></div>
+    <button id="cc" data-icon="cc" aria-pressed="true" title="Captions (C)"></button>
+    <button id="note" data-icon="notes" aria-pressed="false" title="Speaker notes (N)"></button>
+    <button id="present" data-icon="screens" title="Presenter view (P)" aria-pressed="false"><span>Presenter view</span></button>
+    <button id="full" data-icon="full" title="Full screen (F)"></button>
+  </nav>
+</footer>
+<dialog id="menu"><header><h2>Scenes</h2><a href="poster.pdf" target="_blank" rel="noopener">Poster PDF</a><a href="script.html" target="_blank" rel="noopener">Script</a><button id="exitMenu" data-icon="x" title="Close"></button></header>
+<div id="chapters"></div>
+<div class="help">← → Line &nbsp; · &nbsp; Page Up / Down Scene &nbsp; · &nbsp; C Captions &nbsp; · &nbsp; N Notes &nbsp; · &nbsp; H Controls &nbsp; · &nbsp; P Presenter &nbsp; · &nbsp; F Full screen</div></dialog>
+<script src="js/narration.js"></script>
+<script src="js/light.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/display.js"></script>
+<script src="js/player.js"></script>
+</body></html>
