@@ -13,60 +13,60 @@ Yellow lasts four seconds. What will the timer show?
 
 #visual|Why a picture helps|텍스트 답은 설명용 예시다. 오른쪽 그림은 정답 프레임이다. 마지막에 같은 모델이 그린 장면을 다음 단계의 입력으로 다시 활용하는 이유를 말한다.
 A vision-language model might say *“two seconds.”*
-But the task asks for a picture with *all four timers* in place.
-A *unified multimodal model* can draw each update and use it to predict the next.
+The task asks us to draw *all four timers* in place.
+A *unified multimodal model* can draw the next state and reason from that image.
 
 #model|One model, two branches|Transfusion은 단일 Transformer에 언어 모델링과 이미지 확산을 결합했다. SenseNova-U1.5에서는 두 브랜치가 attention을 공유한다. 이미지 한 장을 만드는 반복 비용은 다음 장면에서 설명한다.
-How does that work? *Transfusion* combines text prediction and image denoising in one Transformer.
+An early model, *Transfusion*, uses one Transformer to predict text and denoise images.
 We use *SenseNova-U1.5*. Its understanding and generation branches share attention.
 
 #draw|Drawing the intermediate steps|첫 장의 왼쪽 신호등을 가리킨다. 각 그림을 다시 읽어 다음 장면을 만든다. 50은 이번 실험에서 그림 한 장에 사용한 denoising step 수다.
-One reads the scene. The other draws it a second later.
+One reads the scene. The other draws the next frame.
 With each update, the timer counts down. Four, three, *two*.
-In our setup, each image takes *50 denoising steps*, even for the unchanged road.
+We spend *50 denoising steps* per image, redrawing the same road.
 Could we track those changes without drawing every step?
 
 #blocks|Four tokens per step|같은 위치에 중간 이미지 대신 블록이 나타난다. 4개는 학습 토큰 수이며 양쪽 경계 토큰은 따로 센다. 마지막에 실제 Oddin 출력을 보여 준다.
 Oddin replaces each intermediate image with a block of *four learned tokens*.
 The understanding branch reads these blocks alongside the text.
-It decides when to keep reasoning and when to draw.
-Here, *two blocks* and one image give us the right answer.
+It decides when to draw the final image.
+After *two blocks*, Oddin draws the correct time.
 
 #vbvr|Why we chose VBVR-Pro|최종 그림만으로 채점할 수 있어야 중간 그림을 생략한 모델도 평가할 수 있다. 2026년 8월 발표된 VBVR-Pro는 VBVR 150개 과제를 개편하고 150개를 추가했다. 125만 개는 250개 훈련 과제의 전체 예시 수다. 교사 성공률이 20%를 넘고 최종 그림을 자동 채점할 수 있는 7개 과제를 골랐다.
-To test Oddin, we needed tasks we could score from the *final image alone*.
-We chose *VBVR-Pro*, introduced in August 2026 as a follow-up to VBVR.
+Since Oddin draws only once, we need tasks with a verifiable *final image*.
+We chose *VBVR-Pro*, the August 2026 follow-up to VBVR.
 It covers *300 tasks* and includes 1.25 million training examples.
-Some tasks also score intermediate images. *Dot to Dot* checks the drawing order.
-We picked *seven tasks* where we could automatically score just the final picture.
+In *Dot to Dot*, intermediate images let the scorer check the drawing order.
+On *seven tasks*, including this one, we can score Oddin from its final image alone.
 
 #teacher|Learning from verified traces|신호등은 교사와 학생 시퀀스의 구조를 설명하는 예다. 이 평가 문제 자체가 훈련에 들어갔다는 뜻은 아니다. 검증 대상은 마지막 그림이다.
-How do we train on those seven tasks?
+How do we train Oddin’s blocks?
 In *self-distillation*, SenseNova serves as both teacher and student.
-We kept *17,051* teacher solutions with correct final images.
+We kept *17,051* teacher solutions with verified final images.
 The student keeps the text and replaces intermediate images with blocks.
 
 #loss|Three training signals|먼저 고정된 생성부와 블록 전용 LoRA를 보여 준다. 수식은 읽지 않고 각 항이 가르치는 행동을 말한다. 중간 이미지 복원 손실은 없다.
 We freeze the backbone and use LoRA only inside blocks.
-The student learns to draw the *final image*, emphasizing changed regions.
+The student learns to draw the teacher’s *final image*, focusing on changed regions.
 It also matches the teacher’s next-token predictions.
 A third objective teaches it when to draw.
 The blocks never have to reconstruct intermediate images.
 
 #cost|Generated tokens per problem|이 값은 입력을 제외한 문제당 평균 생성 토큰 수다. 시간이나 FLOPs 절감률로 읽지 않는다. 블록 하나에 경계 토큰 2개도 포함된다.
-The savings add up. Each image costs over a thousand tokens.
+Each image counts as over a thousand tokens.
 Interleaved reasoning uses nearly eight images per problem.
 Oddin averages four blocks and one image.
-That’s *84 percent fewer* generated tokens overall.
+Oddin generates *84 percent fewer tokens* than interleaved reasoning.
 
-#accuracy|Accuracy on seven tasks|비교하는 세 방식은 모두 SenseNova-U1.5 기반이다. Text CoT도 마지막에는 이미지를 생성한다. 700문제 평균치로 소수점 둘째 자리까지 반올림한 값이다. 포스터와 같은 채점에서 Interleaved는 52%다.
-What about accuracy? We scored final images on *700 test problems*.
-When SenseNova reasons in text first, it gets 39 percent right.
-Drawing intermediate steps raises that to 52 percent.
+#accuracy|Accuracy on seven tasks|비교하는 세 방식은 모두 SenseNova-U1.5 기반이다. Text CoT도 마지막에는 이미지를 생성한다. 포스터의 700문제 평균 정답률을 정수 퍼센트로 표시했다. Interleaved의 52%는 물체 이동 과제에서 첫 예측 이미지도 참조하는 채점 방식의 결과다.
+We compared accuracy across three methods on *700 test problems*.
+SenseNova scores 39 percent when it reasons in text before drawing.
+With interleaved reasoning, that rises to 52 percent.
 Oddin reaches *65 percent*.
 
 #tasks|Where the gains come from|색과 기호를 함께 사용한다. 두 수치의 차이는 퍼센트포인트다. 포스터 기준 Dot to Dot의 예외를 말한다.
 Oddin beats interleaved reasoning on *six of seven tasks*.
-Rotation Puzzle improves from 64 to 97 percent.
+On Rotation Puzzle, accuracy rises from 64 to 97 percent.
 On *Dot to Dot*, though, accuracy drops from 63 to 49 percent.
 
 #mistake|An extra line|왼쪽부터 원본, Interleaved의 최종 이미지, Oddin의 최종 이미지다. 두 결과의 4번 점을 비교한다. 연결을 강조하는 점선은 실제 픽셀 위의 설명 표시다.
@@ -80,15 +80,15 @@ Warmer colors indicate stronger attention to the input.
 Here, attention follows each *newly connected dot*.
 ~네 열을 왼쪽부터 오른쪽까지 살펴볼 시간을 2초 준다.
 
-#mask|Hiding the blocks|별도의 30문제 분석이다. 같은 텍스트를 재생하며 이후 단계와 최종 이미지 생성에서 가려진 블록을 보지 못하게 한다. 주 평가의 100문제와 표본이 다르다.
-Does that information affect the answer?
-Oddin solved 17 of 30 Dot to Dot problems.
-We replayed the same text but hid the blocks from later steps.
-With the blocks hidden, it solved just *one*.
+#mask|Hiding the blocks|별도의 30문제 분석이다. 같은 텍스트를 재생하면서 이후 추론 단계와 최종 이미지 생성 단계 모두에서 블록을 가렸다. 주 평가의 100문제와 표본이 다르다.
+Do the blocks affect the answer?
+In a separate test, Oddin solved 17 of 30 Dot to Dot problems.
+We replayed the same text, hiding each block from later steps.
+Oddin then solved just *one*.
 
 #close|One final image|처음의 왼쪽 신호등으로 돌아간다. 마지막 두 QR 코드는 왼쪽부터 Jaeyong Ko와 Hankyeol Kim의 홈페이지로 연결된다. 인사한 뒤 3초 정도 멈춘다.
 Back at the intersection, *two seconds* remain.
-Oddin tracks the changes in a few tokens and draws the scene just once.
+Oddin tracks the changes with latent blocks and draws the scene just once.
 Thanks for watching.
 `;
 

@@ -219,17 +219,17 @@ layers.vbvr=step=>{
     return;
   }
   const k=step-2;
-  headline(k===1?'Did the lines appear in order?':'We score the final drawing');
+  headline(k===1?'Did the lines appear in order?':'We score Oddin’s final drawing');
   const xs=[220,510,800,1090,1380];
   for(let i=0;i<5;i++){
     const x=xs[i],dim=k===2&&i!==4;
-    tag('progress'+i,i===4?'Final image':'Step '+(i+1),x,265,dim?subtle:i===4?aqua:white,'center',19);
+    tag('progress'+i,i===4?'Final target':'Step '+(i+1),x,265,dim?subtle:i===4?aqua:white,'center',19);
     photo('dots'+(i+1),x,433,250,dim?.23:1,k===1?.138*i:0);
     if(i<4)arrow('link'+i,x+130,433,x+159,subtle,dim?.34:1);
   }
   if(k===1){
     rule('focusPath',95,591,1505,591,gold,3);
-    mid('taskRule','Dot to Dot    ·    One image after each new line',800,656,34,gold);
+    mid('taskRule','Dot to Dot    ·    One reference image after each new line',800,656,34,gold);
   }else{
     rule('focusPath',1255,591,1505,591,aqua,3);
     mid('taskRule','7 selected tasks    ·    Final-image accuracy',800,656,36,aqua);
@@ -458,7 +458,7 @@ layers.loss=k=>{
     rule('bracket',354,503,722,503,aqua,3);
     mid('trainable','Block-only LoRA',538,553,29,aqua);
     mid('frozen','Frozen image generator',1300,553,29,muted);
-    mid('adapt','We also train the latent embeddings and two output rows.',800,682,30,white);
+    mid('adapt','We also train the latent embeddings and the output weights for <lnt> and <img>.',800,682,30,white);
     return;
   }
   const ids=['gen','kl','ce'],xs=[415,851,1285],colors=[aqua,blue,gold];
@@ -522,7 +522,7 @@ const tasks=[
 ];
 layers.accuracy=k=>{
   overline('VBVR-Pro-RL   /   SenseNova-U1.5');
-  headline('How often is the final image correct?');
+  headline('How often is the answer correct?');
   if(!k){
     for(const [i,[name]] of tasks.entries()){
       const x=i>3?1152:632,y=322+(i%4)*91;
@@ -554,7 +554,7 @@ layers.tasks=k=>{
   headline('Higher accuracy on six of seven tasks');
   const left=560,scale=6.9;
   put('legend',[],()=>{
-    textAt('100 problems per task',94,239,26,muted,550);
+    textAt('Poster results  ·  100 problems per task',94,239,26,muted,550);
     circle(632,239,9,blue,false,4);textAt('Interleaved',653,239,26,blue,600);
     rect(857,230,18,18,aqua,0,3);textAt('Oddin',889,239,26,aqua,600);
     textAt('Change (pp)',1491,239,25,muted,550,'right');
