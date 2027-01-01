@@ -1,7 +1,7 @@
 // One visual state per cue. Photos are original evaluation outputs or references.
 // The four glowing slots form a recurring schematic, not decoded latent images.
 let artOffset=0;
-const motionTime=(c,changed)=>c.scene.id==='draw'&&c.k===1?1510:
+const motionTime=(c,changed)=>c.scene.id==='vbvr'&&c.k===1?1660:c.scene.id==='draw'&&c.k===1?1510:
   c.scene.id==='attention'&&c.k===3?1820:changed?930:800;
 
 function photo(name,x,y,size,opacity=1,delay=0,key=name){
@@ -151,6 +151,105 @@ layers.cover=k=>{
   logos(1120,663);
 };
 
+// The suite statistics refer to VBVR-Pro, not to Oddin's training split.
+// The five Dot to Dot images are reference steps, not model predictions.
+layers.vbvr=k=>{
+  overline(k===2?'Our evaluation':'VBVR-Pro');
+  if(!k){
+    headline('300 visual reasoning tasks');
+    mid('size','1.25M training examples across 250 tasks',800,704,27,muted);
+    const samples=[['pipes','Rotation Puzzle'],['unjoined','Dot to Dot'],['dominoes','Domino Chain'],['input','Traffic Light']];
+    samples.forEach(([file,title],i)=>{
+      const x=247+369*i;
+      photo(file,x,417,308,1,.08*i);
+      mid('sample'+i,title,x,623,31,white);
+    });
+    return;
+  }
+  headline(k===1?'Did the lines appear in order?':'Is the final drawing correct?');
+  const xs=[220,510,800,1090,1380];
+  for(let i=0;i<5;i++){
+    const x=xs[i],dim=k===2&&i!==4;
+    tag('progress'+i,i===4?'Final image':'Step '+(i+1),x,265,dim?subtle:i===4?aqua:white,'center',19);
+    photo('dots'+(i+1),x,433,250,dim?.23:1,k===1?.138*i:0);
+    if(i<4)arrow('link'+i,x+130,433,x+159,subtle,dim?.34:1);
+  }
+  if(k===1){
+    rule('focusPath',95,591,1505,591,gold,3);
+    mid('taskRule','Dot to Dot    ·    One image after each new line',800,656,34,gold);
+  }else{
+    rule('focusPath',1255,591,1505,591,aqua,3);
+    mid('taskRule','7 selected tasks    ·    Final-image accuracy',800,656,36,aqua);
+  }
+};
+
+layers.visual=k=>{
+  overline(k===0?'Text-output vision-language model (VLM)':k===1?'Traffic Light   /   Required output':'Unified multimodal model',k<2?blue:aqua);
+  headline(['A verbal answer','The whole intersection','Use the drawing for the next step'][k]);
+  const y=432;
+  photo('input',327,y,363);
+  tag('visIn','Input',327,667,muted,'center',19);
+  if(k<2){
+    arrow('read',586,y,927,blue);
+    mid('read',k===0?'Predict at +3 s':'Update four timers',756,y-58,29,blue);
+    if(!k){
+      mid('said','“Two seconds.”',1211,y,65,white,497);
+      tag('visOut','Example text',1208,667,muted,'center',19);
+    }else{
+      photo('target',1208,y,363);
+      tag('visOut','Target image',1208,667,gold,'center',19);
+    }
+  }else{
+    arrow('read',555,y,686,aqua);
+    mid('read','Draw',621,y-50,27,aqua);
+    photo('inter1',907,y,363);
+    tag('visOut','Generated   /   +1 s',907,667,gold,'center',19);
+    arrow('reuse',1132,y,1280,aqua);
+    mid('reuse','Read back',1206,y-50,27,aqua);
+    mid('step','Next',1407,y-21,40,white);
+    mid('step2','step',1407,y+25,40,white);
+  }
+};
+
+// Both models mix text and images. Only the second diagram has two branches.
+layers.model=k=>{
+  overline('Unified multimodal models');
+  headline(k?'SenseNova-U1.5':'Transfusion');
+  const left=467,right=1133;
+  put('backbone',[k],t=>{
+    // The shared trunk separates into the two SenseNova pathways.
+    if(t===0){
+      rect(134,354,1332,162,blue+'14');
+      rect(134,354,1332,162,blue,2.4);
+      return;
+    }
+    for(const [i,x] of [left,right].entries()){
+      const w=666-89*t;
+      const col=t<.5?blue:i?gold:aqua;
+      const y=435-64*t;
+      rect(x-w/2,y-81,w,162,col+'14',0,16*t);
+      rect(x-w/2,y-81,w,162,col,2.4,16*t);
+    }
+  });
+  if(!k){
+    mid('joint','One shared Transformer',800,435,54,blue);
+  }else{
+    mid('u','Understanding branch',left,371,42,aqua);
+    mid('g','Generation branch',right,371,42,gold);
+    rule('uLink',left,452,left,535,aqua,3);
+    rule('gLink',right,452,right,535,gold,3);
+    rule('aLink',left,535,right,535,muted,3);
+    put('join',[],()=>{
+      node(left,535,aqua);node(right,535,gold);
+      rect(618,503,364,64,ink);
+      textAt('Shared attention',800,535,36,white,590,'center');
+    },1,.36);
+  }
+  mid('textMode',k?'Read images and predict text':'Predict the next token',left,k?245:292,32,white);
+  mid('genMode',k?'Generate images':'Denoise an image',right,k?245:292,32,white);
+  mid('context','Text and images in one sequence',800,650,34,muted);
+};
+
 layers.crossing=k=>{
   photo('input',400,395,578);
   if(k>=1)west('input',400,395,578);
@@ -196,8 +295,20 @@ layers.draw=k=>{
     }
     if(k===3&&i<3)mid('skip'+i,'?',x,443,105,gold,150);
   }
-  if(k===0)mid('draw','Text   →   Image   →   Text   →   Image   →   …',800,663,34,blue);
-  if(k===2)mid('redraw','Three full images in the reasoning trace',800,665,38,white);
+  if(k===0){
+    mid('readAgain','Understanding',lanes[0],663,30,aqua);
+    mid('draw','Generation',lanes[1],663,30,gold);
+    mid('alternate','Text   →   Image   →   Text   →   …',1172,663,30,blue);
+  }
+  if(k===2){
+    for(let i=1;i<4;i++){
+      const x=lanes[i];
+      put('denoise'+i,[x],u=>{
+        for(let j=0;j<50;j++)rect(u-136+5.5*j,616,3.5,15,j<50*reveal?gold:grid);
+        textAt('50 steps',u,674,32,gold,620,'center');
+      },1,(i-1)*.15);
+    }
+  }
   if(k===3)mid('ask','Do we need the first two images?',796,665,42,gold);
 };
 layers.blocks=k=>{
