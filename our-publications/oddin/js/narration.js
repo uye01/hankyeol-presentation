@@ -1,7 +1,8 @@
 // Each line is one click. *...* marks a spoken emphasis. ~ is silent.
 const chapters = `
-#cover|Oddin|학회명과 전체 제목은 화면으로 보여 준다. 이름과 소속을 말한 뒤 질문을 던지고, Oddin은 Odin처럼 발음한다.
-Hi, I’m Hankyeol Kim from the DSBA Lab at Seoul National University.
+#cover|Oddin|세 저자와 소속을 함께 소개한다. 한 박자 쉬고 발표자 Hankyeol Kim을 밝힌 뒤 질문을 던진다. Oddin은 Odin처럼 발음한다.
+Hi, we’re Jaeyong Ko, Hankyeol Kim, and Pilsung Kang from the DSBA Lab at Seoul National University.
+I’m *Hankyeol Kim*, and I’ll present our work today.
 Can a model reason visually without drawing every step?
 Our method, *Oddin*, draws only the final answer.
 
@@ -103,4 +104,6 @@ const actName=i=>acts.filter(a=>i>=a[0]).at(-1)[1];
 const cuts=sceneList.flatMap((scene,i)=>scene.lines.map((line,k)=>({scene,i,k,line,pause:scene.pauses[k]})));
 const address=({scene,k})=>'#'+scene.id+(k?'/'+(k+1):'');
 const cueIndex=(scene,n)=>Math.max(0,Math.min(scene.lines.length-1,(parseInt(n,10)||1)-1));
-const lineHTML=line=>line.replaceAll('&','&amp;').replaceAll('<','&lt;').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+const lineHTML=line=>line.replaceAll('&','&amp;').replaceAll('<','&lt;')
+  .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+  .replace(/\b(Jaeyong Ko|Hankyeol Kim|Pilsung Kang|from the DSBA Lab)\b/g,'<bdi style="white-space:nowrap">$1</bdi>');

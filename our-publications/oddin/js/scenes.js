@@ -134,18 +134,26 @@ function logos(x,y){
   });
 }
 layers.cover=k=>{
-  put('iris',[1215,365,k===1?1.045:1],(x,y,z)=>{
+  put('iris',[1215,365,k===2?1.045:1],(x,y,z)=>{
     ctx.translate(x,y);ctx.scale(z,z);
     iris(reduced.matches?0:(performance.now()+artOffset)*.00042);
   });
   tag('event','LVR Workshop  /  WACV 2027',96,92,aqua,'left',23);
   rule('event',527,92,581,92,'#41545a',2);
   tag('track','Non-archival poster',604,92,muted,'left',18);
-  label('oddin','Oddin',83,241,k===2?165:155,aqua,755);
+  label('oddin','Oddin',83,241,k===3?165:155,aqua,755);
   label('title','Latent Visual Reasoning',91,387,68,white,675);
   label('title2','in Unified Multimodal Models',91,463,63,white,675);
   label('subtitle','via Self-Distillation from Image Generation',94,544,39,white,490);
-  label('authors','Jaeyong Ko*     Hankyeol Kim*     Pilsung Kang†',96,635,30,white,580);
+  const firstAuthor='Jaeyong Ko*     ',presenter='Hankyeol Kim';
+  label('authors',firstAuthor+presenter+'*     Pilsung Kang†',96,635,30,white,580);
+  put('presenterLine',[k===1?1:0],progress=>{
+    if(!progress)return;
+    ctx.font='580 30px '+face;
+    ctx.letterSpacing='-.3px';
+    const x=96+ctx.measureText(firstAuthor).width;
+    line(x,655,x+ctx.measureText(presenter).width*progress,655,gold,2.5);
+  });
   label('affil','DSBA Lab   /   Seoul National University',96,681,24,muted,510);
   label('credit','* Equal contribution      † Corresponding author',96,719,19,muted,450);
   logos(1120,663);
