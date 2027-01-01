@@ -1,7 +1,7 @@
 // One visual state per cue. Photos are original evaluation outputs or references.
 // The four glowing slots form a recurring schematic, not decoded latent images.
 let artOffset=0;
-const motionTime=(c,changed)=>c.scene.id==='vbvr'&&c.k===1?1660:c.scene.id==='draw'&&c.k===1?1510:
+const motionTime=(c,changed)=>c.scene.id==='vbvr'&&c.k===3?1660:c.scene.id==='draw'&&c.k===1?1510:
   c.scene.id==='attention'&&c.k===3?1820:changed?930:800;
 
 function photo(name,x,y,size,opacity=1,delay=0,key=name){
@@ -173,7 +173,7 @@ layers.cover=k=>{
   tag('event','LVR Workshop  /  WACV 2027',96,92,aqua,'left',23);
   rule('event',527,92,581,92,'#41545a',2);
   tag('track','Non-archival poster',604,92,muted,'left',18);
-  label('oddin','Oddin',83,241,k===3?165:155,aqua,755);
+  label('oddin','Oddin',83,241,k===2?165:155,aqua,755);
   label('title','Latent Visual Reasoning',91,387,68,white,675);
   label('title2','in Unified Multimodal Models',91,463,63,white,675);
   label('subtitle','via Self-Distillation from Image Generation',94,544,39,white,490);
@@ -193,19 +193,32 @@ layers.cover=k=>{
 
 // The suite statistics refer to VBVR-Pro, not to Oddin's training split.
 // The five Dot to Dot images are reference steps, not model predictions.
-layers.vbvr=k=>{
-  if(k<2)overline('VBVR-Pro');
-  if(!k){
-    headline('300 visual reasoning tasks');
-    mid('size','1.25M training examples across 250 tasks',800,704,27,muted);
+layers.vbvr=step=>{
+  if(step===0){
+    headline('Can we check the answer from one image?');
+    photo('input',330,439,375);
+    arrow('check',575,439,1005);
+    mid('time','3 seconds later',790,384,34,muted);
+    photo('answer',1260,439,375);
+    tag('input','Input',330,689,muted,'center',21);
+    tag('out','Final image',1260,689,aqua,'center',21);
+    return;
+  }
+  if(step===2||step===3)overline('VBVR-Pro');
+  if(step<3){
+    headline(step===1?'From VBVR to VBVR-Pro':'300 visual reasoning tasks');
+    label('date','August 2026',1500,157,30,muted,540,'right');
+    if(step===1)mid('lineage','150 revised VBVR tasks   +   150 new tasks',800,696,32,aqua);
+    else mid('size','1.25 million training examples across 250 tasks',800,696,32,aqua);
     const samples=[['pipes','Rotation Puzzle'],['unjoined','Dot to Dot'],['dominoes','Domino Chain'],['input','Traffic Light']];
     samples.forEach(([file,title],i)=>{
       const x=247+369*i;
-      photo(file,x,417,308,1,.08*i);
-      mid('sample'+i,title,x,623,31,white);
+      photo(file,x,411,308,1,.08*i);
+      mid('sample'+i,title,x,616,31,white);
     });
     return;
   }
+  const k=step-2;
   headline(k===1?'Did the lines appear in order?':'We score the final drawing');
   const xs=[220,510,800,1090,1380];
   for(let i=0;i<5;i++){
