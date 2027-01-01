@@ -194,7 +194,7 @@ layers.cover=k=>{
 // The suite statistics refer to VBVR-Pro, not to Oddin's training split.
 // The five Dot to Dot images are reference steps, not model predictions.
 layers.vbvr=k=>{
-  overline(k===2?'Our evaluation':'VBVR-Pro');
+  if(k<2)overline('VBVR-Pro');
   if(!k){
     headline('300 visual reasoning tasks');
     mid('size','1.25M training examples across 250 tasks',800,704,27,muted);
@@ -206,7 +206,7 @@ layers.vbvr=k=>{
     });
     return;
   }
-  headline(k===1?'Did the lines appear in order?':'Is the final drawing correct?');
+  headline(k===1?'Did the lines appear in order?':'We score the final drawing');
   const xs=[220,510,800,1090,1380];
   for(let i=0;i<5;i++){
     const x=xs[i],dim=k===2&&i!==4;
@@ -224,7 +224,8 @@ layers.vbvr=k=>{
 };
 
 layers.visual=k=>{
-  overline(k===0?'Text-output vision-language model (VLM)':k===1?'Traffic Light   /   Required output':'Unified multimodal model',k<2?blue:aqua);
+  if(k===0)overline('Text-output vision-language model (VLM)',blue);
+  if(k===2)overline('Unified multimodal model');
   headline(['A verbal answer','The whole intersection','Use the drawing for the next step'][k]);
   const y=432;
   photo('input',327,y,363);
@@ -293,7 +294,6 @@ layers.model=k=>{
 layers.crossing=k=>{
   photo('input',400,395,578);
   if(k>=1)west('input',400,395,578);
-  tag('task','VBVR-Pro   /   Traffic Light',819,193,blue,'left',21);
   label('q','Three seconds',813,301,83,white,680);
   label('q2','later?',813,389,83,gold,680);
   if(k>0){
@@ -427,7 +427,6 @@ layers.teacher=k=>{
 };
 
 layers.loss=k=>{
-  overline('Training');
   headline(k===0?'What changes during training?':'Three training signals');
   if(!k){
     label('branch','Understanding branch',93,283,35,aqua,620);
@@ -539,10 +538,10 @@ layers.accuracy=k=>{
   });
 };
 layers.tasks=k=>{
-  overline('Poster results   /   100 problems per task');
   headline('Higher accuracy on six of seven tasks');
   const left=560,scale=6.9;
   put('legend',[],()=>{
+    textAt('100 problems per task',94,239,26,muted,550);
     circle(632,239,9,blue,false,4);textAt('Interleaved',653,239,26,blue,600);
     rect(857,230,18,18,aqua,0,3);textAt('Oddin',889,239,26,aqua,600);
     textAt('Change (pp)',1491,239,25,muted,550,'right');
@@ -573,8 +572,8 @@ layers.tasks=k=>{
   });
 };
 layers.cost=k=>{
-  overline('VBVR-Pro-RL   /   Average per problem');
-  headline('Generated tokens');
+  overline('VBVR-Pro-RL');
+  headline(k?'Average generated tokens per problem':'Generated tokens per image');
   if(!k){
     photo('inter1',310,418,235);
     photo('inter2',800,418,235);
@@ -617,7 +616,6 @@ layers.cost=k=>{
 // Coordinates are the newly connected dots on the 1024 × 1024 reference.
 const points=[[325,861],[746,810],[493,464],[831,283]];
 layers.attention=k=>{
-  overline('Dot to Dot   /   One example');
   if(!k){
     label('qatt','Where do the',92,330,78,white,670);
     label('qatt2','blocks look?',92,427,78,aqua,670);
@@ -664,13 +662,12 @@ function tally(id,x,y,n,col){
   });
 }
 layers.mask=k=>{
-  overline('Dot to Dot   /   Masking study');
   if(!k){
     mid('qmask','Do the blocks affect the answer?',800,282,77,white);
     for(let i=0;i<4;i++)block('mask'+i,343+i*304,469,319,false);
     return;
   }
-  headline('Correct answers on the same 30 problems');
+  headline('Correct answers on 30 Dot to Dot problems');
   tag('orig','Blocks visible',148,290,blue,'left',22);
   tally('visible',164,380,17,blue);
   label('orig','17',138,603,116,blue,700);
@@ -699,8 +696,7 @@ layers.close=k=>{
   if(k===0){
     photo('answer',400,395,578);
     west('answer',400,395,578);
-    tag('task','Oddin   /   Final image',819,225,aqua,'left',21);
-    label('after','Three seconds later',812,334,66,white,660);
+      label('after','Three seconds later',812,334,66,white,660);
     put('answer',[],()=>{
       circle(855,479,36,'#ffda00');
       textAt('2 s',933,484,96,white,690);
@@ -733,7 +729,6 @@ layers.close=k=>{
 };
 
 layers.mistake=k=>{
-  overline('Dot to Dot   /   Model outputs');
   headline(k?'An extra line from 4 to 1':'Which dots connect to 4?');
   ['problem','pass','extra'].forEach((file,i)=>{
     const x=304+i*495;
