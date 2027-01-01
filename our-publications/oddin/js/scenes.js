@@ -19,17 +19,14 @@ function arrow(key,x,y,end,color=muted,alpha=1){
 }
 function overline(t,color=aqua){tag('section',t,94,83,color,'left',21);}
 function headline(t){label('headline',t,90,158,63,white,680);}
-function slots(x,y,side,vertical=false){
-
+function slots(x,y,side){
   for(let j=0;j<4;j++){
-    const u=x+(vertical?j%2-.5:j-1.5)*side*1.26;
-    const v=y+(vertical?Math.floor(j/2)-.5:0)*side*1.26;
-    glow(u,v,side*1.55,'#26d6c22c');
-    const g=ctx.createLinearGradient(u-side*.5,v-side*.5,u+side*.5,v+side*.5);
+    const u=x+(j-1.5)*side*1.26;
+    glow(u,y,side*1.55,'#26d6c22c');
+    const g=ctx.createLinearGradient(u-side*.5,y-side*.5,u+side*.5,y+side*.5);
     g.addColorStop(0,'#d9fff6');g.addColorStop(.36,aqua);g.addColorStop(1,'#1ba9ac');
-    rect(u-side/2,v-side/2,side,side,g,0,side*.19);
+    rect(u-side/2,y-side/2,side,side,g,0,side*.19);
   }
-
 }
 function block(key,x,y,width,brackets=true,alpha=1,delay=0){
   put('block/'+key,[x,y,width,brackets?1:0],(u,v,w,b)=>{
@@ -50,7 +47,42 @@ function west(key,x,y,w){
   });
 }
 
-// A moving iris. Curves pass through the four slots, then disperse into points.
+// A dark pupil with a moving rim of light inside the iris.
+function pupil(ph){
+  const r=45+2.5*Math.sin(ph*1.35);
+  const halo=ctx.createRadialGradient(0,0,r-3,0,0,106);
+  halo.addColorStop(0,'#8dfff4');
+  halo.addColorStop(.14,'#11dce7ac');
+  halo.addColorStop(.48,'#0674cb46');
+  halo.addColorStop(1,'#0950ba00');
+  circle(0,0,106,halo);
+  ctx.save();
+  ctx.rotate(.16*Math.sin(ph));
+  const rim=ctx.createLinearGradient(-33,-40,36,44);
+  rim.addColorStop(0,'#defffd');
+  rim.addColorStop(.32,aqua);
+  rim.addColorStop(.7,'#077ad3');
+  rim.addColorStop(1,'#a5ceff');
+  ctx.save();
+  ctx.strokeStyle=rim;ctx.lineWidth=1;ctx.globalAlpha*=.35;
+  for(let i=0;i<11;i++){
+    ctx.beginPath();
+    for(let j=0;j<=100;j++){
+      const a=tau*j/100, w=r+5+i*2+Math.sin(3*a+ph+i*.46)*(3+i*.67);
+      ctx.lineTo(w*Math.cos(a),w*Math.sin(a));
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+  const glass=ctx.createRadialGradient(-18,-23,0,0,0,r);
+  glass.addColorStop(0,'#153852');glass.addColorStop(.56,'#020917');glass.addColorStop(1,'#000206');
+  circle(0,0,r,glass);
+  circle(0,0,r,rim,false,2.6);
+  glow(-19,-24,21,'#7ae2ff5c');
+  circle(-19,-24,6.4,'#d5fffc');
+  circle(-7,-30,2.2,'#a8f5ff');
+  ctx.restore();
+}
 const rand=seeded(2027);
 const dust=Array.from({length:2300},()=>[rand(),rand(),rand(),rand(),rand()]);
 function iris(ph){
@@ -119,7 +151,7 @@ function iris(ph){
   ctx.globalAlpha=base;
   ctx.globalCompositeOperation='source-over';
   ctx.rotate(.19);
-  slots(0,0,34,true);
+  pupil(ph);
   const fade=ctx.createLinearGradient(-490,0,-250,0);
   fade.addColorStop(0,ink);fade.addColorStop(.36,'#000c');fade.addColorStop(1,'#0000');
   ctx.fillStyle=fade;ctx.fillRect(-580,-350,331,700);
