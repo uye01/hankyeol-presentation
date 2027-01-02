@@ -1,8 +1,8 @@
-// Each line is one click. *...* marks a spoken emphasis. ~ is silent.
+// Each line is one click. *...* marks emphasis. ~ is silent.
 const chapters = `
-#cover|Oddin|세 저자와 소속을 함께 소개한다. 한 박자 쉬고 발표자 Hankyeol Kim을 밝힌 뒤 Oddin의 연구 주제를 한 문장으로 소개한다. Oddin은 Odin처럼 발음한다.
+#cover|Oddin|세 저자와 소속을 함께 소개한다. 발표자 Hankyeol Kim을 밝히고, 포스터 채택 소식과 함께 워크숍의 전체 명칭을 읽는다. 이어서 Oddin의 연구 주제를 한 문장으로 소개한다. Oddin은 Odin처럼 발음한다.
 Hi, we’re Jaeyong Ko, Hankyeol Kim, and Pilsung Kang from the DSBA Lab at Seoul National University.
-I’m *Hankyeol Kim*, and I’ll be presenting today.
+I’m *Hankyeol Kim*, and today I’ll present our work, which was accepted as a poster at the WACV 2027 *L*atent *V*isual *R*easoning Workshop.
 *Oddin* is our method for visual reasoning in unified multimodal models.
 
 #crossing|Three seconds at a crossroads|왼쪽 초록불에 시선을 모은다. 노란불의 시작 숫자는 4다. 입력에서 3초가 지난 시점의 숫자를 떠올릴 시간을 준다.
@@ -109,5 +109,6 @@ const cuts=sceneList.flatMap((scene,i)=>scene.lines.map((line,k)=>({scene,i,k,li
 const address=({scene,k})=>'#'+scene.id+(k?'/'+(k+1):'');
 const cueIndex=(scene,n)=>Math.max(0,Math.min(scene.lines.length-1,(parseInt(n,10)||1)-1));
 const lineHTML=line=>line.replaceAll('&','&amp;').replaceAll('<','&lt;')
+  .replace(/\*([A-Z])\*(?=[a-z])/g,'<em class="initial">$1</em>')
   .replace(/\*([^*]+)\*/g,'<em>$1</em>')
   .replace(/\b(Jaeyong Ko|Hankyeol Kim|Pilsung Kang|from the DSBA Lab)\b/g,'<bdi style="white-space:nowrap">$1</bdi>');

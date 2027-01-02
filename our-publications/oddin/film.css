@@ -15,6 +15,7 @@ main{display:flex;min-height:0;flex:1}
 #captions{position:absolute;inset:756px 110px 0;color:#eef0f2;display:grid;align-items:center;justify-items:center;text-align:center;padding-bottom:23px;font-size:37px;line-height:1.24;font-weight:540;letter-spacing:-.56px;text-wrap:balance;pointer-events:none}
 #captions span{max-width:1300px;display:block}em{font-style:normal;color:#ffca80}
 #captions em{white-space:nowrap}
+em.initial{font-weight:800}
 #project{position:absolute;left:1000px;top:214px}
 #project:not([hidden]){display:flex;gap:14px}
 #project a{width:260px;height:360px;border-radius:6px}
